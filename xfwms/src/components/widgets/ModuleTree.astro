@@ -1,0 +1,66 @@
+---
+import { Icon } from 'astro-icon/components';
+import SectionHead from '~/components/ui/SectionHead.astro';
+
+interface Item {
+  title: string;
+  desc: string;
+}
+
+interface Props {
+  id?: string;
+  tagline?: string;
+  title?: string;
+  subtitle?: string;
+  tree: string;
+  items?: Item[];
+  note?: string;
+  readmeHref?: string;
+}
+
+const { id = 'modules', tagline, title, subtitle, tree, items = [], note, readmeHref } = Astro.props;
+---
+
+<section id={id} class="scroll-mt-28 border-y border-hairline bg-panel">
+  <div class="mx-auto max-w-7xl px-5 py-14 sm:px-6 md:py-20">
+    <SectionHead tagline={tagline} title={title} subtitle={subtitle} />
+
+    <div class="mt-10 grid min-w-0 items-start gap-6 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-10">
+      <div class="hidden min-w-0 overflow-hidden rounded-xl border border-hairline bg-code md:block">
+        <div class="flex items-center justify-between border-b border-hairline px-4 py-2.5">
+          <span class="text-[0.75rem] font-medium text-muted">工程目录</span>
+          <span class="font-mono text-[0.6875rem] text-muted">8 个模块</span>
+        </div>
+        <pre class="overflow-x-auto whitespace-pre-wrap break-words p-4 font-mono text-[0.6875rem] leading-[1.9] text-default md:whitespace-pre md:break-normal md:text-[0.8125rem]"><code set:html={tree} /></pre>
+      </div>
+
+      <div class="min-w-0">
+        <ul class="divide-y divide-hairline border-y border-hairline">
+          {
+            items.map((item) => (
+              <li class="grid grid-cols-1 gap-1 py-3.5 md:grid-cols-[minmax(0,13.5rem)_minmax(0,1fr)] md:gap-4">
+                <p class="break-words font-mono text-[0.8125rem] leading-[1.6] text-heading">{item.title}</p>
+                <p class="text-[0.8125rem] leading-[1.7] text-muted">{item.desc}</p>
+              </li>
+            ))
+          }
+        </ul>
+        {note && <p class="mt-4 text-[0.8125rem] leading-[1.75] text-muted">{note}</p>}
+        {
+          readmeHref && (
+            <a class="mt-2 inline-flex items-center gap-1 py-1.5 text-[0.8125rem] text-link hover:text-primary" href={readmeHref} target="_blank" rel="noopener">
+              查看完整 README
+              <Icon name="tabler:arrow-up-right" class="h-3.5 w-3.5" />
+            </a>
+          )
+        }
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  pre {
+    tab-size: 4;
+  }
+</style>

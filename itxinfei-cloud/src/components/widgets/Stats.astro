@@ -1,0 +1,81 @@
+---
+import type { Stats as Props } from '~/types';
+import WidgetWrapper from '~/components/ui/WidgetWrapper.astro';
+
+const {
+  title = await Astro.slots.render('title'),
+  subtitle = await Astro.slots.render('subtitle'),
+  tagline,
+  stats = [],
+  countUp = false,
+
+  id,
+  isDark = false,
+  classes = {},
+  bg = await Astro.slots.render('bg'),
+} = Astro.props;
+---
+
+<WidgetWrapper id={id} isDark={isDark} containerClass={`max-w-6xl mx-auto ${classes?.container ?? ''}`} bg={bg}>
+  <aw-stats data-count-up={countUp ? '' : undefined}>
+    <dl class="grid grid-cols-2 divide-x divide-hairline border-y border-hairline md:grid-cols-4">
+      {
+        stats &&
+          stats.map(({ amount, title }) => (
+            <div class="min-w-0 px-5 py-4 md:px-6 md:py-5 intersect-once intersect-quarter">
+              {amount && (
+                <dt
+                  class="text-[1.375rem] font-semibold leading-tight tracking-[-0.01em] tabular-nums md:text-[1.5rem]"
+                  data-aw-amount={countUp ? String(amount) : undefined}
+                >
+                  {amount}
+                </dt>
+              )}
+              {title && <dd class="mt-1 text-[0.8125rem] leading-[1.5] text-muted">{title}</dd>}
+            </div>
+          ))
+      }
+    </dl>
+  </aw-stats>
+</WidgetWrapper>
+
+<script>
+  // Counts numeric amounts up from 0 the first time the widget is visible.
+  // Prefixes/suffixes such as "+", "K" or "%" are kept as-is.
+  class AwStats extends HTMLElement {
+    connectedCallback() {
+      if (!this.hasAttribute('data-count-up')) return;
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const targets = this.querySelectorAll<HTMLElement>('[data-aw-amount]');
+      if (!targets.length) return;
+      const run = () => {
+        targets.forEach((el) => {
+          const raw = el.dataset.awAmount ?? '';
+          const match = raw.match(/^([^0-9]*)([0-9][0-9.,]*)(.*)$/);
+          if (!match) return;
+          const [, prefix, number, suffix] = match;
+          const decimals = (number.split('.')[1] ?? '').length;
+          const end = parseFloat(number.replace(/,/g, ''));
+          const start = performance.now();
+          const duration = 1200;
+          const tick = (now: number) => {
+            const t = Math.min(1, (now - start) / duration);
+            const eased = 1 - Math.pow(1 - t, 3);
+            el.textContent = `${prefix}${(end * eased).toFixed(decimals)}${suffix}`;
+            if (t < 1) requestAnimationFrame(tick);
+            else el.textContent = raw;
+          };
+          requestAnimationFrame(tick);
+        });
+      };
+      const observer = new IntersectionObserver((entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          observer.disconnect();
+          run();
+        }
+      });
+      observer.observe(this);
+    }
+  }
+  if (!customElements.get('aw-stats')) customElements.define('aw-stats', AwStats);
+</script>

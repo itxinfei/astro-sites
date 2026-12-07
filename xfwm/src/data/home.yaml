@@ -1,0 +1,205 @@
+# ============================================================
+# 首页内容 —— 骨架固定，只换这里的文案与条目
+# 所有事实来自 README 与仓库内实测记录，不写未核实的内容
+# ============================================================
+
+hero:
+  badge: '41 个模块 · 136 张表 · 1160 个 @Test'
+  tagline: ''
+  title: '餐饮全栈，一套系统管三端'
+  subtitle: '堂食、外卖、进销存、配送、会员营销与多渠道支付跑在同一套后端；管理后台、用户点餐 H5、骑手配送 H5 打成一个 Jar 部署，改完刷新就生效。'
+  image:
+    src: '/xfwm-workbench.png'
+    alt: '心飞外卖管理后台数据概览截图：订单与营业额指标、今日待办、订单营收趋势与订单状态分布'
+    width: 1440
+    height: 900
+
+stats:
+  - amount: '41'
+    title: '个业务模块'
+  - amount: '136'
+    title: '张数据表'
+  - amount: '1160'
+    title: '个自动化测试'
+  - amount: '3'
+    title: '个前端'
+
+# 通用能力块，按顺序渲染：阶段 / 管理能力 / 十二项能力
+sections:
+  - id: stages
+    tagline: '交付形态'
+    title: '一个 Jar，三端同时上线'
+    subtitle: '管理后台、用户点餐、骑手配送都是免构建静态资源，由 Spring Boot 直接伺服。'
+    columns: 4
+    items:
+      - title: '一个 Jar'
+        description: '同一套实例、一个 Jar 同时承载三个前端，部署不拆服务。'
+        icon: 'tabler:package'
+      - title: '管理后台'
+        description: 'Vue 3 + Element Plus，69 个业务页面，员工日常经营操作都在这里。'
+        icon: 'tabler:layout-dashboard'
+      - title: '用户点餐 H5'
+        description: 'Vue 3 + Vant 4，26 个页面，扫码点餐、外卖到家、会员中心。'
+        icon: 'tabler:device-mobile'
+      - title: '骑手配送 H5'
+        description: 'Vue 3 + Vant 4，8 个页面，抢单派单与 GPS 实时追踪。'
+        icon: 'tabler:bike'
+  - id: management
+    tagline: '经营主线'
+    title: '从点单到结算，三条链路'
+    subtitle: '交易、履约、资金与库存各有一条完整链路，退款和库存回补也走状态机。'
+    columns: 3
+    items:
+      - title: '交易主链路'
+        description: '菜品 / 套餐 / 购物车 / 下单 / 订单状态机 / 评价 / 再来一单，多口味多规格与 BOM 配方都在。'
+        icon: 'tabler:shopping-cart'
+      - title: '履约配送'
+        description: '围栏校验、阶梯配送费、骑手抢单与店长派单、GPS 追踪、堂食桌台、KDS 出餐与自提核销。'
+        icon: 'tabler:truck-delivery'
+      - title: '资金与进销存'
+        description: '微信支付 V3 / 支付宝 / 货到付款，退款幂等；采购、盘点、BOM 扣料、成本核算与利润分析同源。'
+        icon: 'tabler:wallet'
+  - id: capabilities
+    tagline: '能力清单'
+    title: '十二项能力与实现方式'
+    subtitle: 'README 与测试里能对上的能力，不在这里扩写没有验证的功能。'
+    columns: 4
+    items:
+      - title: 'AI 多供应商'
+        description: 'DeepSeek / 通义千问 / OpenAI / 智谱 GLM，SSE 流式输出，可故障转移与热切换。'
+        icon: 'tabler:sparkles'
+      - title: '多租户'
+        description: 'MyBatis-Plus 行级租户插件自动注入 tenant_id，取不到上下文直接拒绝查询。'
+        icon: 'tabler:building-community'
+      - title: '自有骑手'
+        description: '抢单大厅、店长派单、取餐送达状态流转，GPS 实时上报，配送费按围栏与距离分档。'
+        icon: 'tabler:bike'
+      - title: '资金链路'
+        description: '微信支付 V3、支付宝、货到付款；回调走状态机，退款幂等，全退自动回补库存。'
+        icon: 'tabler:credit-card'
+      - title: '进销存'
+        description: '原料档案、BOM 配方、采购入库、盘点与库存流水；菜品卖出自动扣料，退款补回。'
+        icon: 'tabler:boxes'
+      - title: '会员营销'
+        description: '等级、积分、储值、优惠券、秒杀、满减、买赠、拼团与推荐有礼。'
+        icon: 'tabler:gift'
+      - title: '经营报表'
+        description: '营业额、订单、客单价、热销、财务利润分析，Excel / PDF 导出。'
+        icon: 'tabler:chart-histogram'
+      - title: '安全防护'
+        description: 'HttpOnly Session、CSRF、Redis 滑动窗口限流、BCrypt、SQL 预编译、XSS 转义与日志脱敏。'
+        icon: 'tabler:shield-check'
+      - title: '测试与覆盖率'
+        description: '1160 个 @Test，JUnit 5 + Mockito + 真实 MySQL/Redis 集成测试，JaCoCo 出覆盖率。'
+        icon: 'tabler:test-pipe'
+      - title: '外卖平台骨架'
+        description: '美团、京东、饿了么、抖音四个平台用工厂 + 适配器预留，默认关闭，协议按官方文档补。'
+        icon: 'tabler:plug-connected'
+      - title: 'KDS 与打印'
+        description: '后厨出餐大屏、收银 / 后厨小票打印、自提核销，堂食与外卖共用一套履约状态。'
+        icon: 'tabler:printer'
+      - title: '免构建前端'
+        description: '三端前端都是 Vue 3 全局引入 + 原生 JS，改完刷新即生效，不需要 Node 构建。'
+        icon: 'tabler:bolt'
+
+# 工程结构（代码树 + 注释列表）
+modules:
+  tagline: '工程结构'
+  title: '一个后端，三个前端'
+  subtitle: '单体 Spring Boot 工程；业务按 module 分包，前端静态资源由应用直接伺服。'
+  tree: |
+    xfwm/
+    ├─ src/main/java/com/itxinfei/xfwm/
+    │  ├─ common/        统一响应、租户上下文、异常、限流、脱敏
+    │  ├─ config/        Web / MyBatis / Redis / Session / Jackson / OpenAPI
+    │  ├─ filter/        登录校验、安全头、链路追踪
+    │  └─ module/        41 个业务模块（controller / service / mapper / model / dto）
+    ├─ src/main/resources/
+    │  ├─ backend/       管理后台（69 页，免构建）
+    │  ├─ front/         用户点餐 H5（26 页）
+    │  ├─ rider/         骑手配送 H5（8 页）
+    │  └─ db/migration/  Flyway V1–V17
+    ├─ miniapp/apps/     小程序：customer / rider / staff
+    ├─ db/               全量演示库脚本（未随仓库发布）
+    └─ docs/             迁移、设计与部署说明
+  items:
+    - title: 'module/'
+      desc: '41 个业务模块按交易、履约、经营、会员、平台分组，各自含 controller/service/mapper。'
+    - title: 'resources/backend|front|rider'
+      desc: '三端前端静态资源，Spring Boot 直接伺服；改完刷新即生效。'
+    - title: 'db/migration/'
+      desc: 'Flyway V1 全量表结构、V2 最小可登录数据，增量到 V17；全库 136 张表。'
+    - title: 'miniapp/apps/'
+      desc: '顾客、骑手、门店三个小程序工程，可构建 H5 产物做演示。'
+    - title: 'tests/'
+      desc: 'Playwright E2E 放本地，不随仓库发布；单元与集成测试在 src/test。'
+    - title: 'docs/'
+      desc: 'Flyway 迁移约定、既有结构漂移清单与部署说明。'
+  note: '全量演示库脚本体积大且有本地定制，未随仓库发布；需要走文末联系方式。'
+
+# 运行三步
+steps:
+  tagline: '快速开始'
+  title: '三步跑起整套系统'
+  subtitle: 'JDK 25 + MySQL + Redis；Flyway 首次启动自动建表并写入可登录账号。'
+  items:
+    - title: '准备环境'
+      description: 'JDK 25（JAVA_HOME 必须指向 25）、MySQL 8、Redis 8.10.3、Maven 3.9+；三端前端不需要 Node。'
+      icon: 'tabler:settings'
+    - title: '建库'
+      description: 'CREATE DATABASE xinfei CHARACTER SET utf8mb4；Flyway 启动时自动执行 V1–V17。'
+      icon: 'tabler:database'
+    - title: '启动'
+      description: 'mvn spring-boot:run；后台 /backend/index.html，点餐 /front/index.html，骑手 /rider/login.html。'
+      icon: 'tabler:player-play'
+
+# 技术栈（README「技术栈」表 + 运行环境）
+stack:
+  - group: '构建基线'
+    items:
+      - 'JDK 25'
+      - 'Spring Boot 4.0.10'
+      - 'Spring Framework 7'
+      - 'MyBatis-Plus 3.5.17'
+  - group: '数据与缓存'
+    items:
+      - 'MySQL 8.4.13'
+      - 'Redis 8.10.3'
+      - 'Flyway 12.4.0'
+      - 'HikariCP 7.0.2'
+  - group: '支付与消息'
+    items:
+      - '微信支付 V3'
+      - '支付宝 SDK'
+      - 'SSE / WebSocket'
+      - '阿里云短信'
+  - group: '前端与 AI'
+    items:
+      - 'Vue 3.5.44'
+      - 'Element Plus 2.14.7'
+      - 'Vant 4.10.2'
+      - 'DeepSeek / Qwen / GLM'
+
+# 常见问题
+faq:
+  tagline: '常见问题'
+  title: '接手前会问的几件事'
+  items:
+    - title: '演示账号是什么？'
+      description: '后台、用户点餐、骑手端统一 <code>admin</code> / <code>123456</code>，账号密码已预填；演示数据由前端 mock 应答，不连真实后端。'
+    - title: '三个前端要分别部署吗？'
+      description: '不用。三端都是免构建静态资源，放在 Spring Boot 的 <code>resources/backend</code>、<code>front</code>、<code>rider</code> 下，一个 Jar 同时伺服。'
+    - title: '支付是真的吗？'
+      description: '代码接的是微信支付 V3、支付宝与货到付款，回调走状态机、退款幂等；但演示站不连真实渠道，真实收款要自己配商户号与证书。'
+    - title: 'AI 默认能用吗？'
+      description: '默认走 Mock，不配 Key 也能看到流程；配了 DeepSeek / 通义千问 / OpenAI / 智谱任一供应商才真实调用，后台可热切换。'
+    - title: '1160 个测试怎么算的？'
+      description: '仓库内 <code>@Test</code> 统计 1160 个，JUnit 5 + Mockito + Spring Boot Test + 真实 MySQL/Redis 集成测试，JaCoCo 出覆盖率。'
+    - title: '授权怎么算？'
+      description: '默认 AGPL-3.0，可免费用、改、分发；对外提供服务须公开修改后的源码。闭源商用需商业许可，详见仓库 README 与 LICENSE。'
+
+# 末屏 CTA
+cta:
+  title: '从扫码点餐到日结对账'
+  subtitle: '三个端、41 个模块、136 张表都能在演示里点开；一个 Jar 部署，改完刷新就生效。'
+

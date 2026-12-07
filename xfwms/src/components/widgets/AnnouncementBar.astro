@@ -1,0 +1,28 @@
+---
+import { Icon } from 'astro-icon/components';
+---
+
+<div class="announcement-bar not-prose">
+  <div class="mx-auto flex h-9 max-w-7xl items-center justify-center gap-2.5 px-4 text-[0.75rem] text-muted">
+    <span class="rounded-[3px] border border-primary/35 bg-primary/10 px-1.5 py-0.5 font-medium text-primary">基线</span>
+    <span class="truncate text-default">Spring Boot 4.0.10 / Spring Cloud 2025.1.5 / JDK 25</span>
+    <span class="hidden text-hairline sm:inline" aria-hidden="true">|</span>
+    <span class="hidden sm:inline">Apache-2.0 开源，双平台官网与静态演示可用</span>
+    <a class="ml-1 hidden items-center gap-1 text-link hover:text-primary sm:inline-flex" href="#run">
+      快速开始
+      <Icon name="tabler:arrow-right" class="h-3.5 w-3.5" />
+    </a>
+  </div>
+</div>
+
+<style>
+  .announcement-bar {
+    position: relative;
+    z-index: 50;
+    border-bottom: 1px solid var(--aw-color-hairline);
+    background:
+      linear-gradient(90deg, var(--aw-glow-warm) 0%, transparent 32%),
+      linear-gradient(270deg, var(--aw-glow-soft) 0%, transparent 36%),
+      var(--aw-color-panel);
+  }
+</style>

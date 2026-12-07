@@ -1,0 +1,68 @@
+---
+import { Icon } from 'astro-icon/components';
+import SectionHead from '~/components/ui/SectionHead.astro';
+
+interface Item {
+  title: string;
+  description?: string;
+}
+
+interface Props {
+  id?: string;
+  tagline?: string;
+  title?: string;
+  subtitle?: string;
+  items?: Item[];
+  schema?: boolean;
+}
+
+const { id = 'faq', tagline, title, subtitle, items = [], schema = false } = Astro.props;
+
+const plain = (html = '') =>
+  html
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+
+const faqSchema = schema
+  ? {
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: items.map(({ title: question, description }) => ({
+        '@type': 'Question',
+        name: plain(question),
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: plain(description ?? ''),
+        },
+      })),
+    }
+  : null;
+---
+
+<section id={id} class="scroll-mt-28">
+  <div class="mx-auto max-w-7xl px-5 py-14 sm:px-6 md:py-20">
+    <SectionHead tagline={tagline} title={title} subtitle={subtitle} />
+
+    <div class="mx-auto mt-8 max-w-3xl divide-y divide-hairline border-y border-hairline">
+      {
+        items.map((item, index) => (
+          <details name={`faq-${id}`} open={index === 0} class="group">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-5 py-5 outline-offset-4 [&::-webkit-details-marker]:hidden">
+              <h3 class="pr-4 text-[0.9375rem] font-medium leading-[1.6] text-heading md:text-[1rem]">{item.title}</h3>
+              <Icon
+                name="tabler:chevron-down"
+                class="h-4 w-4 shrink-0 text-muted transition-transform duration-200 group-open:rotate-180 group-open:text-primary"
+              />
+            </summary>
+            {item.description && (
+              <p class="pb-5 pr-10 text-[0.875rem] leading-[1.8] text-muted" set:html={item.description} />
+            )}
+          </details>
+        ))
+      }
+    </div>
+  </div>
+
+  {faqSchema && <script is:inline type="application/ld+json" set:html={JSON.stringify(faqSchema)} />}
+</section>

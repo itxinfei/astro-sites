@@ -1,0 +1,23 @@
+# 依赖与构建产物（每个站点独立安装，不入库）
+node_modules/
+dist/
+.astro/
+.vite/
+
+# 日志与临时文件
+*.log
+npm-debug.log*
+.pnpm-debug.log*
+
+# 系统文件
+.DS_Store
+Thumbs.db
+
+# 本地环境变量（禁止入库）
+.env
+.env.*
+# xfwms 目录下的旧构建副本（正式产物在 xfwms 仓库 docs/）
+xfwms/docs/
+
+# 编辑器备份
+*.bak-*

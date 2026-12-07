@@ -1,0 +1,91 @@
+---
+// 母版首页：只负责按顺序组装，文案与条目全部来自 src/data/home.yaml
+// 换项目：改 data/site.yaml + data/home.yaml，本文件不动
+import PageLayout from '~/layouts/PageLayout.astro';
+
+import Hero from '~/components/widgets/Hero.astro';
+import Stats from '~/components/widgets/Stats.astro';
+import Features2 from '~/components/widgets/Features2.astro';
+import ModuleTree from '~/components/widgets/ModuleTree.astro';
+import DemoMatrix from '~/components/widgets/DemoMatrix.astro';
+import Steps2 from '~/components/widgets/Steps2.astro';
+import FAQs from '~/components/widgets/FAQs.astro';
+import CallToAction from '~/components/widgets/CallToAction.astro';
+
+import { load } from 'js-yaml';
+import siteRaw from '~/data/site.yaml?raw';
+import homeRaw from '~/data/home.yaml?raw';
+
+const site: any = load(siteRaw);
+const home: any = load(homeRaw);
+
+const metadata = {
+  title: `${site.brand.name} · ${site.brand.full}`,
+  description: `${site.brand.name}：${home.hero.subtitle}`,
+  openGraph: { type: 'website' },
+};
+
+// 首屏只放两个平台的演示站按钮；仓库入口在顶栏（navigation.ts 读 site.repos）
+const demoEnd = (site.demos?.ends ?? [])[0];
+const demoActions = (site.demos?.platforms ?? [])
+  .filter((p: any) => p.base && demoEnd?.path)
+  .map((p: any) => ({
+    variant: 'primary',
+    text: `${p.short ?? p.name} 在线演示`,
+    href: `${p.base}${demoEnd.path}`,
+    target: '_blank',
+    icon: p.name === 'Cloudflare Pages' ? 'tabler:cloud' : 'tabler:brand-github',
+  }));
+
+const heroActions = [...demoActions];
+
+const ctaActions = [
+  { variant: 'primary', text: 'GitHub 仓库', href: site.repos.github, target: '_blank', icon: 'tabler:brand-github' },
+  ...(site.repos.upstream
+    ? [{ text: site.repos.upstreamName || '上游仓库', href: site.repos.upstream, target: '_blank' }]
+    : []),
+];
+---
+
+<PageLayout metadata={metadata}>
+  <Hero
+    badge={home.hero.badge}
+    tagline={home.hero.tagline}
+    title={home.hero.title}
+    subtitle={home.hero.subtitle}
+    actions={heroActions}
+    image={{ ...home.hero.image, aspect: 'auto' }}
+  />
+
+  <DemoMatrix subtitle={site.demos.subtitle} platforms={site.demos.platforms} ends={site.demos.ends} />
+
+  <Stats stats={home.stats} classes={{ container: 'py-10 md:py-12' }} />
+
+  {
+    home.sections.map((section) => (
+      <Features2
+        id={section.id}
+        tagline={section.tagline}
+        title={section.title}
+        subtitle={section.subtitle}
+        columns={section.columns}
+        items={section.items}
+      />
+    ))
+  }
+
+  <ModuleTree {...home.modules} />
+
+  <Steps2
+    id="run"
+    tagline={home.steps.tagline}
+    title={home.steps.title}
+    subtitle={home.steps.subtitle}
+    items={home.steps.items}
+    callToAction={{ text: '查看配套资料（Doc）', href: 'https://github.com/itxinfei/taotao-parent/tree/latest_branch/Doc', target: '_blank' }}
+  />
+
+  <FAQs id="faq" tagline={home.faq.tagline} title={home.faq.title} items={home.faq.items} schema />
+
+  <CallToAction title={home.cta.title} subtitle={home.cta.subtitle} actions={ctaActions} />
+</PageLayout>

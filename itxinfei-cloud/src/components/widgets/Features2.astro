@@ -1,0 +1,64 @@
+---
+import { Icon } from 'astro-icon/components';
+import Button from '~/components/ui/Button.astro';
+import Headline from '~/components/ui/Headline.astro';
+import WidgetWrapper from '~/components/ui/WidgetWrapper.astro';
+import { getColumnsClass } from '~/utils/utils';
+import type { Features as Props } from '~/types';
+
+const {
+  title = await Astro.slots.render('title'),
+  subtitle = await Astro.slots.render('subtitle'),
+  tagline = await Astro.slots.render('tagline'),
+  items = [],
+  columns = 3,
+  defaultIcon,
+
+  id,
+  isDark = false,
+  classes = {},
+  bg = await Astro.slots.render('bg'),
+} = Astro.props;
+
+const columnsClass = getColumnsClass(columns);
+
+// 不用浮起的卡片：条目排成一张索引表，靠发丝线分行，靠留白分栏。
+const listClass = `grid gap-x-10 border-b border-hairline ${columnsClass}`;
+const cellClass =
+  'group min-w-0 border-t border-hairline py-5 md:py-6';
+---
+<WidgetWrapper id={id} isDark={isDark} containerClass={`max-w-6xl mx-auto ${classes?.container ?? ''}`} bg={bg}>
+  <Headline title={title} subtitle={subtitle} tagline={tagline} classes={classes?.headline as Record<string, string>} />
+
+  {
+    items.length > 0 && (
+      <div class={listClass}>
+        {items.map(({ title: itemTitle, description, icon, callToAction, href }) => {
+          // Items with `href` render as a link: the whole cell is clickable.
+          const Cell = href ? 'a' : 'div';
+          return (
+            <Cell href={href} class:list={[cellClass, href ? 'block' : '']}>
+              <div class="flex items-center gap-2">
+                {(icon || defaultIcon) && (
+                  <Icon name={icon || defaultIcon} class="h-4 w-4 shrink-0 text-muted" />
+                )}
+                <h3 class="text-[1rem] font-semibold leading-[1.4] tracking-[-0.008em]">{itemTitle}</h3>
+              </div>
+              {description && (
+                <p
+                  class="mt-2 max-w-[36ch] text-[0.9375rem] leading-[1.7] text-muted"
+                  set:html={description}
+                />
+              )}
+              {callToAction && !href && (
+                <div class="mt-3">
+                  <Button {...callToAction} />
+                </div>
+              )}
+            </Cell>
+          );
+        })}
+      </div>
+    )
+  }
+</WidgetWrapper>

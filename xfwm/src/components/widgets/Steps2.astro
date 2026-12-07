@@ -1,0 +1,69 @@
+---
+import WidgetWrapper from '~/components/ui/WidgetWrapper.astro';
+import Headline from '~/components/ui/Headline.astro';
+import Button from '~/components/ui/Button.astro';
+import type { Steps as Props } from '~/types';
+
+const {
+  title = await Astro.slots.render('title'),
+  subtitle = await Astro.slots.render('subtitle'),
+  tagline,
+  callToAction = await Astro.slots.render('callToAction'),
+  items = [],
+  isReversed = false,
+
+  id,
+  isDark = false,
+  classes = {},
+  bg = await Astro.slots.render('bg'),
+} = Astro.props;
+---
+
+<WidgetWrapper id={id} isDark={isDark} containerClass={`max-w-6xl mx-auto ${classes?.container ?? ''}`} bg={bg}>
+  <div class={`flex flex-col gap-8 md:gap-12 md:flex-row ${isReversed ? 'md:flex-row-reverse' : ''}`}>
+    <div class={`w-full lg:w-1/2 gap-8 md:gap-12 ${isReversed ? 'lg:ml-16 md:ml-8 ml-0' : 'lg:mr-16 md:mr-8 mr-0'}`}>
+      <Headline
+        title={title}
+        subtitle={subtitle}
+        tagline={tagline}
+        classes={{
+          container: 'mb-4 md:mb-8 text-left',
+          title: 'mb-4 text-[2rem] md:text-[2.5rem] font-semibold font-heading tracking-[-0.022em] leading-[1.14]',
+          subtitle: 'mb-8 text-[1.0625rem] leading-[1.7] text-muted dark:text-slate-400',
+          ...((classes?.headline as Record<string, string>) ?? {}),
+        }}
+      />
+
+      <div class="w-full text-left">
+        {
+          typeof callToAction === 'string' ? (
+            <Fragment set:html={callToAction} />
+          ) : (
+            callToAction &&
+            callToAction.text &&
+            callToAction.href && <Button variant={callToAction.variant ?? 'secondary'} {...callToAction} class="mb-12 w-auto" />
+          )
+        }
+      </div>
+    </div>
+    <div class="w-full lg:w-1/2 px-0">
+      <ul class="divide-y divide-hairline border-t border-hairline">
+        {
+          items && items.length
+            ? items.map(({ title: title2, description, icon }, index) => (
+                <li class="grid grid-cols-[2.5rem_minmax(0,1fr)] gap-4 py-5 first:pt-4 last:pb-0">
+                  <span class="pt-0.5 font-mono text-[0.8125rem] leading-none text-muted">
+                    {String(index + 1).padStart(2, '0')}
+                  </span>
+                  <div class="min-w-0">
+                    <h3 class="mb-1.5 text-[1rem] font-semibold tracking-[-0.008em]" set:html={title2} />
+                    <p class="text-[0.9375rem] leading-[1.7] text-muted" set:html={description} />
+                  </div>
+                </li>
+              ))
+            : ''
+        }
+      </ul>
+    </div>
+  </div>
+</WidgetWrapper>

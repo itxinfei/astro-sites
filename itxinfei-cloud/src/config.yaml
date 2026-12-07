@@ -1,0 +1,39 @@
+site:
+  name: Itxinfei
+  site: 'https://itxinfei.github.io/itxinfei-cloud'
+  base: '/itxinfei-cloud'
+  trailingSlash: true
+
+# Default SEO metadata
+metadata:
+  title:
+    default: Itxinfei，微服务快速开发平台
+    template: '%s — Itxinfei'
+  description: 'Itxinfei：基于 Spring Cloud 2025.1.5 + Spring Boot 4.0.10 的微服务快速开发平台，权限、代码生成与多租户开箱即用。'
+  robots:
+    index: true
+    follow: true
+  openGraph:
+    site_name: Itxinfei
+    images:
+      - url: '~/assets/images/default.png'
+        width: 1200
+        height: 628
+    type: website
+
+i18n:
+  language: zh-CN
+  textDirection: ltr
+
+apps:
+  blog:
+    isEnabled: false
+
+analytics:
+  vendors:
+    googleAnalytics:
+      id: null
+
+ui:
+  # 官网提供亮色与暗色两套主题：默认亮色，右上角可切换并记住选择
+  theme: 'light'

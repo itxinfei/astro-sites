@@ -1,0 +1,51 @@
+---
+// 工程结构段：左代码树 + 右模块说明。母版通用组件，内容全部来自 home.yaml。
+interface Props {
+  tagline?: string;
+  title?: string;
+  subtitle?: string;
+  tree: string;
+  items?: Array<{ title: string; desc: string }>;
+  note?: string;
+  code?: string;
+}
+
+const { tagline, title, subtitle, tree, items = [], note, code } = Astro.props;
+---
+
+<section id="modules" class="max-w-7xl mx-auto px-4 sm:px-6 py-16 md:py-20 scroll-mt-[76px]">
+  <div class="text-center max-w-2xl mx-auto mb-12">
+    {tagline && <p class="text-sm font-bold tracking-widest uppercase text-primary mb-3">{tagline}</p>}
+    {title && <h2 class="text-4xl md:text-5xl font-bold tracking-tighter mb-4">{title}</h2>}
+    {subtitle && <p class="text-xl text-muted">{subtitle}</p>}
+  </div>
+  <div class="grid md:grid-cols-2 gap-10 items-start">
+    <pre
+      class="min-w-0 font-mono text-[13px] leading-6 overflow-x-auto rounded-xl bg-[#14161A] text-[#E7E9EE] p-6 border border-[#2C3139]"><code
+        set:html={tree}
+      /></pre>
+    <ul class="space-y-5">
+      {
+        items.map((item) => (
+          <li class="flex gap-3">
+            <span class="mt-[9px] h-2 w-2 shrink-0 rounded-[2px] bg-primary" aria-hidden="true"></span>
+            <div class="min-w-0">
+              <p class="font-semibold text-lg">{item.title}</p>
+              <p class="text-muted mt-1">{item.desc}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+  {
+    note && (
+      <p class="mt-8 text-sm text-muted">
+        {note}{' '}
+        {code && (
+          <code class="px-1.5 py-0.5 rounded bg-gray-100 dark:bg-gray-800">{code}</code>
+        )}
+      </p>
+    )
+  }
+</section>

@@ -1,0 +1,75 @@
+# ============================================================
+# 项目级配置 —— 换一个项目，只改这个文件 + home.yaml
+# 品牌名 / 主色 / 仓库 / 联系方式 / 演示入口 / SEO 都在这里
+# ============================================================
+
+brand:
+  name: 心飞外卖
+  full: 餐饮全栈管理系统
+  glyph: TAKEOUT
+  # 主色（RGB 三元组，不含 rgb()）。品牌橙 #FF7A00，亮色下深字/白字均按对比度取。
+  accentLight: '255 122 0'
+  accentDark: '255 162 77'
+
+repos:
+  gitee: 'https://gitee.com/itxinfei/xfwm'
+  github: 'https://github.com/itxinfei/xfwm'
+
+license: 'AGPL-3.0'
+
+# 在线演示：两个平台各部署一份，首屏直接给两个平台的按钮。
+# base 不带尾斜杠，path 以 / 开头、以 / 结尾。
+demos:
+  subtitle: '两个平台同一套构建产物；演示站先登录，账号 admin、密码 123456。'
+  platforms:
+    - name: 'Cloudflare Pages'
+      short: 'Cloudflare'
+      base: 'https://itxinfei-xfwm.pages.dev/xfwm'
+      note: '国内访问稳定，演示请优先点这里'
+      icon: 'tabler:cloud'
+      recommended: true
+    - name: 'GitHub Pages'
+      short: 'GitHub'
+      base: 'https://itxinfei.github.io/xfwm'
+      note: '国内网络常打不开，作为海外备用入口'
+      icon: 'tabler:brand-github'
+  ends:
+    - name: '后台管理端'
+      page: 'Vue 3 + Element Plus'
+      desc: '登录后进数据概览；商品、订单、堂食、履约、库存、会员、营销、报表、财务都能点开。'
+      path: '/demo/admin/#/login'
+      note: '演示数据由前端 mock 应答，不连真实后端；账号密码已预填。'
+      cta: '进入后台'
+    - name: '用户点餐 H5'
+      page: 'Vue 3 + Vant 4'
+      desc: '扫码点餐、外卖到家、购物车、订单与会员中心，按手机宽度渲染。'
+      path: '/demo/app/'
+      note: '先登录再进点餐页；数据为本地假数据。'
+      cta: '去点餐'
+    - name: '骑手配送 H5'
+      page: 'Vue 3 + Vant 4'
+      desc: '抢单大厅、取餐、送达、GPS 上报与收入统计，骑手日常作业界面。'
+      path: '/demo/rider/login'
+      note: '先登录再进工作台；账号密码已预填。'
+      cta: '进骑手端'
+    - name: '微信点餐演示'
+      page: '小程序 H5 构建产物'
+      desc: '微信点餐小程序按 H5 方式跑在浏览器里，看菜单、下单与订单页。'
+      path: '/demo/miniapp/'
+      note: '先登录再进页面；仅演示界面，不调微信接口。'
+      cta: '看小程序'
+
+# 页脚联系块（全系列统一四行）
+contact:
+  author: 'Itxinfei（心飞系列）'
+  email: '747011882@qq.com'
+  qq: '747011882'
+  qqGroup: '661543188'
+  note: '来信请说明来意 —— 项目问题、使用反馈或合作。'
+
+# 页脚次级链接行（用 · 连接）
+footerNote: []
+
+
+
+

@@ -1,0 +1,22 @@
+---
+// 品牌标：心飞仓储横版标（蓝 + 墨），随主题切换两版透明 PNG
+---
+
+<span class="flex items-end gap-1.5">
+  <img
+    src={`${import.meta.env.BASE_URL.replace(/\/+$/, '')}/logo-light.png`}
+    alt="心飞仓储 XINFEI WMS"
+    width="480"
+    height="160"
+    class="h-8 w-auto dark:hidden md:h-9"
+    loading="eager"
+  />
+  <img
+    src={`${import.meta.env.BASE_URL.replace(/\/+$/, '')}/logo-dark.png`}
+    alt="心飞仓储 XINFEI WMS"
+    width="480"
+    height="160"
+    class="hidden h-8 w-auto dark:block md:h-9"
+    loading="eager"
+  />
+</span>

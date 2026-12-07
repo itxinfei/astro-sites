@@ -1,0 +1,208 @@
+# ============================================================
+# 首页内容 —— 骨架固定，只换这里的文案与条目
+# 所有事实来自 README 与 docs/config，不写未核实的内容
+# ============================================================
+
+hero:
+  badge: 'Spring Boot 4.0.10 + JDK 25'
+  tagline: ''
+  title: '微服务快速开发平台'
+  subtitle: 'Spring Cloud 2025.1.5 + Spring Boot 4.0.10 + JDK 25。网关统一鉴权、XSS 防护、Seata 分布式事务，支持多业务系统并行开发，代码简洁、注释齐全，可作为后端服务的开发脚手架。'
+  image:
+    src: '/itxinfei-workbench.png'
+    alt: 'Itxinfei 管理后台工作台截图：左侧菜单、顶部标签页、四张指标卡与访问趋势折线图'
+    width: 2880
+    height: 1424
+
+stats:
+  - amount: '8'
+    title: '顶层模块'
+  - amount: '12'
+    title: '平台能力'
+  - amount: '6'
+    title: '管理能力'
+  - amount: '4'
+    title: '架构阶段'
+
+# 通用能力块，按顺序渲染：阶段 / 管理能力 / 十二项能力
+sections:
+  - id: stages
+    tagline: '架构路线'
+    title: '从基础框架到系统监测'
+    subtitle: '这套平台只做基础能力，不涉及具体行业业务，四个阶段逐层搭起来。'
+    columns: 4
+    items:
+      - title: '基础框架'
+        description: '统一依赖与公共模块，提供可直接二次开发的工程骨架。'
+        icon: 'tabler:box'
+      - title: '分布式微服务架构'
+        description: 'Gateway 统一入口，Nacos 注册配置，OpenFeign 服务互调。'
+        icon: 'tabler:network'
+      - title: '工具集成'
+        description: 'knife4j 聚合文档、字典自动回显、灰度发布等常用工具。'
+        icon: 'tabler:tools'
+      - title: '系统监测'
+        description: 'Spring Boot Admin、SkyWalking、ELK 覆盖服务与链路。'
+        icon: 'tabler:activity'
+
+  - id: management
+    tagline: '管理能力'
+    title: '底座自带的管理能力'
+    subtitle: '租户、组织、权限、系统设置、网关、监控六块，是通用底座，不含行业业务。'
+    columns: 3
+    items:
+      - title: '租户管理'
+        description: '超级用户角色管理所有租户的创建。'
+        icon: 'tabler:building'
+      - title: '组织管理'
+        description: '部门、用户数据维护，重置用户密码。'
+        icon: 'tabler:users'
+      - title: '权限设置'
+        description: '数据权限、角色管理、角色绑定用户与菜单资源授权。'
+        icon: 'tabler:key'
+      - title: '系统设置'
+        description: '菜单、附件、字典、行政地区、系统参数、应用管理。'
+        icon: 'tabler:settings'
+      - title: '网关管理'
+        description: '限流、阻止访问、注册中心。'
+        icon: 'tabler:route'
+      - title: '系统监控'
+        description: '接口文档、服务监控、SkyWalking、ELK 日志。'
+        icon: 'tabler:gauge'
+
+  - id: capabilities
+    tagline: '能力清单'
+    title: '十二项能力与实现方式'
+    subtitle: 'README 逐条列出的能力与实现方式，不在这里扩写没有落地的功能。'
+    columns: 4
+    items:
+      - title: '注册与发现'
+        description: 'Nacos 注册发现，OpenFeign 互调，远程调用与本地方法体验一致。'
+        icon: 'tabler:network'
+      - title: '服务鉴权'
+        description: 'JWT 加强服务之间调度的权限验证。'
+        icon: 'tabler:shield-lock'
+      - title: '熔断机制'
+        description: 'Sentinel 熔断降级，避免服务调用雪崩。'
+        icon: 'tabler:bolt'
+      - title: '服务监控'
+        description: 'Spring Boot Admin 监控各独立 Service 运行状态。'
+        icon: 'tabler:activity'
+      - title: '链路监控'
+        description: 'SkyWalking 全链路性能监控，跨应用调用链集中呈现。'
+        icon: 'tabler:chart-line'
+      - title: '数据权限'
+        description: '基于 MyBatis 拦截器实现。'
+        icon: 'tabler:database'
+      - title: 'XSS 防护'
+        description: '过滤器对所有请求的表单参数做过滤。'
+        icon: 'tabler:shield-check'
+      - title: '在线 API'
+        description: 'knife4j 做成 starter，Spring Boot 项目可直接接入。'
+        icon: 'tabler:file-code'
+      - title: '分布式事务'
+        description: '集成 Seata，对业务 0 侵入。'
+        icon: 'tabler:stack-2'
+      - title: '字典自动查询'
+        description: '跨表、跨库、跨服务的分页与单对象属性回显。'
+        icon: 'tabler:list'
+      - title: '灰度发布'
+        description: '修改 Spring LoadBalancing 负载均衡策略实现。'
+        icon: 'tabler:route'
+      - title: '接口监控'
+        description: '支持自定义参数，也可监控其他服务接口。'
+        icon: 'tabler:gauge'
+
+# 工程结构（代码树 + 注释列表）
+modules:
+  tagline: '工程结构'
+  title: '八个顶层模块'
+  subtitle: '按 api / auth / boot / common / core / gateway / ops / upms 分包，共八个顶层模块。'
+  tree: |
+    Itxinfei
+    ├─ itxinfei-api        Feign API（resource / system / user）
+    ├─ itxinfei-auth       授权登录
+    ├─ itxinfei-boot       单体启动
+    ├─ itxinfei-common     常量、枚举、校验
+    ├─ itxinfei-core
+    │  ├─ ai  asterisk  auth  boot  dbs  dependencies
+    │  ├─ deploy  exception  feign  log  nacos
+    │  └─ redis  seata  swagger  util
+    ├─ itxinfei-gateway    网关
+    ├─ itxinfei-ops        admin / doc / log
+    └─ itxinfei-upms       resource / system / user
+  items:
+    - title: 'itxinfei-gateway'
+      desc: '网关：统一鉴权、限流、路由。'
+    - title: 'itxinfei-auth'
+      desc: '授权登录，JWT 令牌签发与校验。'
+    - title: 'itxinfei-upms'
+      desc: '核心业务：user / system / resource。'
+    - title: 'itxinfei-ops'
+      desc: '运维：Boot Admin、聚合文档、日志服务。'
+    - title: 'itxinfei-core'
+      desc: '工具包：dbs / redis / seata / swagger / log / deploy。'
+    - title: 'itxinfei-api / common / boot'
+      desc: 'Feign API、公共常量与校验、单体启动模块。'
+  note: 'asterisk / ai / deploy 模块在本项目保留，前端源码在 itxinfei-ui 子目录，按心飞系列统一规范维护。'
+
+# 运行三步
+steps:
+  tagline: '快速开始'
+  title: '三步把工程跑起来'
+  subtitle: '先准备中间件，再选启动形态，最后打开前端。'
+  items:
+    - title: '准备中间件'
+      description: '按仓库根 DEPLOY.md 起好 MySQL、Redis、Nacos，导入 sql 目录脚本；Nacos 的 dataId 清单与常见坑也在同一份文档里。'
+      icon: 'tabler:database'
+    - title: '选择启动形态'
+      description: '单体调试用 itxinfei-boot；微服务形态按 gateway / auth / upms / ops 分别启动。'
+      icon: 'tabler:stack-2'
+    - title: '访问'
+      description: '前端在 itxinfei-ui 子目录（Vue 3 + Element Plus），构建产物即上方「在线演示」区，可直接登录体验。'
+      icon: 'tabler:browser'
+
+# 技术栈（README「技术栈」表 + 运行环境）
+stack:
+  - group: '构建基线'
+    items:
+      - 'JDK 25'
+      - 'Spring Boot 4.0.10'
+      - 'Spring Cloud 2025.1.5'
+      - 'Spring AI 2.1'
+      - 'Redisson 4.8'
+      - 'Maven 3.9'
+  - group: '运行环境'
+    items:
+      - 'MySQL 8'
+      - 'Redis'
+      - 'Nacos'
+      - 'Sentinel'
+      - 'Seata'
+      - 'SkyWalking'
+      - 'MyBatis-Flex'
+  - group: '前端'
+    items:
+      - 'Vue 3'
+      - 'Element Plus'
+
+# 常见问题
+faq:
+  tagline: '常见问题'
+  title: '接手前会问的几件事'
+  items:
+    - title: '这个仓库是谁在维护？'
+      description: '本仓库由心飞（itxinfei）独立维护，已升级到 Spring Boot 4.0.10、Spring Cloud 2025.1.5、JDK 25，按心飞系列的业务线独立演进。主干在 <a class="text-link hover:underline" href="https://gitee.com/itxinfei/itxinfei-cloud" target="_blank" rel="noopener">gitee.com/itxinfei/itxinfei-cloud</a>，GitHub 为同步镜像。'
+    - title: '基线版本是多少？'
+      description: 'Spring Boot 4.0.10、Spring Cloud 2025.1.5、JDK 25、Spring AI 2.1、Redisson 4.8；因 Boot 4 移除 Undertow，统一改用 Tomcat。'
+    - title: '怎么拿到新版本？'
+      description: 'master 为最新稳定版，dev 为开发分支（可能有编译错误或漏提交），tag 对应固定版本；直接 git pull origin master 或切到对应 tag 即可。'
+    - title: '演示账号是什么？'
+      description: '后台演示的账号已预填在登录框，点登录即可进入工作台；演示数据由前端 mock 应答，不连真实后端，也没有写入，随时可用左下角「重置演示数据」还原。'
+    - title: '分支怎么用？'
+      description: 'master 为最新稳定版，dev 是开发分支（可能有编译错误或漏提交），tag 对应固定版本。'
+
+# 末屏 CTA
+cta:
+  title: '开箱即用的微服务底座'
+  subtitle: '网关鉴权、多租户、代码生成、监控运维内置；master 为稳定版，dev 为开发分支。'

@@ -1,0 +1,181 @@
+---
+// 视觉系统：亮色为主、暗色可切。
+// 亮色 = 白底 + 浅灰分区 + 深蓝交互 + 品牌金点缀；暗色 = 深空蓝黑 + 发丝线 + 品牌金。
+// 所有颜色只在这里定义，组件不写裸值（渐变里的半透明叠加也用这里的变量）。
+---
+
+<style is:inline>
+  :root {
+    color-scheme: light;
+
+    --aw-font-sans: "Geist Variable", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+    --aw-font-serif: "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+    --aw-font-heading: "Geist Variable", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+
+    /* 交互色：品牌蓝 #2563EB，亮色下白字对比 4.5:1 以上 */
+    --aw-color-primary: rgb(204 0 41);
+    --aw-color-secondary: rgb(168 0 34);
+    --aw-color-link: rgb(204 0 41);
+    --aw-color-blue: rgb(204 0 41);
+    /* 仓储琥珀：只做点缀（段头短线、统计数字、徽章），取能压在白底上的深琥珀 */
+    --aw-color-accent: rgb(180 83 9);
+    --aw-color-brand: rgb(204 0 41);
+    --aw-color-brand-strong: rgb(168 0 34);
+    --aw-color-on-brand: rgb(255 255 255);
+
+    --aw-color-text-heading: rgb(17 24 39);
+    --aw-color-text-default: rgb(55 65 81);
+    --aw-color-text-muted: rgb(107 114 128);
+
+    --aw-color-bg-page: rgb(255 255 255);
+    --aw-color-bg-page-dark: rgb(5 10 20);
+    --aw-color-panel: rgb(247 249 252);
+    --aw-color-panel-raised: rgb(255 255 255);
+    --aw-color-hairline: rgb(226 231 239);
+    --aw-color-code-bg: rgb(249 250 252);
+
+    --aw-color-bar: rgb(255 255 255);
+    --aw-color-bar-border: rgb(226 231 239);
+    --aw-color-stage: rgb(248 250 253);
+    --aw-color-stage-deep: rgb(241 245 250);
+    --aw-color-stage-glow: rgb(204 0 41);
+
+    /* 装饰层：网格线、光晕、面板投影 */
+    --aw-grid-line: rgb(17 24 39 / 5%);
+    --aw-glow-soft: rgb(58 126 219 / 10%);
+    --aw-glow-warm: rgb(239 183 76 / 12%);
+    --aw-ring-line: rgb(204 0 41 / 10%);
+    --aw-panel-shadow: 0 18px 44px -34px rgb(15 23 42 / 30%);
+
+    /* 缓动：起手快、落点稳 */
+    --aw-ease-out-tech: cubic-bezier(0.16, 1, 0.3, 1);
+    --aw-ease-press: cubic-bezier(0.3, 0.7, 0.4, 1);
+  }
+
+  .dark {
+    color-scheme: dark;
+
+    --aw-color-primary: rgb(255 122 144);
+    --aw-color-secondary: rgb(255 80 110);
+    --aw-color-link: rgb(255 160 176);
+    --aw-color-blue: rgb(255 80 110);
+    --aw-color-accent: rgb(242 180 92);
+    --aw-color-brand: rgb(255 122 144);
+    --aw-color-brand-strong: rgb(255 80 110);
+    --aw-color-on-brand: rgb(6 13 26);
+
+    --aw-color-text-heading: rgb(243 247 253);
+    --aw-color-text-default: rgb(219 229 243);
+    --aw-color-text-muted: rgb(148 166 192);
+
+    --aw-color-bg-page: rgb(5 10 20);
+    --aw-color-panel: rgb(10 19 34);
+    --aw-color-panel-raised: rgb(15 28 49);
+    --aw-color-hairline: rgb(31 47 73);
+    --aw-color-code-bg: rgb(6 13 26);
+
+    --aw-color-bar: rgb(5 10 20);
+    --aw-color-bar-border: rgb(31 47 73);
+    --aw-color-stage: rgb(9 17 31);
+    --aw-color-stage-deep: rgb(5 10 20);
+    --aw-color-stage-glow: rgb(190 30 60);
+
+    --aw-grid-line: rgb(255 140 160 / 6%);
+    --aw-glow-soft: rgb(204 0 41 / 24%);
+    --aw-glow-warm: rgb(239 183 76 / 8%);
+    --aw-ring-line: rgb(255 122 144 / 14%);
+    --aw-panel-shadow: 0 28px 80px -42px rgb(0 0 0 / 80%);
+  }
+
+  ::selection {
+    background-color: rgb(239 183 76 / 38%);
+    color: rgb(26 19 5);
+  }
+
+  /* 排版基线：大字号收紧字距与行高，正文保持 1.75 行高 */
+  body {
+    font-optical-sizing: auto;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    line-height: 1.75;
+    letter-spacing: normal;
+  }
+
+  h1,
+  h2 {
+    letter-spacing: -0.012em;
+    line-height: 1.16;
+  }
+
+  h3 {
+    letter-spacing: -0.004em;
+    line-height: 1.4;
+  }
+
+  /* 数字统一等宽，滚动或换值时列宽不跳 */
+  .tabular,
+  dl dt,
+  table td {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* 触控：去掉双击缩放延迟与点击高亮，反馈交给 :active */
+  a,
+  button,
+  summary,
+  [role='button'] {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* 键盘焦点：统一 2px 品牌色描边，鼠标点击不出现 */
+  a:focus-visible,
+  summary:focus-visible {
+    outline: 2px solid var(--aw-color-accent);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  /* 锚点跳转留出固定顶栏的高度 */
+  html {
+    scroll-padding-top: 5.5rem;
+  }
+
+  /* 主题切换：只过渡底色与文字色，避免整页闪白 */
+  @media (prefers-reduced-motion: no-preference) {
+    body,
+    #header,
+    footer,
+    section,
+    .hero-wrap {
+      transition:
+        background-color 240ms ease,
+        border-color 240ms ease,
+        color 240ms ease;
+    }
+  }
+
+  /* 减弱动态：保留颜色与透明度变化，去掉位移与弹簧感 */
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+
+  /* 高对比：发丝线与次要文字加深，不改变布局 */
+  @media (prefers-contrast: more) {
+    :root {
+      --aw-color-hairline: rgb(148 163 184);
+      --aw-color-text-muted: rgb(71 85 105);
+    }
+  }
+</style>
+

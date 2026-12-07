@@ -1,0 +1,28 @@
+---
+interface Props {
+  tagline?: string;
+  title?: string;
+  subtitle?: string;
+  align?: 'center' | 'left';
+}
+
+const { tagline, title, subtitle, align = 'center' } = Astro.props;
+const centered = align === 'center';
+---
+
+<div class:list={['max-w-3xl', centered ? 'mx-auto text-center' : 'text-left']}>
+  {
+    tagline && (
+      <div class:list={['mb-4 flex items-center gap-2.5', centered ? 'justify-center' : '']}>
+        <span class="h-px w-7 bg-accent" aria-hidden="true"></span>
+        <span class="text-[0.8125rem] font-medium tracking-[0.08em] text-muted">{tagline}</span>
+      </div>
+    )
+  }
+  {title && <h2 class="text-[2rem] font-semibold leading-[1.22] text-heading md:text-[2.5rem]" set:html={title} />}
+  {
+    subtitle && (
+      <p class="mt-4 text-[1rem] leading-[1.75] text-muted md:text-[1.0625rem]" set:html={subtitle} />
+    )
+  }
+</div>

@@ -1,0 +1,175 @@
+---
+import { Icon } from 'astro-icon/components';
+import SectionHead from '~/components/ui/SectionHead.astro';
+
+interface DemoEnd {
+  name: string;
+  page?: string;
+  desc?: string;
+  note?: string;
+  path: string;
+  cta?: string;
+}
+
+interface Platform {
+  name: string;
+  short?: string;
+  base: string;
+  note?: string;
+  icon?: string;
+  recommended?: boolean;
+}
+
+interface Props {
+  id?: string;
+  tagline?: string;
+  title?: string;
+  subtitle?: string;
+  platforms?: Platform[];
+  ends?: DemoEnd[];
+}
+
+const { id = 'demo', tagline, title = '在线演示', subtitle, platforms = [], ends = [] } = Astro.props;
+
+// 两个平台共用一份演示端列表，靠顶部切换器改链接，不再并排复制两列
+const primary = platforms[0];
+const secondary = platforms[1];
+const hrefFor = (platform: Platform | undefined, path: string) => (platform ? `${platform.base}${path}` : '#');
+---
+
+<section id={id} class="scroll-mt-28 border-y border-hairline bg-panel">
+  <div class="mx-auto max-w-7xl px-5 py-14 sm:px-6 md:py-20">
+    <SectionHead tagline={tagline} title={title} subtitle={subtitle} />
+
+    <div class="mt-10 overflow-hidden rounded-xl border border-hairline bg-panel" data-demo-picker>
+      <div class="flex flex-col gap-3 border-b border-hairline px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:px-5">
+        <div
+          class="inline-flex w-full rounded-lg border border-hairline bg-panel-raised p-1 sm:w-auto"
+          role="group"
+          aria-label="切换演示平台"
+        >
+          {
+            platforms.map((platform, index) => (
+              <button
+                type="button"
+                class="demo-switch-btn inline-flex flex-1 items-center justify-center gap-2 rounded-md px-3 py-2 text-[0.8125rem] font-medium sm:flex-none"
+                data-platform-tab
+                data-index={index}
+                data-note={platform.note}
+                aria-pressed={index === 0 ? 'true' : 'false'}
+              >
+                <Icon name={platform.icon || 'tabler:world'} class="h-4 w-4" />
+                <span>{platform.short || platform.name.split(' ')[0]}</span>
+                {platform.recommended && <span class="demo-badge">推荐</span>}
+              </button>
+            ))
+          }
+        </div>
+        <p class="text-[0.75rem] leading-[1.6] text-muted sm:max-w-[22rem] sm:text-right" data-platform-note>
+          {primary?.note}
+        </p>
+      </div>
+
+      <div class="divide-y divide-hairline">
+        <div class="flex items-center justify-between gap-4 px-4 py-4 sm:px-5">
+          <div class="min-w-0">
+            <p class="text-[0.9375rem] font-medium text-heading">官网</p>
+            <p class="mt-1 text-[0.8125rem] text-muted">产品介绍、模块清单与文档入口</p>
+          </div>
+          <a
+            class="btn-secondary shrink-0 px-3 py-1.5 text-[0.8125rem]"
+            href={hrefFor(primary, '/')}
+            data-demo-link
+            data-href-0={hrefFor(primary, '/')}
+            data-href-1={hrefFor(secondary, '/')}
+            target="_blank"
+            rel="noopener"
+          >
+            访问官网
+          </a>
+        </div>
+
+        {
+          ends.map((end) => (
+            <div class="flex items-start justify-between gap-4 px-4 py-4 sm:px-5">
+              <div class="min-w-0">
+                <p class="text-[0.9375rem] font-medium text-heading">
+                  {end.name}
+                  {end.page && <span class="ml-1 font-normal text-muted">{end.page}</span>}
+                </p>
+                {end.desc && <p class="mt-1 text-[0.8125rem] leading-[1.65] text-muted">{end.desc}</p>}
+                {end.note && <p class="mt-1 text-[0.75rem] leading-[1.6] text-muted">{end.note}</p>}
+              </div>
+              <a
+                class="btn-primary shrink-0 px-3 py-1.5 text-[0.8125rem]"
+                href={hrefFor(primary, end.path)}
+                data-demo-link
+                data-href-0={hrefFor(primary, end.path)}
+                data-href-1={hrefFor(secondary, end.path)}
+                target="_blank"
+                rel="noopener"
+              >
+                {end.cta || '打开演示'}
+              </a>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  // 平台切换只改一份列表里的 href，内容不复制；无 JS 时默认落到主平台
+  document.querySelectorAll('[data-demo-picker]').forEach((picker) => {
+    const tabs = Array.from(picker.querySelectorAll('[data-platform-tab]'));
+    const links = Array.from(picker.querySelectorAll('[data-demo-link]'));
+    const note = picker.querySelector('[data-platform-note]');
+    if (tabs.length < 2) return;
+
+    const apply = (index) => {
+      tabs.forEach((tab, i) => {
+        tab.setAttribute('aria-pressed', i === index ? 'true' : 'false');
+      });
+      links.forEach((link) => {
+        const href = link.getAttribute(`data-href-${index}`);
+        if (href) link.setAttribute('href', href);
+      });
+      if (note) {
+        const text = tabs[index].dataset.note;
+        if (text) note.textContent = text;
+      }
+    };
+
+    tabs.forEach((tab, i) => tab.addEventListener('click', () => apply(i)));
+  });
+</script>
+
+<style>
+  .demo-switch-btn {
+    color: rgb(var(--aw-color-text-muted));
+    transition:
+      background-color 0.18s ease,
+      color 0.18s ease,
+      box-shadow 0.18s ease;
+  }
+  .demo-switch-btn:hover {
+    color: rgb(var(--aw-color-text-heading));
+  }
+  .demo-switch-btn[aria-pressed='true'] {
+    background: rgb(var(--aw-color-bg-page));
+    color: rgb(var(--aw-color-text-heading));
+    box-shadow: 0 1px 2px rgb(0 0 0 / 0.08);
+  }
+  .demo-badge {
+    border: 1px solid rgb(var(--aw-color-primary) / 0.35);
+    background: rgb(var(--aw-color-primary) / 0.1);
+    color: rgb(var(--aw-color-primary));
+    border-radius: 3px;
+    padding: 0 4px;
+    font-size: 10px;
+    font-weight: 500;
+    line-height: 16px;
+  }
+</style>
+

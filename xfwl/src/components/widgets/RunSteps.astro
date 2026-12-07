@@ -1,0 +1,94 @@
+---
+import { Icon } from 'astro-icon/components';
+import SectionHead from '~/components/ui/SectionHead.astro';
+
+interface Step {
+  title: string;
+  description?: string;
+  icon?: string;
+}
+
+interface StackGroup {
+  group: string;
+  items: string[];
+}
+
+interface Props {
+  id?: string;
+  tagline?: string;
+  title?: string;
+  subtitle?: string;
+  items?: Step[];
+  stack?: StackGroup[];
+  docsHref?: string;
+  uiHref?: string;
+  docsLabel?: string;
+  uiLabel?: string;
+}
+
+const { id = 'run', tagline, title, subtitle, items = [], stack = [], docsHref, uiHref, docsLabel = '部署说明 DEPLOY.md', uiLabel = '前端源码 itxinfei-ui' } = Astro.props;
+---
+
+<section id={id} class="scroll-mt-28">
+  <div class="mx-auto max-w-7xl px-5 py-14 sm:px-6 md:py-20">
+    <SectionHead tagline={tagline} title={title} subtitle={subtitle} />
+
+    <div class="mt-10 overflow-hidden rounded-xl border border-hairline bg-hairline">
+      <div class="grid gap-px md:grid-cols-3">
+        {
+          items.map((item, index) => (
+            <div class="min-w-0 bg-panel p-6 md:p-7">
+              <div class="flex items-center justify-between gap-4">
+                <span class="flex h-9 w-9 items-center justify-center rounded-md border border-hairline bg-panel-raised text-primary">
+                  <Icon name={item.icon || 'tabler:point'} class="h-[18px] w-[18px]" />
+                </span>
+                <span class="font-mono text-[0.75rem] text-muted">{String(index + 1).padStart(2, '0')}</span>
+              </div>
+              <h3 class="mt-4 text-[1rem] font-semibold text-heading">{item.title}</h3>
+              {item.description && <p class="mt-2 text-[0.875rem] leading-[1.75] text-muted">{item.description}</p>}
+            </div>
+          ))
+        }
+      </div>
+    </div>
+
+    {
+      stack.length > 0 && (
+        <div class="mt-8 overflow-hidden rounded-xl border border-hairline">
+          {stack.map((group) => (
+            <div class="grid gap-2 border-b border-hairline px-4 py-4 last:border-b-0 md:grid-cols-[8rem_minmax(0,1fr)] md:items-start md:gap-0 md:px-5">
+              <p class="pt-1 text-[0.8125rem] font-medium text-muted">{group.group}</p>
+              <div class="flex flex-wrap gap-2">
+                {group.items.map((item) => (
+                  <span class="rounded-md border border-hairline bg-panel-raised px-2.5 py-1 font-mono text-[0.75rem] leading-[1.4] text-default">
+                    {item}
+                  </span>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+      )
+    }
+
+    {
+      (docsHref || uiHref) && (
+        <p class="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-[0.8125rem] text-muted">
+          {docsHref && (
+            <a class="inline-flex items-center gap-1 py-1.5 text-link hover:text-primary" href={docsHref} target="_blank" rel="noopener">
+              {docsLabel}
+              <Icon name="tabler:arrow-up-right" class="h-3.5 w-3.5" />
+            </a>
+          )}
+          {uiHref && (
+            <a class="inline-flex items-center gap-1 py-1.5 text-link hover:text-primary" href={uiHref} target="_blank" rel="noopener">
+              {uiLabel}
+              <Icon name="tabler:arrow-up-right" class="h-3.5 w-3.5" />
+            </a>
+          )}
+        </p>
+      )
+    }
+  </div>
+</section>
+

@@ -1,0 +1,39 @@
+site:
+  name: 心飞物流
+  site: 'https://itxinfei-xfwl.pages.dev/xfwl'
+  base: '/xfwl'
+  trailingSlash: true
+
+# Default SEO metadata
+metadata:
+  title:
+    default: 心飞物流 · XINFEI TMS，四端一体的运输管理系统
+    template: '%s — 心飞物流'
+  description: '心飞物流 XINFEI TMS：管理端、客户端、快递员端、司机端四端一体，15 个微服务 + 单体版并存；订单、调度、在途、签收、结算全链路跑通，Drools 规则外置，Netty 自扛轨迹。'
+  robots:
+    index: true
+    follow: true
+  openGraph:
+    site_name: 心飞物流
+    images:
+      - url: '~/assets/images/default.png'
+        width: 1200
+        height: 628
+    type: website
+
+i18n:
+  language: zh-CN
+  textDirection: ltr
+
+apps:
+  blog:
+    isEnabled: false
+
+analytics:
+  vendors:
+    googleAnalytics:
+      id: null
+
+ui:
+  # 官网提供亮色与暗色两套主题：默认亮色，右上角可切换并记住选择
+  theme: 'light'

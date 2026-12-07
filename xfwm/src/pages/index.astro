@@ -1,0 +1,97 @@
+---
+// 首页：Nacos 式国产开源官网骨架
+// 文案与条目全部来自 src/data/home.yaml、site.yaml 与项目 README
+import PageLayout from '~/layouts/PageLayout.astro';
+
+import HeroCloud from '~/components/widgets/HeroCloud.astro';
+import StageTimeline from '~/components/widgets/StageTimeline.astro';
+import ManagementGrid from '~/components/widgets/ManagementGrid.astro';
+import CapabilityTable from '~/components/widgets/CapabilityTable.astro';
+import ModuleTree from '~/components/widgets/ModuleTree.astro';
+import RunSteps from '~/components/widgets/RunSteps.astro';
+import PlatformDemos from '~/components/widgets/PlatformDemos.astro';
+import FaqList from '~/components/widgets/FaqList.astro';
+import FinalCta from '~/components/widgets/FinalCta.astro';
+
+import type { CallToAction } from '~/types';
+import { load } from 'js-yaml';
+import siteRaw from '~/data/site.yaml?raw';
+import homeRaw from '~/data/home.yaml?raw';
+
+const site: any = load(siteRaw);
+const home: any = load(homeRaw);
+
+const BASE = import.meta.env.BASE_URL.replace(/\/+$/, '');
+
+const metadata = {
+  title: `${site.brand.name}，${site.brand.full}`,
+  description: `${site.brand.name}：${home.hero.subtitle}`,
+  openGraph: { type: 'website' },
+};
+
+const [stages, management, capabilities] = home.sections;
+
+// 国内访问优先 Cloudflare，hero 主按钮走第一个平台
+const demoPlatform = (site.demos.platforms ?? [])[0];
+const demoEnd = (site.demos.ends ?? [])[0];
+const demoHref = demoPlatform && demoEnd ? `${demoPlatform.base}${demoEnd.path}` : undefined;
+
+// 首屏两个按钮直给两个平台的演示站地址：Cloudflare 在前（国内优先），GitHub 在后
+const demoActions: CallToAction[] = (site.demos.platforms ?? []).map(
+  (platform: any, index: number): CallToAction => ({
+    variant: index === 0 ? 'primary' : 'secondary',
+    text: `${platform.short} 演示`,
+    href: `${platform.base}${demoEnd?.path ?? ''}`,
+    target: '_blank',
+  })
+);
+
+const heroActions: CallToAction[] = demoActions;
+
+const ctaActions: CallToAction[] = [
+  { variant: 'primary', text: 'Gitee 仓库', href: site.repos.gitee, target: '_blank' },
+  { variant: 'secondary', text: 'GitHub 仓库', href: site.repos.github, target: '_blank' },
+];
+---
+
+<PageLayout metadata={metadata}>
+  <HeroCloud
+    badge={home.hero.badge}
+    title={home.hero.title}
+    subtitle={home.hero.subtitle}
+    stats={home.stats}
+    actions={heroActions}
+    image={{ ...home.hero.image, src: `${BASE}${home.hero.image.src}` }}
+    demoHref={demoHref}
+  />
+
+  <StageTimeline {...stages} />
+
+  <ManagementGrid {...management} />
+
+  <CapabilityTable {...capabilities} />
+
+  <ModuleTree {...home.modules} readmeHref={`${site.repos.gitee}/blob/master/README.md`} />
+
+  <PlatformDemos
+    tagline="双平台"
+    title="在线演示"
+    subtitle={site.demos.subtitle}
+    platforms={site.demos.platforms}
+    ends={site.demos.ends}
+  />
+
+  <RunSteps
+    {...home.steps}
+    stack={home.stack}
+    docsHref={`${site.repos.gitee}/blob/master/README.md`}
+    docsLabel="README 启动章节"
+    uiHref={`${site.repos.gitee}/tree/master/src/main/resources/backend`}
+    uiLabel="管理端源码 resources/backend"
+  />
+
+  <FaqList {...home.faq} schema />
+
+  <FinalCta title={home.cta.title} subtitle={home.cta.subtitle} actions={ctaActions} />
+</PageLayout>
+

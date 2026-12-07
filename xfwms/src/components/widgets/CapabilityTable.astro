@@ -1,0 +1,50 @@
+---
+import SectionHead from '~/components/ui/SectionHead.astro';
+
+interface Item {
+  title: string;
+  description?: string;
+  icon?: string;
+}
+
+interface Props {
+  id?: string;
+  tagline?: string;
+  title?: string;
+  subtitle?: string;
+  items?: Item[];
+}
+
+const { id = 'capabilities', tagline, title, subtitle, items = [] } = Astro.props;
+---
+
+<section id={id} class="scroll-mt-28 bg-panel border-y border-hairline">
+  <div class="mx-auto max-w-7xl px-5 py-14 sm:px-6 md:py-20">
+    <SectionHead tagline={tagline} title={title} subtitle={subtitle} />
+
+    <div class="mt-10 overflow-hidden rounded-xl border border-hairline bg-panel/40">
+      <div class="hidden grid-cols-[3rem_minmax(0,1fr)_minmax(0,1.5fr)] gap-5 border-b border-hairline bg-panel-raised px-5 py-3 text-[0.75rem] font-medium text-muted md:grid">
+        <span>序号</span>
+        <span>能力</span>
+        <span>实现方式</span>
+      </div>
+      <div class="divide-y divide-hairline">
+        {
+          items.map((item, index) => (
+            <div class="grid min-w-0 grid-cols-[2.25rem_minmax(0,1fr)] gap-x-4 gap-y-1 px-4 py-4 transition-colors duration-200 hover:bg-panel-raised md:grid-cols-[3rem_minmax(0,1fr)_minmax(0,1.5fr)] md:items-center md:gap-5 md:px-5 md:py-[1.1rem]">
+              <span class="tabular font-mono text-[0.75rem] leading-none text-accent/85">
+                {String(index + 1).padStart(2, '0')}
+              </span>
+              <h3 class="text-[0.9375rem] font-medium text-heading">{item.title}</h3>
+              {item.description && (
+                <p class="col-start-2 text-[0.8125rem] leading-[1.7] text-muted md:col-start-3 md:text-[0.875rem]">
+                  {item.description}
+                </p>
+              )}
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>

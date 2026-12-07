@@ -1,0 +1,46 @@
+---
+import Button from '~/components/ui/Button.astro';
+import type { CallToAction } from '~/types';
+
+interface Props {
+  title?: string;
+  subtitle?: string;
+  actions?: CallToAction[];
+}
+
+const { title, subtitle, actions = [] } = Astro.props;
+---
+
+<section class="final-cta relative overflow-hidden border-t border-hairline">
+  <div class="final-cta-grid pointer-events-none absolute inset-0" aria-hidden="true"></div>
+  <div class="relative mx-auto max-w-7xl px-5 py-16 text-center sm:px-6 md:py-24">
+    {title && <h2 class="text-[2rem] font-semibold leading-[1.2] text-heading md:text-[2.75rem]">{title}</h2>}
+    {subtitle && <p class="mx-auto mt-4 max-w-2xl text-[1rem] leading-[1.75] text-muted md:text-[1.0625rem]">{subtitle}</p>}
+    {
+      actions.length > 0 && (
+        <div class="mt-8 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center">
+          {actions.map((action) => (
+            <Button {...action} class="w-full sm:w-auto" />
+          ))}
+        </div>
+      )
+    }
+    <p class="mt-5 text-[0.75rem] text-muted">Apache-2.0 开源 / master 为稳定版 / 双平台官网与静态演示已上线</p>
+  </div>
+</section>
+
+<style>
+  .final-cta {
+    background:
+      radial-gradient(48% 90% at 50% 100%, var(--aw-glow-soft) 0%, transparent 70%),
+      linear-gradient(180deg, var(--aw-color-panel) 0%, var(--aw-color-bg-page) 100%);
+  }
+
+  .final-cta-grid {
+    background-image:
+      linear-gradient(to right, var(--aw-grid-line) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--aw-grid-line) 1px, transparent 1px);
+    background-size: 64px 64px;
+    mask-image: radial-gradient(70% 100% at 50% 100%, #000 0%, transparent 74%);
+  }
+</style>
