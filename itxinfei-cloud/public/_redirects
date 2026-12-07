@@ -1,0 +1,10 @@
+# 站点路径规则（Cloudflare Pages）
+#
+# 顺序敏感：_redirects 逐行匹配，首条命中即生效，具体规则必须在前。
+
+# 1) 无尾斜杠 → 补 301（Cloudflare 不会给目录自动补斜杠，/itxinfei-cloud 会 404）
+/itxinfei-cloud        /itxinfei-cloud/        301
+
+# 2) 前缀映射回根目录
+/itxinfei-cloud/       /            200
+/itxinfei-cloud/*      /:splat       200

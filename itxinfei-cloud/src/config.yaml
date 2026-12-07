@@ -1,6 +1,6 @@
 site:
   name: Itxinfei
-  site: 'https://itxinfei.github.io/itxinfei-cloud'
+  site: 'https://itxinfei-cloud.pages.dev/itxinfei-cloud'
   base: '/itxinfei-cloud'
   trailingSlash: true
 
