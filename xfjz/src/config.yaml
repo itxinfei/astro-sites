@@ -16,7 +16,7 @@ metadata:
   openGraph:
     site_name: 心飞家政
     images:
-      - url: '~/assets/images/default.png'
+      - url: '~/assets/images/xfjz-og.jpg'
         width: 1200
         height: 628
     type: website

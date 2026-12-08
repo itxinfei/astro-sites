@@ -16,7 +16,7 @@ metadata:
   openGraph:
     site_name: Itxinfei
     images:
-      - url: '~/assets/images/default.png'
+      - url: '~/assets/images/itxinfei-cloud-og.jpg'
         width: 1200
         height: 628
     type: website

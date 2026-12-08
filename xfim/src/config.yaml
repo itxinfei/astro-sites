@@ -15,7 +15,7 @@ metadata:
   openGraph:
     site_name: 心飞即时通讯
     images:
-      - url: '~/assets/images/default.png'
+      - url: '~/assets/images/xfim-og.jpg'
         width: 1200
         height: 628
     type: website

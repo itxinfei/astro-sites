@@ -15,7 +15,7 @@ metadata:
   openGraph:
     site_name: 心飞抽奖
     images:
-      - url: '~/assets/images/default.png'
+      - url: '~/assets/images/xfcj-og.jpg'
         width: 1200
         height: 628
     type: website

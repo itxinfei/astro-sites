@@ -15,7 +15,7 @@ metadata:
   openGraph:
     site_name: 心飞餐饮
     images:
-      - url: '~/assets/images/default.png'
+      - url: '~/assets/images/xfcy-og.jpg'
         width: 1200
         height: 628
     type: website

@@ -15,7 +15,7 @@ metadata:
   openGraph:
     site_name: 心飞权限
     images:
-      - url: '~/assets/images/default.png'
+      - url: '~/assets/images/xfqx-og.jpg'
         width: 1200
         height: 628
     type: website
