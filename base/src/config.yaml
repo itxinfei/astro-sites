@@ -1,0 +1,38 @@
+site:
+  name: Xinfei
+  site: 'https://itxinfei.github.io/jpower'
+  base: '/jpower'
+  trailingSlash: false
+
+# Default SEO metadata
+metadata:
+  title:
+    default: Xinfei · 微服务快速开发平台
+    template: '%s — Xinfei'
+  description: 'Xinfei：基于 Spring Cloud 2025.1.1 + Spring Boot 4.0.10 的微服务快速开发平台，本仓库为上游 v3.0.7 的 Boot 4 维护 fork（3.0.7-xfhj-boot4）。'
+  robots:
+    index: true
+    follow: true
+  openGraph:
+    site_name: Xinfei
+    images:
+      - url: '~/assets/images/default.png'
+        width: 1200
+        height: 628
+    type: website
+
+i18n:
+  language: zh-CN
+  textDirection: ltr
+
+apps:
+  blog:
+    isEnabled: false
+
+analytics:
+  vendors:
+    googleAnalytics:
+      id: null
+
+ui:
+  theme: 'system'

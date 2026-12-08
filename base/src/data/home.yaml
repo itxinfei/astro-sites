@@ -1,0 +1,184 @@
+# ============================================================
+# 首页内容 —— 骨架固定，只换这里的文案与条目
+# 段落顺序即页面顺序；每段都能单独删掉（没有 data 就不渲染）
+# ============================================================
+
+hero:
+  badge: 'BOOT 4 维护线 · FORK 上游 v3.0.7'
+  tagline: ''
+  title: '微服务快速开发平台'
+  subtitle: 'Spring Cloud 2025.1.1 + Spring Boot 4.0.10 + JDK 25。网关统一鉴权、XSS 防护、Seata 分布式事务，支持多业务系统并行开发，代码简洁、注释齐全，可作为后端服务的开发脚手架。'
+  image:
+    src: '/xinfei-architecture.svg'
+    alt: 'Xinfei 分层架构：接入层、认证层、业务层、支撑层、基础层，右侧为运维模块与中间件'
+    width: 1200
+    height: 760
+
+stats:
+  - amount: '8'
+    title: '顶层模块'
+  - amount: '12'
+    title: '平台亮点'
+  - amount: '6'
+    title: '业务功能'
+  - amount: '4'
+    title: '蓝图阶段'
+
+# 通用三/四列能力块，按顺序渲染
+sections:
+  - id: position
+    tagline: '定位'
+    title: '从基础框架到系统监测'
+    subtitle: 'README 写明的路线图：本项目只做基础能力，不涉及具体业务。'
+    columns: 4
+    items:
+      - title: '基础框架'
+        description: '统一依赖与公共模块，提供可直接二次开发的工程骨架。'
+        icon: 'tabler:box'
+      - title: '分布式微服务架构'
+        description: 'Gateway 统一入口，Nacos 注册配置，OpenFeign 服务互调。'
+        icon: 'tabler:network'
+      - title: '工具集成'
+        description: 'knife4j 聚合文档、字典自动回显、灰度发布等常用工具。'
+        icon: 'tabler:tools'
+      - title: '系统监测'
+        description: 'Spring Boot Admin、SkyWalking、ELK 覆盖服务与链路。'
+        icon: 'tabler:activity'
+
+  - id: features
+    tagline: '业务功能'
+    title: '底座自带的管理能力'
+    subtitle: '来自 README「业务功能介绍」，是通用底座，不含行业业务。'
+    columns: 3
+    items:
+      - title: '租户管理'
+        description: '超级用户角色管理所有租户的创建。'
+        icon: 'tabler:building'
+      - title: '组织管理'
+        description: '部门、用户数据维护，重置用户密码。'
+        icon: 'tabler:users'
+      - title: '权限设置'
+        description: '数据权限、角色管理、角色绑定用户与菜单资源授权。'
+        icon: 'tabler:key'
+      - title: '系统设置'
+        description: '菜单、附件、字典、行政地区、系统参数、应用管理。'
+        icon: 'tabler:settings'
+      - title: '网关管理'
+        description: '限流、阻止访问、注册中心。'
+        icon: 'tabler:route'
+      - title: '系统监控'
+        description: '接口文档、服务监控、SkyWalking、ELK 日志。'
+        icon: 'tabler:gauge'
+
+  - id: highlights
+    tagline: '平台亮点'
+    title: '十二项能力与实现方式'
+    subtitle: 'README「项目亮点功能介绍」逐条列出，此处只压缩描述。'
+    columns: 4
+    items:
+      - title: '注册与发现'
+        description: 'Nacos 注册发现，OpenFeign 互调，远程调用与本地方法体验一致。'
+        icon: 'tabler:network'
+      - title: '服务鉴权'
+        description: 'JWT 加强服务之间调度的权限验证。'
+        icon: 'tabler:shield-lock'
+      - title: '熔断机制'
+        description: 'Sentinel 熔断降级，避免服务调用雪崩。'
+        icon: 'tabler:bolt'
+      - title: '服务监控'
+        description: 'Spring Boot Admin 监控各独立 Service 运行状态。'
+        icon: 'tabler:activity'
+      - title: '链路监控'
+        description: 'SkyWalking 全链路性能监控，跨应用调用链集中呈现。'
+        icon: 'tabler:chart-line'
+      - title: '数据权限'
+        description: '基于 MyBatis 拦截器实现。'
+        icon: 'tabler:database'
+      - title: 'XSS 防护'
+        description: '过滤器对所有请求的表单参数做过滤。'
+        icon: 'tabler:shield-check'
+      - title: '在线 API'
+        description: 'knife4j 做成 starter，Spring Boot 项目可直接接入。'
+        icon: 'tabler:file-code'
+      - title: '分布式事务'
+        description: '集成 Seata，对业务 0 侵入。'
+        icon: 'tabler:stack-2'
+      - title: '字典自动查询'
+        description: '跨表、跨库、跨服务的分页与单对象属性回显。'
+        icon: 'tabler:list'
+      - title: '灰度发布'
+        description: '修改 Spring LoadBalancing 负载均衡策略实现。'
+        icon: 'tabler:route'
+      - title: '接口监控'
+        description: '支持自定义参数，也可监控其他服务接口。'
+        icon: 'tabler:gauge'
+
+# 工程结构（代码树 + 注释列表）
+modules:
+  tagline: '工程结构'
+  title: '八个顶层模块'
+  subtitle: '按 api / auth / boot / common / core / gateway / ops / upms 分包。'
+  tree: |
+    Xinfei
+    ├── xinfei-api             Feign API（resource / system / user）
+    ├── xinfei-auth            授权登录
+    ├── xinfei-boot            单体启动
+    ├── xinfei-common          常量、枚举、校验
+    ├── xinfei-core            auth / boot / dbs / deploy / exception
+    │                          feign / log / nacos / redis / seata
+    │                          swagger / util
+    ├── xinfei-gateway         网关
+    ├── xinfei-ops             admin / doc / log
+    └── xinfei-upms            resource / system / user
+  items:
+    - title: 'xinfei-gateway'
+      desc: '网关：统一鉴权、限流、路由。'
+    - title: 'xinfei-auth'
+      desc: '授权登录，JWT 令牌签发与校验。'
+    - title: 'xinfei-upms'
+      desc: '核心业务：user / system / resource。'
+    - title: 'xinfei-ops'
+      desc: '运维：Boot Admin、聚合文档、日志服务。'
+    - title: 'xinfei-core'
+      desc: '工具包：dbs / redis / seata / swagger / log / deploy。'
+    - title: 'xinfei-api / common / boot'
+      desc: 'Feign API、公共常量与校验、单体启动模块。'
+  note: '与上游的差异：asterisk / ai / deploy 模块在本线保留。同步上游补丁用'
+  code: 'git fetch upstream && git cherry-pick <commit>'
+
+# 运行三步
+steps:
+  tagline: '运行'
+  title: '三步把工程跑起来'
+  subtitle: '技术栈：MySQL 8、Redis、Nacos、Sentinel、Seata、SkyWalking、MyBatis-Flex、Maven 3.8。'
+  items:
+    - title: '准备中间件'
+      description: '按 docs/config 下的 Nacos、Sentinel 配置起好注册中心与配置中心，导入 sql 目录脚本。'
+      icon: 'tabler:number-1'
+    - title: '选择启动形态'
+      description: '单体调试用 xinfei-boot；微服务形态按 gateway / auth / upms / ops 分别启动。'
+      icon: 'tabler:number-2'
+    - title: '访问'
+      description: '前端用 jpower-ui（Vue3 + Element Plus）；演示环境 https://itxinfei-jpower.pages.dev/jpower/demo/admin/。'
+      icon: 'tabler:number-3'
+
+# 常见问题
+faq:
+  tagline: '常见问题'
+  title: '接手前会问的几件事'
+  items:
+    - title: '这个仓库和上游 JPower 是什么关系？'
+      description: '本仓库是上游 gdzWork/JPower v3.0.7 的 Boot 4 维护 fork，版本号 3.0.7-xfhj-boot4。origin 为 gitee.com/itxinfei/jpower，upstream 为 gitee.com/gdzWork/JPower。'
+    - title: '和上游 3.0.8 之后的版本有什么差异？'
+      description: '上游 3.0.8 起移除了 asterisk 模块，本线予以保留；基线抬到 Spring Boot 4.0.10、Spring Cloud 2025.1.1、JDK 25、Spring AI 2.1、Redisson 4.8，并因 Boot 4 移除 Undertow 改用 Tomcat。差异逐条记录在 git log 里。'
+    - title: '怎么同步上游补丁？'
+      description: 'git fetch upstream 之后用 git cherry-pick 挑需要的提交，不做整分支 merge，避免把上游的模块删减带进来。'
+    - title: '演示环境账号是什么？'
+      description: '演示环境由上游维护，账号见上游文档；演示环境没有写入权限。本仓库不另设演示账号。'
+    - title: '分支怎么用？'
+      description: 'master 为最新稳定版，dev 是开发分支（可能有编译错误或漏提交），tag 对应固定版本。'
+
+# 末屏 CTA
+cta:
+  title: 'Boot 4 维护线，按需取用'
+  subtitle: 'master 为稳定版，dev 为开发分支。上游补丁按需 cherry-pick，不做整分支合并。'
