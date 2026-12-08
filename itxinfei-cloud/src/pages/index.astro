@@ -52,6 +52,9 @@ const ctaActions: CallToAction[] = [
   { variant: 'primary', text: 'Gitee 仓库', href: site.repos.gitee, target: '_blank' },
   { variant: 'secondary', text: 'GitHub 镜像', href: site.repos.github, target: '_blank' },
 ];
+
+// 没有配图的项目（home.yaml 里不写 hero.image）不传 image，Hero 整段图片区不渲染
+const heroImage = home.hero.image ? { ...home.hero.image, src: `${BASE}${home.hero.image.src}` } : undefined;
 ---
 
 <PageLayout metadata={metadata}>
@@ -61,7 +64,7 @@ const ctaActions: CallToAction[] = [
     subtitle={home.hero.subtitle}
     stats={home.stats}
     actions={heroActions}
-    image={{ ...home.hero.image, src: `${BASE}${home.hero.image.src}` }}
+image={heroImage}
     demoHref={demoHref}
   />
 

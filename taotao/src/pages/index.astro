@@ -45,6 +45,9 @@ const ctaActions = [
     ? [{ text: site.repos.upstreamName || '上游仓库', href: site.repos.upstream, target: '_blank' }]
     : []),
 ];
+
+// 没有配图的项目（home.yaml 里不写 hero.image）不传 image，Hero 整段图片区不渲染
+const heroImage = home.hero.image ? { ...home.hero.image, aspect: 'auto' } : undefined;
 ---
 
 <PageLayout metadata={metadata}>
@@ -54,7 +57,7 @@ const ctaActions = [
     title={home.hero.title}
     subtitle={home.hero.subtitle}
     actions={heroActions}
-    image={{ ...home.hero.image, aspect: 'auto' }}
+image={heroImage}
   />
 
   <DemoMatrix subtitle={site.demos.subtitle} platforms={site.demos.platforms} ends={site.demos.ends} />

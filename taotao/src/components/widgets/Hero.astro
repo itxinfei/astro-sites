@@ -22,6 +22,8 @@ const {
 // the default crops it to the hero frame.
 const { aspect: imageAspect, ...imageProps } = typeof image === 'object' && image ? image : { src: '', alt: '' };
 const imageWhole = imageAspect === 'auto';
+// 没有配图的项目（home.yaml 里不写 hero.image）整段图片区不渲染，避免输出空 <img>
+const hasImage = typeof image === 'string' ? true : Boolean(imageProps?.src);
 ---
 
 <section class="relative md:-mt-[76px] not-prose" {...id ? { id } : {}}>
@@ -88,7 +90,7 @@ const imageWhole = imageAspect === 'auto';
         class="intersect-once intersect-no-queue intersect-quarter max-sm:hidden"
       >
         {
-          image && (
+          hasImage && (
             <div class="relative m-auto max-w-5xl">
               {typeof image === 'string' ? (
                 <Fragment set:html={image} />

@@ -22,6 +22,8 @@ const {
 // the default crops it to the hero frame.
 const { aspect: imageAspect, ...imageProps } = typeof image === 'object' && image ? image : { src: '', alt: '' };
 const imageWhole = imageAspect === 'auto';
+// 没有配图的项目（home.yaml 里不写 hero.image）整段图片区不渲染，避免输出空 <img>
+const hasImage = typeof image === 'string' ? true : Boolean(imageProps?.src);
 ---
 <section class="relative not-prose pt-6 pb-12 md:pt-10 md:pb-16" {...id ? { id } : {}}>
   <div class="max-w-6xl mx-auto px-5 sm:px-6">
@@ -67,7 +69,7 @@ const imageWhole = imageAspect === 'auto';
       </div>
 
       {
-        image && (
+        hasImage && (
           <figure class="min-w-0 m-0">
             {typeof image === 'string' ? (
               <Fragment set:html={image} />

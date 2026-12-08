@@ -21,6 +21,11 @@ const home: any = load(homeRaw);
 
 const BASE = import.meta.env.BASE_URL.replace(/\/+$/, '');
 
+// 没有配图的项目（home.yaml 里不写 hero.image）不传 image，Hero 整段图片区不渲染
+const heroImage = home.hero.image
+  ? { ...home.hero.image, src: `${BASE}${home.hero.image.src}`, aspect: 'auto' }
+  : undefined;
+
 const metadata = {
   title: `${site.brand.name} · ${site.brand.full}`,
   description: `${site.brand.name}：${home.hero.subtitle}`,
@@ -56,7 +61,7 @@ const ctaActions = [
     title={home.hero.title}
     subtitle={home.hero.subtitle}
     actions={heroActions}
-    image={{ ...home.hero.image, src: `${BASE}${home.hero.image.src}`, aspect: 'auto' }}
+    image={heroImage}
   />
 
   <DemoMatrix subtitle={site.demos.subtitle} platforms={site.demos.platforms} ends={site.demos.ends} />
