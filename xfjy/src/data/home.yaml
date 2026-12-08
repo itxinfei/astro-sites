@@ -1,0 +1,203 @@
+# 首页内容 —— 心飞交友 xfjy
+hero:
+  badge: '13 个前端入口 · IM 自托管'
+  tagline: ''
+  title: '匹配、圈子、短视频、IM，一套代码自己托管'
+  subtitle: '婚恋社交全套：手机号注册与实名、资料与标签、条件筛选加向量召回、私聊与群聊、圈子动态、短视频、直播连麦、会员与支付。消息与音视频跑在自己的中间件上，多端共用一套账号。'
+  image:
+    src: '/xfjy-hero.jpg'
+    alt: '心飞交友品牌主视觉：两个重叠的珊瑚红光环'
+    width: 2047
+    height: 1152
+
+stats:
+  - amount: '13'
+    title: '个前端入口'
+  - amount: 'IM'
+    title: '消息自托管'
+  - amount: '2'
+    title: '类召回与关系'
+  - amount: '1'
+    title: '套账号与权限'
+
+sections:
+  - id: account
+    tagline: '核心能力'
+    title: '一套账号贯穿所有端'
+    subtitle: 'App、小程序、H5、管理端共用同一套令牌与角色，换端不用重新建模。'
+    columns: 3
+    items:
+      - title: '账号'
+        description: '手机号注册、实名与人工认证，状态与标签统一维护。'
+        icon: 'tabler:user-check'
+      - title: '匹配'
+        description: '条件筛选加向量召回，结果带解释，不做黑盒。'
+        icon: 'tabler:heart-handshake'
+      - title: '私聊'
+        description: '消息走自托管 IM，会话与关系链存在自己的库。'
+        icon: 'tabler:messages'
+
+  - id: capability
+    tagline: '能力清单'
+    title: '社交的每一环都能自己控'
+    subtitle: '资料、匹配、内容、消息、音视频、会员各自可独立部署；中间件全在自己机器上，数据不出门。'
+    columns: 3
+    items:
+      - title: '召回与关系分开存'
+        description: '向量召回走 Qdrant，关注、喜欢、拉黑这类关系走 Neo4j；两者各自扩展。'
+        icon: 'tabler:vector-triangle'
+      - title: '内容先审后发'
+        description: '动态与短视频提交后进审核队列，机器初筛加人工复核；不合规内容不进推荐池。'
+        icon: 'tabler:shield-check'
+      - title: '消息与音视频自托管'
+        description: '即时消息走 WuKongIM，音视频与直播走 LiveKit，不依赖第三方社交 SDK。'
+        icon: 'tabler:broadcast'
+      - title: '会员与支付分开做'
+        description: '会员套餐、权益与订单独立成模块，支付走统一接入点，权益发放由回调驱动。'
+        icon: 'tabler:crown'
+      - title: '权限与风控集中'
+        description: 'Sa-Token 管登录与令牌，角色与菜单后台下发；敏感操作记审计日志。'
+        icon: 'tabler:lock-square'
+      - title: '多端同一套数据'
+        description: '移动端、H5、管理端读同一批用户、内容与订单，不存在两套库互相追。'
+        icon: 'tabler:devices'
+
+  - id: chain
+    tagline: '业务链路'
+    title: '三条线：认识、内容、付费'
+    subtitle: '每条线都有阶段与责任人，卡在哪一步、该谁动，后台列表里直接看得到。'
+    columns: 3
+    items:
+      - title: '认识'
+        description: '注册认证 → 资料完善 → 推荐匹配 → 发起私聊。'
+        icon: 'tabler:users-plus'
+      - title: '内容'
+        description: '发布动态 → 审核入池 → 推荐分发 → 互动反馈。'
+        icon: 'tabler:photo-video'
+      - title: '付费'
+        description: '下单开通 → 支付回调 → 权益发放 → 到期续费。'
+        icon: 'tabler:wallet'
+
+  - id: pitfalls
+    tagline: '问题处理'
+    title: '六个地方最容易翻车'
+    subtitle: '违规内容漏审、账号串号越权、消息丢、会员退单、推荐反复推同一个人、隐私泄露。'
+    columns: 3
+    items:
+      - title: '违规内容漏审'
+        description: '内容提交后先进审核队列，未通过不进推荐池；处理结果与依据回写作者，可申诉。'
+        icon: 'tabler:file-search'
+      - title: '多端登录串号'
+        description: '多端登录按设备登记，敏感操作校验当前设备；异地登录触发二次验证，旧设备令牌可踢下线。'
+        icon: 'tabler:login-2'
+      - title: '消息丢了或被重复推'
+        description: '消息落库后由 IM 服务投递，离线按会话补推；客户端按消息序号去重，重连从上次位置继续。'
+        icon: 'tabler:mail-fast'
+      - title: '会员退款与权益错发'
+        description: '权益只认支付回调确认的订单状态；退款走独立流程并回收权益，重复回调按订单号幂等。'
+        icon: 'tabler:receipt-refund'
+      - title: '推荐反复推同一个人'
+        description: '推荐带曝光记录，已曝光与已拉黑的直接过滤；再排序时按活跃度与新鲜度加权。'
+        icon: 'tabler:refresh-alert'
+      - title: '隐私字段被越权查看'
+        description: '手机号、身份证、住址默认脱敏，解密需单独授权并留痕；后台按角色限定数据范围。'
+        icon: 'tabler:eye-off'
+
+modules:
+  tagline: '工程结构'
+  title: '微服务 + 自托管中间件'
+  subtitle: '版本与仓库 pom、compose 一致；中间件多，建议 16G 内存起步。'
+  tree: |
+    XINFEI LOVE
+    ├─ xfjy-gateway          统一网关
+    ├─ xfjy-sso              认证与令牌
+    ├─ xfjy-user-service     用户、资料与实名
+    ├─ xfjy-match-service    匹配与推荐
+    ├─ xfjy-recommend        召回与排序
+    ├─ xfjy-circle-service   圈子动态
+    ├─ xfjy-video-service    短视频与直播
+    ├─ xfjy-message-service  私聊与群聊
+    ├─ xfjy-pay-service      会员与支付
+    ├─ xfjy-elasticsearch    全文检索
+    ├─ xfjy-api              接口契约
+    └─ xfjy-server           启动装配
+  items:
+    - title: 'xfjy-sso / gateway'
+      desc: '认证与网关：令牌签发、设备登记、敏感操作二次校验。'
+    - title: 'xfjy-match-service / recommend'
+      desc: '条件筛选加向量召回，召回结果再排序，匹配带解释。'
+    - title: 'xfjy-message-service'
+      desc: '消息落库、投递与离线补推，重连后按序号续传。'
+    - title: 'xfjy-video-service'
+      desc: '短视频上传转码、直播房间与连麦，进房前校验实名与年龄。'
+    - title: 'xfjy-pay-service'
+      desc: '会员套餐、权益与订单，支付回调驱动权益发放。'
+    - title: '中间件'
+      desc: 'MySQL / MongoDB / Redis / ES / RocketMQ / MinIO / WuKongIM / LiveKit / Qdrant / Neo4j，一份 compose 起齐。'
+  note: '中间件多，compose 文件按需裁剪；初始化脚本在 sql/ 下。'
+
+steps:
+  tagline: '快速开始'
+  title: '四步跑起来'
+  subtitle: '中间件多，先用 compose 起一套再动服务；注册、私聊与直播离开真实账号就失去意义。'
+  items:
+    - title: '起中间件'
+      description: '按 deploy/ 的 compose 起 MySQL、Redis、MongoDB、ES、RocketMQ、MinIO、WuKongIM、LiveKit、Qdrant、Neo4j。'
+      icon: 'tabler:brand-docker'
+    - title: '初始化数据'
+      description: '导入 SQL 与基础配置，建向量库集合与图库索引；账号与角色初始化脚本在 sql/ 下。'
+      icon: 'tabler:database-import'
+    - title: '起服务'
+      description: '根目录 mvn -DskipTests install 后按模块起网关、认证与业务服务。'
+      icon: 'tabler:terminal-2'
+    - title: '起前端'
+      description: '移动端、H5、管理端各自 npm install && npm run dev；H5 与 App 走 uni-app 构建。'
+      icon: 'tabler:device-mobile'
+
+stack:
+  - group: '构建基线'
+    items:
+      - 'JDK 25'
+      - 'Spring Boot 4.0.10'
+      - 'Spring Cloud 2025.1.5'
+      - 'Spring Cloud Alibaba 2025.1.0.0'
+  - group: '数据与注册'
+    items:
+      - 'Nacos 3.0.0'
+      - 'MySQL 8.x'
+      - 'MongoDB 7'
+      - 'Redis 8.10.3'
+  - group: '社交与音视频'
+    items:
+      - 'WuKongIM'
+      - 'LiveKit'
+      - 'MinIO'
+      - 'Qdrant'
+      - 'Neo4j 5.x'
+  - group: '检索与消息'
+    items:
+      - 'Elasticsearch 9.4.5'
+      - 'RocketMQ 5.3.1'
+      - 'Sa-Token 1.46.0'
+      - 'MyBatis-Plus 3.5.17'
+
+faq:
+  tagline: '常见问题'
+  title: '哪里能用，哪里没验'
+  items:
+    - title: '匹配算法是模型还是规则？'
+      description: '目前是条件筛选加向量召回，向量由文本资料生成；没有训练行为模型，排序权重是人工配的规则。'
+    - title: '实名认证接的是哪家？'
+      description: '预留了实名接口，默认走人工审核打桩；没有接入真实三要素核验服务，上线前需要替换。'
+    - title: '直播与连麦能扛多少人？'
+      description: '<code>LiveKit</code> 房间容量取决于服务器带宽与配置，仓库没做大规模并发压测；建议先按小房间验证。'
+    - title: '支付接的是真实渠道吗？'
+      description: '不是。默认走打桩支付，订单与权益链路可验证；真实渠道需要自己申请商户号并替换配置。'
+    - title: '内容审核是机器还是人工？'
+      description: '机器初筛用关键词与图片基础校验，人工复核在后台；没有接入第三方内容安全服务。'
+    - title: '能免费商用吗？'
+      description: '以仓库 <code>LICENSE</code> 为准；社交类上线前还需要自行处理备案、实名与内容合规要求。'
+
+cta:
+  title: '想把社交做在自己服务器上？'
+  subtitle: '克隆下来按四步起一套，用自己的账号走一遍注册、匹配、私聊与直播；中间件全在 compose 里。'

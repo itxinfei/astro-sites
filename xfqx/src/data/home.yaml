@@ -1,0 +1,156 @@
+# 首页内容 —— 心飞权限 xfqx
+hero:
+  badge: '网关统一鉴权 · 四层收窄 · 一套底座'
+  tagline: ''
+  title: '权限这件重复的活，抽成一套通用能力'
+  subtitle: 'Spring Cloud 权限脚手架：用户、角色、菜单、按钮、数据范围，网关统一鉴权，一套起好；新业务接进来只需配菜单和接口，不用再写一遍登录与拦截器。'
+  image:
+    src: '/xfqx-hero.jpg'
+    alt: '心飞权限品牌主视觉：多层直角框构成的纵深通廊'
+    width: 2047
+    height: 1152
+
+stats:
+  - amount: '1'
+    title: '套鉴权底座'
+  - amount: '4'
+    title: '层权限收窄'
+  - amount: '3'
+    title: '类数据范围'
+  - amount: '秒级'
+    title: '变更生效'
+
+sections:
+  - id: base
+    tagline: '核心能力'
+    title: '一套底座，多个业务共用'
+    subtitle: '权限不再散落在每个业务的登录页与拦截器里，改一次规则全体生效。'
+    columns: 3
+    items:
+      - title: '网关统一鉴权'
+        description: '令牌校验、用户透传、频率限制、访问日志在网关一次完成，业务服务不重复写。'
+        icon: 'tabler:shield-check'
+      - title: '四层权限收窄'
+        description: '菜单可见、按钮可用、接口可调、数据行可见，逐层收窄，不靠前端藏按钮。'
+        icon: 'tabler:lock-square'
+      - title: '数据范围按组织收窄'
+        description: '按部门、岗位或自定义规则限定可见数据；分页查询在服务端先过滤再返回。'
+        icon: 'tabler:users-group'
+      - title: '管理端就是一套后台'
+        description: '用户、角色、菜单、部门、日志都有现成页面，开箱能配；新增业务只加一个菜单节点。'
+        icon: 'tabler:layout-dashboard'
+      - title: '审计能倒推'
+        description: '登录、授权变更、越权拒绝都记日志；按用户、时间、结果查，出问题能倒推。'
+        icon: 'tabler:file-search'
+      - title: '短周期令牌'
+        description: '令牌短周期加黑名单，登出与强制下线立刻失效；续期阈值可配。'
+        icon: 'tabler:key'
+
+  - id: pitfalls
+    tagline: '问题处理'
+    title: '六个地方最容易出事'
+    subtitle: '越权、令牌泄漏、权限散落、数据范围失效、并发改权限、审计缺口。'
+    columns: 3
+    items:
+      - title: '前端藏按钮不等于没权限'
+        description: '按钮只是表现，接口层再校验一次；越权与不存在统一返回拒绝，不靠前端自觉。'
+        icon: 'tabler:eye-off'
+      - title: '令牌泄漏'
+        description: '短周期令牌加黑名单，登出与异地登录强制下线；失败次数超限锁定账号。'
+        icon: 'tabler:fingerprint'
+      - title: '每个业务各写一套拦截器'
+        description: '鉴权只在网关做一次，业务侧接网关与权限接口，不复制登录逻辑。'
+        icon: 'tabler:git-merge'
+      - title: '数据范围配错看到全表'
+        description: '分页查询在服务端先按范围过滤再返回，不把全量丢给前端；配错只会看到更少。'
+        icon: 'tabler:filter'
+      - title: '改权限瞬间生效导致误伤'
+        description: '变更按用户失效缓存，通常秒级生效；跨节点依赖 Redis 通知，网络异常时可能延迟。'
+        icon: 'tabler:refresh-alert'
+      - title: '出了问题查不到谁干的'
+        description: '登录、授权变更与越权拒绝都落日志，按用户与时间可查可导出。'
+        icon: 'tabler:list-details'
+
+modules:
+  tagline: '工程结构'
+  title: '四组模块，一套底座'
+  subtitle: '认证、授权、组织、审计各成一组；业务侧只接网关与权限接口。'
+  tree: |
+    XINFEI ACCESS
+    ├─ auth        登录、令牌颁发与续期
+    ├─ system      角色、菜单、按钮、接口权限
+    ├─ org         部门、岗位、用户归属
+    ├─ gateway     统一入口：鉴权、透传、限流
+    ├─ common      公共支撑
+    └─ xfqx-ui     管理端（Vue 3）
+  items:
+    - title: '认证'
+      desc: '账号密码登录、令牌颁发与续期、安全登出、异地登录强制下线；失败次数限制与锁定。'
+    - title: '授权'
+      desc: '角色、菜单树、按钮权限、接口权限；菜单即路由，新业务加节点就能出现在管理端。'
+    - title: '组织'
+      desc: '部门、岗位、用户归属；数据范围按组织或自定义规则收窄。'
+    - title: '网关与审计'
+      desc: '统一入口做鉴权与限流；登录日志、操作日志、越权拒绝记录可查可导出。'
+  note: '定位是内部权限底座，没有多租户与计费；对外交付需要另行封装。'
+
+steps:
+  tagline: '快速开始'
+  title: '四步起底座'
+  subtitle: '先备 Nacos 与 MySQL，再按顺序起认证、权限、网关、管理端，最后接入业务。'
+  items:
+    - title: '准备中间件'
+      description: '起 Nacos（注册加配置）与 MySQL、Redis，导入仓库初始化脚本。'
+      icon: 'tabler:database'
+    - title: '起基础服务'
+      description: '先起认证与权限服务，确认注册到 Nacos，再起网关。'
+      icon: 'tabler:server-2'
+    - title: '起管理端'
+      description: '管理端装依赖后指向网关地址，用默认管理员登录配菜单。'
+      icon: 'tabler:browser'
+    - title: '接入业务'
+      description: '新业务注册到网关，在菜单管理里加节点，接口带透传身份即可。'
+      icon: 'tabler:plug'
+
+stack:
+  - group: '构建基线'
+    items:
+      - 'JDK 25'
+      - 'Spring Boot 4.0.10'
+      - 'Spring Cloud 2025.1.5'
+      - 'Gateway'
+  - group: '认证与文档'
+    items:
+      - '令牌认证'
+      - 'springdoc 接口文档'
+      - 'Redis 令牌缓存'
+  - group: '数据'
+    items:
+      - 'MySQL'
+      - 'Redis'
+      - 'Nacos 注册与配置'
+  - group: '前端'
+    items:
+      - 'Vue 3 管理端'
+      - '菜单即路由'
+
+faq:
+  tagline: '常见问题'
+  title: '接手前会问的几件事'
+  items:
+    - title: '能当产品卖吗？'
+      description: '定位是内部权限底座，没有多租户与计费能力；对外交付需要另行封装。'
+    - title: '能对接外部身份提供方吗？'
+      description: '令牌由认证服务统一颁发，同一套账号可跨接入业务使用；与外部 IdP 的对接没有实现。'
+    - title: '数据范围有多细？'
+      description: '按部门、按岗位、按自定义规则三类，业务可在查询里复用；更细的行级规则需要自行扩展。'
+    - title: '改权限多久生效？'
+      description: '按用户失效缓存，通常秒级；跨节点依赖 Redis 通知，网络异常时可能延迟。'
+    - title: '有在线演示能试登录吗？'
+      description: '没有。依赖 Nacos、MySQL、Redis，网页演示不了登录与鉴权链路；要试就本地起。'
+    - title: '有移动端吗？'
+      description: '管理端只做桌面后台；移动端接入走同一套网关与令牌，界面需要自行开发。'
+
+cta:
+  title: '让新业务不再重写一遍登录鉴权'
+  subtitle: '克隆仓库，起 Nacos 与 MySQL，四步把底座跑起来；接入业务只配菜单与接口。'

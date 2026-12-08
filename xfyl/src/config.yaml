@@ -1,0 +1,37 @@
+site:
+  name: 心飞养老
+  site: 'https://itxinfei-xfyl.pages.dev/xfyl'
+  base: '/xfyl'
+  trailingSlash: true
+
+metadata:
+  title:
+    default: 心飞养老 · 入住到退住一条线
+    template: '%s — 心飞养老'
+  description: '心飞养老：来访接待、入住评估、房间床位、护理照护与费用账单一条线管到退住，评估结论、护理等级与账单价格引用同一份档案；院方用后台，家属用小程序看护理与账单。'
+  robots:
+    index: true
+    follow: true
+  openGraph:
+    site_name: 心飞养老
+    images:
+      - url: '~/assets/images/default.png'
+        width: 1200
+        height: 628
+    type: website
+
+i18n:
+  language: zh-CN
+  textDirection: ltr
+
+apps:
+  blog:
+    isEnabled: false
+
+analytics:
+  vendors:
+    googleAnalytics:
+      id: null
+
+ui:
+  theme: 'light'

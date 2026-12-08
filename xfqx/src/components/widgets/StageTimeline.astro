@@ -1,0 +1,41 @@
+---
+import { Icon } from 'astro-icon/components';
+import SectionHead from '~/components/ui/SectionHead.astro';
+
+interface Item {
+  title: string;
+  description?: string;
+  icon?: string;
+}
+
+interface Props {
+  id?: string;
+  tagline?: string;
+  title?: string;
+  subtitle?: string;
+  items?: Item[];
+}
+
+const { id = 'stages', tagline, title, subtitle, items = [] } = Astro.props;
+---
+
+<section id={id} class="scroll-mt-28 border-y border-hairline bg-panel">
+  <div class="mx-auto max-w-7xl px-5 py-14 sm:px-6 md:py-20">
+    <SectionHead tagline={tagline} title={title} subtitle={subtitle} />
+
+    <div class="relative mt-10 grid gap-7 md:mt-12 md:grid-cols-4 md:gap-0">
+      <div class="absolute left-0 right-0 top-5 hidden h-px bg-hairline md:block" aria-hidden="true"></div>
+      {
+        items.map((item) => (
+          <div class="relative min-w-0 md:px-5 md:first:pl-0 md:last:pr-0">
+            <div class="relative z-10 flex h-10 w-10 items-center justify-center rounded-md border border-hairline bg-panel-raised text-primary">
+              <Icon name={item.icon || 'tabler:point'} class="h-[18px] w-[18px]" />
+            </div>
+            <h3 class="mt-4 text-[1rem] font-semibold text-heading">{item.title}</h3>
+            {item.description && <p class="mt-2 max-w-[30ch] text-[0.875rem] leading-[1.75] text-muted">{item.description}</p>}
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>

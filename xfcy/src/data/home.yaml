@@ -1,0 +1,184 @@
+# 首页内容 —— 心飞餐饮 xfcy
+hero:
+  badge: '4 端 · 5 个前端应用 · 29 张表'
+  tagline: ''
+  title: '一套数据，撑住四个端'
+  subtitle: '集团或单店在同一套系统里走完点餐 → 收银 → 挂账 → 经营报表。运营中心管准入，商家管家管品牌门店与菜品，触屏收银管台面，顾客扫码只管自己那一单 —— 四个端看见的是同一份门店、菜品、订单数据。'
+  image:
+    src: '/xfcy-workbench.png'
+    alt: '心飞餐饮门店管家看板截图：营业额、翻台与菜品排行'
+    width: 1440
+    height: 1000
+
+stats:
+  - amount: '4'
+    title: '个业务端'
+  - amount: '5'
+    title: '个前端应用'
+  - amount: '29'
+    title: '张表与视图'
+  - amount: '1'
+    title: '份订单数据'
+
+sections:
+  - id: tenancy
+    tagline: '四端一套规矩'
+    title: '权限边界清楚，互不越界'
+    subtitle: '运营方管准入，集团与店长各管自己的店，不用在前端藏按钮来挡越权。'
+    columns: 3
+    items:
+      - title: '集团 shop_id'
+        description: 'shop_id 区分集团，一个集团下可以开多家门店。'
+        icon: 'tabler:building-skyscraper'
+      - title: '门店 store_id'
+        description: 'store_id 落到具体店，会员、挂账、报表都按门店算。'
+        icon: 'tabler:building-store'
+      - title: '租户上下文'
+        description: '网关注入租户上下文，Redis 共享会话，越权统一拒绝。'
+        icon: 'tabler:shield-lock'
+      - title: '入驻开通'
+        description: '建号即生成 8 位随机 shopId 与 6 位随机密码，经 RabbitMQ 异步下发短信；试用 7 天。'
+        icon: 'tabler:user-plus'
+      - title: '挂账走分布式事务'
+        description: '一笔挂账同时写订单与累加主体额度，Seata 2.6.0 兜住跨库一致；还款当场回收额度。'
+        icon: 'tabler:arrows-exchange'
+      - title: '扫码点餐复用订单域'
+        description: '顾客按分类或关键词（Elasticsearch）搜菜品，购物车直接走 /order/add，不另建订单链路。'
+        icon: 'tabler:qrcode'
+
+  - id: chain
+    tagline: '业务链路'
+    title: '两条线：堂食一张桌，扫码一部手机'
+    subtitle: '堂食从开台走到反结账，扫码从进店走到核销；两条线共用同一个订单域，出口都是同一张订单表。'
+    columns: 3
+    items:
+      - title: '堂食'
+        description: '开台 → 点餐 → 加菜 / 退菜 → 结账；现金走 /order/pay，挂账走 /order/pay/credit。'
+        icon: 'tabler:tools-kitchen-2'
+      - title: '扫码'
+        description: '扫码进店 → 选菜加购 → 提交订单 → 到店核销。'
+        icon: 'tabler:device-mobile'
+      - title: '共用订单域'
+        description: '已结订单可反结账回退为未付并留痕，一条链路四个端都在读。'
+        icon: 'tabler:git-merge'
+
+  - id: pitfalls
+    tagline: '问题处理'
+    title: '餐饮系统最容易翻车的六处'
+    subtitle: '每条先讲现场，再讲这套系统怎么接。'
+    columns: 3
+    items:
+      - title: '四个端数据对不上'
+        description: '四个端读同一套门店与菜品数据，下单只走 /order/add 一条链路；收银改了台面，扫码端刷新就看得到。'
+        icon: 'tabler:database-cog'
+      - title: '挂账只成功一半'
+        description: '挂账要同时写订单状态与累加额度，两件事一个事务：Seata 提交成功才落账，失败整体回滚。'
+        icon: 'tabler:shield-check'
+      - title: '反结账把报表弄乱'
+        description: '反结账不是改原单，而是写一条冲正流水并留痕；日报按流水汇总，两边账都对得上。'
+        icon: 'tabler:file-analytics'
+      - title: '支付没接就压交易'
+        description: '支付在开发期是打桩的：下单链路能跑通、钱不动；接真实支付之前不要把线上交易压上来。'
+        icon: 'tabler:credit-card-off'
+      - title: '端口撞车起不来'
+        description: '网关 8080 与 Nacos 控制台 8080 同名；三个 BFF 是 8081 / 8083 / 8085，另有 8087，同机部署必须错开。'
+        icon: 'tabler:plug-connected-x'
+      - title: '越权看到别家的店'
+        description: 'shop_id + store_id 贯穿每一条查询，网关注入租户上下文，越权访问统一拒绝，不靠前端隐藏。'
+        icon: 'tabler:eye-off'
+
+modules:
+  tagline: '工程结构'
+  title: '微服务起步，四端五应用同仓'
+  subtitle: '网关 + 三个 BFF + provider；前端 pnpm monorepo 下五个应用，加 ui / api / auth 三个共用包。'
+  tree: |
+    XINFEI DINING
+    ├─ xfcy-gateway        统一网关：鉴权与路由
+    ├─ xfcy-service        业务 provider
+    ├─ xfcy-web            BFF：运营 / 管家 / 收银 / 扫码
+    ├─ xfcy-common         公共支撑
+    └─ xfcy-ui/next        前端 monorepo
+        ├─ operator         运营中心
+        ├─ manager          商家管家
+        ├─ cashier          触屏收银
+        ├─ microapp         扫码点餐（Taro 4）
+        ├─ playground       组件演示
+        ├─ ui / api / auth  共用包
+        └─ deploy           compose / nacos / sql
+  items:
+    - title: 'xfcy-gateway'
+      desc: '统一入口：租户上下文注入、鉴权与路由，越权请求在这一层就被拒。'
+    - title: 'xfcy-service'
+      desc: '订单、菜单、桌台、挂账、报表的业务实现，双租户字段贯穿每条查询。'
+    - title: 'xfcy-web'
+      desc: '四个端的 BFF：运营 8083、管家 8081、收银 8085、扫码 8087。'
+    - title: '前端五应用'
+      desc: 'B 端 Vue 3 + TS + Vite，C 端 Taro 4 编译到小程序与 H5。'
+    - title: 'deploy'
+      desc: 'docker compose、Nacos 配置导入脚本、29 张表的建库脚本（4 个业务库）。'
+    - title: '共用包'
+      desc: 'ui / api / auth 三个包被五个应用共享，改一处五端同时生效。'
+  note: '建表脚本在 deploy/sql，按仓库说明的顺序导入；端口与中间件版本以部署手册为准。'
+
+steps:
+  tagline: '快速开始'
+  title: '三步起本地'
+  subtitle: '中间件先用 docker compose 拉起来，再导 Nacos 配置，最后起前端；四个端在同一个 dev server 下按路径切。'
+  items:
+    - title: '起中间件'
+      description: '一条 compose 起 Nacos、MySQL、Redis、RabbitMQ、Elasticsearch；然后导配置、建 4 个库、按顺序导建表脚本。'
+      icon: 'tabler:brand-docker'
+    - title: '起后端'
+      description: '先 provider，再三个 BFF，最后网关；本地用环境变量把 Nacos 地址指到 127.0.0.1:8848。'
+      icon: 'tabler:server-2'
+    - title: '起前端'
+      description: 'cd xfcy-ui/next 后 pnpm install、pnpm dev，四个应用按路径进。'
+      icon: 'tabler:brand-npm'
+
+stack:
+  - group: '构建基线'
+    items:
+      - 'JDK 25'
+      - 'Spring Boot 4.0.10'
+      - 'Spring Cloud 2025.1.5'
+      - 'SCA 2025.1.0.0'
+  - group: '注册与数据'
+    items:
+      - 'Nacos 3.3'
+      - 'MySQL 8.4'
+      - 'Redis 8.10.3'
+      - 'Seata 2.6.0'
+  - group: '消息与检索'
+    items:
+      - 'RabbitMQ 4.4.1'
+      - 'Elasticsearch 9.5.7'
+      - 'MyBatis-Plus 3.5.18.1'
+      - 'Sa-Token 1.46'
+  - group: '前端'
+    items:
+      - 'Vue 3'
+      - 'TypeScript 5'
+      - 'Vite 6'
+      - 'Taro 4'
+      - 'pnpm monorepo'
+
+faq:
+  tagline: '常见问题'
+  title: '哪里能用，哪里还没接'
+  items:
+    - title: '支付能用吗？'
+      description: '开发期打桩。下单链路能跑通，钱不动；接真实支付之前不要把线上交易压上来。'
+    - title: '四个端要各登一次吗？'
+      description: '是的，四端各有自己的入口与账号体系，但共用同一份门店与订单数据；运营端账号由平台方发放。'
+    - title: '扫码点餐编译到哪里？'
+      description: '<code>Taro 4</code> 编译到微信小程序与 H5 两套产物，购物车与下单走同一套 BFF 接口。'
+    - title: '要装多少中间件？'
+      description: 'Nacos、MySQL、Redis、RabbitMQ、Elasticsearch 五样，仓库里有一份 docker compose 一次拉起。'
+    - title: '端口为什么起不来？'
+      description: '最常见是网关 8080 与 Nacos 控制台 8080 撞车；同机部署把其中一个挪走即可。'
+    - title: '数据表有多少？'
+      description: '29 张表与视图，分在 4 个业务库；建表脚本在 <code>deploy/sql</code>，按仓库说明的顺序导入。'
+
+cta:
+  title: '想先看看再决定？去仓库'
+  subtitle: '仓库里有完整截图、部署文档与每次发版的记录；四端原型就在 docs/ui 下，clone 下来直接点开。'

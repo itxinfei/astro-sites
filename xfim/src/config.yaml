@@ -1,0 +1,37 @@
+site:
+  name: 心飞即时通讯
+  site: 'https://itxinfei-xfim.pages.dev/xfim'
+  base: '/xfim'
+  trailingSlash: true
+
+metadata:
+  title:
+    default: 心飞即时通讯 · 聊天窗口里就能拉审批、约会议、传附件
+    template: '%s — 心飞即时通讯'
+  description: '心飞即时通讯 xfim：IM 加协同办公服务端。消息、审批、考勤、云盘、会议在同一个上下文里，WebSocket 长连接配 Redis 跨实例广播，多节点部署也不丢消息。'
+  robots:
+    index: true
+    follow: true
+  openGraph:
+    site_name: 心飞即时通讯
+    images:
+      - url: '~/assets/images/default.png'
+        width: 1200
+        height: 628
+    type: website
+
+i18n:
+  language: zh-CN
+  textDirection: ltr
+
+apps:
+  blog:
+    isEnabled: false
+
+analytics:
+  vendors:
+    googleAnalytics:
+      id: null
+
+ui:
+  theme: 'light'

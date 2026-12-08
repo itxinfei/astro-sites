@@ -1,0 +1,24 @@
+# Cloudflare Pages 路径前缀映射（GitHub Pages 自带 /xfcy/，CF 站点根无前缀）
+# 顺序敏感：以下两条必须在其他规则之前，首条命中即生效。
+/xfcy        /xfcy/        301
+
+/xfcy/       /            200
+/xfcy/*      /:splat       200
+# 心飞餐饮 · 站点重定向表（Cloudflare Pages / GitHub Pages 共用一份产物）
+#
+# 白名单外的需求与内部资料一律 302 回官网首页：链接失效，正文取不到。
+# 发布脚本只把白名单内容打进 _site，正常路径下这些文件根本不会上线；
+# 本表用于兜住误改白名单、旧缓存等异常情况。
+
+# ---- 内部资料（不对外发布）----
+/requirements.md           /index.html   302
+/BUSINESS.md               /index.html   302
+/MIDDLEWARE_DEPLOYMENT.md  /index.html   302
+/UI_OPTIMIZATION.md        /index.html   302
+/需求分析与技术选型.md      /index.html   302
+/仓库合并方案.md            /index.html   302
+
+# ---- 旧站点路径（如后续出现子目录形式的官网）----
+/site                      /index.html   302
+/doc                       /doc.html     302
+
