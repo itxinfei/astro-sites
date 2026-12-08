@@ -19,6 +19,8 @@ import homeRaw from '~/data/home.yaml?raw';
 const site: any = load(siteRaw);
 const home: any = load(homeRaw);
 
+const BASE = import.meta.env.BASE_URL.replace(/\/+$/, '');
+
 const metadata = {
   title: `${site.brand.name} · ${site.brand.full}`,
   description: `${site.brand.name}：${home.hero.subtitle}`,
@@ -54,7 +56,7 @@ const ctaActions = [
     title={home.hero.title}
     subtitle={home.hero.subtitle}
     actions={heroActions}
-    image={{ ...home.hero.image, aspect: 'auto' }}
+    image={{ ...home.hero.image, src: ${BASE}, aspect: 'auto' }}
   />
 
   <DemoMatrix subtitle={site.demos.subtitle} platforms={site.demos.platforms} ends={site.demos.ends} />
