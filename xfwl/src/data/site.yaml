@@ -30,7 +30,7 @@ demos:
       recommended: true
     - name: 'GitHub Pages'
       short: 'GitHub'
-      base: 'https://itxinfei.github.io/xfwl'
+      base: 'https://itxinfei.github.io/itxinfei-logistics'
       note: '国内网络常打不开，作为海外备用入口'
       icon: 'tabler:brand-github'
   ends:

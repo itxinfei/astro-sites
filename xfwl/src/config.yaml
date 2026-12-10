@@ -1,7 +1,9 @@
 site:
   name: 心飞物流
   site: 'https://itxinfei-xfwl.pages.dev/xfwl'
-  base: '/xfwl'
+  # GitHub Pages 项目站路径强制等于仓库名 /itxinfei-logistics/；Astro base 必须是部署子路径绝对前缀（实测不支持文档相对 ./，会被规范化成根绝对 /./）。
+  # CF 镜像暂保留 /xfwl/ 内部前缀，待 #25/#26 关闭 CF Git 自动部署后再统一（见 PUBLISHING.md）。
+  base: '/itxinfei-logistics/'
   trailingSlash: true
 
 # Default SEO metadata
