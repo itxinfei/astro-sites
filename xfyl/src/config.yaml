@@ -1,7 +1,7 @@
 site:
   name: 心飞养老
   site: 'https://itxinfei-xfyl.pages.dev/xfyl'
-  base: '/xfyl'
+  base: '/itxinfei-eldercare'
   trailingSlash: true
 
 metadata:

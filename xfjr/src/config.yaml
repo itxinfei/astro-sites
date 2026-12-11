@@ -1,7 +1,7 @@
 site:
   name: 心飞金融
   site: 'https://itxinfei-xfjr.pages.dev/xfjr'
-  base: '/xfjr'
+  base: '/itxinfei-finance'
   trailingSlash: true
 
 metadata:

@@ -1,7 +1,7 @@
 site:
   name: 心飞交友
   site: 'https://itxinfei-xfjy.pages.dev/xfjy'
-  base: '/xfjy'
+  base: '/itxinfei-dating'
   trailingSlash: true
 
 metadata:

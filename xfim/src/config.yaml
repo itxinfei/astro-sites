@@ -1,7 +1,7 @@
 site:
   name: 心飞即时通讯
   site: 'https://itxinfei-xfim.pages.dev/xfim'
-  base: '/xfim'
+  base: '/itxinfei-im'
   trailingSlash: true
 
 metadata:

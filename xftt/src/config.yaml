@@ -1,7 +1,7 @@
 site:
   name: 心飞头条
   site: 'https://itxinfei-xftt.pages.dev/xftt'
-  base: '/xftt'
+  base: '/itxinfei-news'
   trailingSlash: true
 
 metadata:

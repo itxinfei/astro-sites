@@ -1,7 +1,7 @@
 site:
   name: 心飞 Markdown
   site: 'https://itxinfei-xfmd.pages.dev/xfmd'
-  base: '/xfmd'
+  base: '/itxinfei-markdown'
   trailingSlash: true
 
 metadata:

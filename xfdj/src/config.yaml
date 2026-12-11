@@ -1,7 +1,7 @@
 site:
   name: 心飞到家
   site: 'https://itxinfei-xfdj.pages.dev/xfdj'
-  base: '/xfdj'
+  base: '/itxinfei-onsite'
   trailingSlash: true
 
 metadata:

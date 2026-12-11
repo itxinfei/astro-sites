@@ -1,7 +1,7 @@
 site:
   name: 心飞仓储
   site: 'https://itxinfei-xfwms.pages.dev/xfwms'
-  base: '/xfwms'
+  base: '/itxinfei-wms'
   trailingSlash: true
 
 # Default SEO metadata

@@ -1,7 +1,7 @@
 site:
   name: 心飞外卖
   site: 'https://itxinfei-xfwm.pages.dev/xfwm'
-  base: '/xfwm'
+  base: '/itxinfei-takeout'
   trailingSlash: true
 
 # Default SEO metadata

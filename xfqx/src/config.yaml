@@ -1,7 +1,7 @@
 site:
   name: 心飞权限
   site: 'https://itxinfei-xfqx.pages.dev/xfqx'
-  base: '/xfqx'
+  base: '/itxinfei-auth'
   trailingSlash: true
 
 metadata:

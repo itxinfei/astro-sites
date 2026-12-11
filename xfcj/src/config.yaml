@@ -1,7 +1,7 @@
 site:
   name: 心飞抽奖
   site: 'https://itxinfei-xfcj.pages.dev/xfcj'
-  base: '/xfcj'
+  base: '/itxinfei-lottery'
   trailingSlash: true
 
 metadata:

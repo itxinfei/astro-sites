@@ -1,7 +1,7 @@
 site:
   name: 心飞家政
   site: 'https://itxinfei-xfjz.pages.dev/xfjz'
-  base: '/xfjz'
+  base: '/itxinfei-housekeeping'
   trailingSlash: true
 
 # Default SEO metadata

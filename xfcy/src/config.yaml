@@ -1,7 +1,7 @@
 site:
   name: 心飞餐饮
   site: 'https://itxinfei-xfcy.pages.dev/xfcy'
-  base: '/xfcy'
+  base: '/itxinfei-catering'
   trailingSlash: true
 
 metadata:

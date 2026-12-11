@@ -1,7 +1,7 @@
 site:
   name: 心飞健康
   site: 'https://itxinfei-xfjk.pages.dev/xfjk'
-  base: '/xfjk'
+  base: '/itxinfei-health'
   trailingSlash: true
 
 metadata:
