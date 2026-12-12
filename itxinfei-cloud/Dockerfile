@@ -1,4 +1,4 @@
-FROM node:lts AS base
+FROM node:24.16.0-alpine AS base
 WORKDIR /app
 
 FROM base AS deps
@@ -10,7 +10,7 @@ COPY --from=deps /app/node_modules ./node_modules
 COPY . .
 RUN npm run build
 
-FROM nginx:stable-alpine AS deploy
+FROM nginx:1.30.8-alpine AS deploy
 COPY --from=build /app/dist /usr/share/nginx/html
 COPY ./nginx/nginx.conf /etc/nginx/nginx.conf
 

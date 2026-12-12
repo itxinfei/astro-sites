@@ -1,0 +1,192 @@
+# 首页内容 —— 心飞养老 itxinfei-eldercare
+hero:
+  badge: '院方 + 家属两端 · 一份档案'
+  tagline: ''
+  title: '入住到退住，一条线走完'
+  subtitle: '来访接待、入住评估、护理定级、房间床位、护理计划、每日照护、费用账单一路记到退住结算。评估结论、护理等级与账单价格挂在同一份档案上，换人接手也能顺着往前看。'
+  image:
+    src: '/itxinfei-eldercare-hero.jpg'
+    alt: '心飞品牌主视觉：橄榄绿细线分叉展开如脉序'
+    width: 2047
+    height: 1152
+
+stats:
+  - amount: '2'
+    title: '个端'
+  - amount: '1'
+    title: '条入住档案'
+  - amount: '日'
+    title: '照护按班记'
+  - amount: '月'
+    title: '账单自动生成'
+
+sections:
+  - id: archive
+    tagline: '核心能力'
+    title: '一份档案走到底'
+    subtitle: '不用在几个模块间来回拼，评估结论、护理等级与账单价格都引用同一份档案。'
+    columns: 3
+    items:
+      - title: '入住前'
+        description: '来访接待、入住评估、护理等级与费用标准。'
+        icon: 'tabler:clipboard-text'
+      - title: '在院中'
+        description: '房间床位、护理计划、每日照护、健康记录。'
+        icon: 'tabler:bed'
+      - title: '退住后'
+        description: '费用结算、押金退还、档案归档。'
+        icon: 'tabler:archive'
+
+  - id: roles
+    tagline: '两个端各看什么'
+    title: '院方管运营，家属看记录'
+    subtitle: '家属端的可见范围由绑定关系控制，不是靠前端藏按钮。'
+    columns: 3
+    items:
+      - title: '院方后台'
+        description: '接待、评估、床位、护理、账单、审批各模块，按岗位分配权限。'
+        icon: 'tabler:layout-dashboard'
+      - title: '家属小程序'
+        description: '看今日照护、护理计划、月度账单与欠费提醒；消息推送到家属手机。'
+        icon: 'tabler:device-mobile'
+      - title: '护理按班记录'
+        description: '每项照护有班次、执行人、时间与备注；漏做会标红，交接班能对上。'
+        icon: 'tabler:list-check'
+      - title: '账单可逐项追溯'
+        description: '床位费、护理费、餐费、代购分项列出；每项能追到收费标准与产生记录。'
+        icon: 'tabler:receipt-2'
+      - title: '审批有流转'
+        description: '退住、减免、调级走审批流；谁提的、谁批的、什么时候批的都留痕。'
+        icon: 'tabler:git-pull-request'
+
+  - id: chain
+    tagline: '业务链路'
+    title: '三条线：入住、照护、结算'
+    subtitle: '入住定等级，照护按班记，结算按月出；三条线都落在同一份档案上。'
+    columns: 3
+    items:
+      - title: '入住'
+        description: '来访接待 → 入住评估 → 定护理等级 → 分房分床。'
+        icon: 'tabler:door-enter'
+      - title: '照护'
+        description: '排护理计划 → 按班执行 → 健康记录 → 家属可见。'
+        icon: 'tabler:heartbeat'
+      - title: '结算'
+        description: '月度账单 → 费用核对 → 押金退还 → 退住归档。'
+        icon: 'tabler:calendar-dollar'
+
+  - id: pitfalls
+    tagline: '问题处理'
+    title: '六个地方最容易出事'
+    subtitle: '评估与定价脱节、照护漏做、账单对不上、床位冲突、家属看不到、退住扯皮。'
+    columns: 3
+    items:
+      - title: '评估做完价格另算一套'
+        description: '护理等级直接映射收费标准，评估结论改了就重算护理费；调级走审批并留生效时间。'
+        icon: 'tabler:arrows-exchange'
+      - title: '照护项目漏做没人发现'
+        description: '护理计划按班次生成待办，未完成会标红；交接班时能看到上一班哪些没做。'
+        icon: 'tabler:alert-circle'
+      - title: '账单总额对不上明细'
+        description: '每笔费用先落分项再汇总，减免单独成行；总额与分项之和恒等，可逐项追溯。'
+        icon: 'tabler:sum'
+      - title: '两个长者分到同一张床'
+        description: '床位有占用状态与有效期，冲突时分房直接拒绝；换床留原床位记录，方便回查。'
+        icon: 'tabler:bed-flat'
+      - title: '家属说没收到通知'
+        description: '账单与护理更新推送到家属小程序并记录送达与已读；没读的在后台看得到。'
+        icon: 'tabler:bell'
+      - title: '退住押金扯不清'
+        description: '退住生成结算单，未结账单、押金、扣款逐项列出；双方确认后才归档。'
+        icon: 'tabler:cash-banknote'
+
+modules:
+  tagline: '工程结构'
+  title: '一套后端，两个端'
+  subtitle: '版本以仓库 pom 与 package.json 为准；院方后台只做桌面，家属端是微信小程序。'
+  tree: |
+    XINFEI CARE
+    ├─ itxinfei-eldercare-common        公共模型与工具
+    ├─ itxinfei-eldercare-framework     框架组件
+    ├─ itxinfei-eldercare-security      认证与数据范围
+    ├─ itxinfei-eldercare-pay           账单与支付
+    ├─ itxinfei-eldercare-service       业务实现：入退住 / 护理 / 计费 / 审批
+    ├─ itxinfei-eldercare-web           接口层
+    ├─ admin              院方后台：Vue 3 + Element Plus
+    └─ family             家属端：微信小程序
+  items:
+    - title: 'itxinfei-eldercare-service'
+      desc: '来访接待、评估定级、分房分床、护理计划与执行、账单与退住，一条主链贯穿。'
+    - title: 'itxinfei-eldercare-security'
+      desc: '登录与角色，后台按岗位限定数据范围；家属端按绑定关系限定可见长者。'
+    - title: 'itxinfei-eldercare-pay'
+      desc: '床位费、护理费、餐费、代购分项计费；月度账单、欠费提醒与押金结算。'
+    - title: 'itxinfei-eldercare-web'
+      desc: '后台与家属端共用一套接口，分项落账与审批留痕都在服务端校验。'
+    - title: 'admin'
+      desc: '院方后台：Vue 3 + Element Plus，表格与表单为主。'
+    - title: 'family'
+      desc: '家属端：微信小程序，绑定长者后看今日照护与账单。'
+  note: '示例数据脚本在 sql/ 下，含院区、床位与长者；小程序需在开发者工具里改 AppID。'
+
+steps:
+  tagline: '快速开始'
+  title: '四步走完一位长者'
+  subtitle: '起 MySQL 与 Redis，导入院区与示例数据，再起后端、后台与小程序。'
+  items:
+    - title: '准备存储'
+      description: '起 MySQL 与 Redis，导入建表与示例数据脚本。'
+      icon: 'tabler:database'
+    - title: '起后端'
+      description: '配好数据源，mvn spring-boot:run 起服务。'
+      icon: 'tabler:terminal-2'
+    - title: '起后台'
+      description: '装依赖起 dev，登录后先看院区概况与入住列表。'
+      icon: 'tabler:browser'
+    - title: '走一遍'
+      description: '建一位长者：接待、评估、定级、分床、排护理、出账单。'
+      icon: 'tabler:checklist'
+
+stack:
+  - group: '后端'
+    items:
+      - 'JDK 25'
+      - 'Spring Boot 4.0.10'
+      - 'MyBatis-Plus'
+      - 'MySQL'
+      - 'Redis'
+  - group: '院方后台'
+    items:
+      - 'Vue 3'
+      - 'Element Plus'
+      - 'Vite'
+  - group: '家属端'
+    items:
+      - '微信小程序'
+      - '模板消息推送'
+  - group: '账单与审批'
+    items:
+      - '分项计费'
+      - '审批流'
+      - '押金与退住结算'
+
+faq:
+  tagline: '常见问题'
+  title: '哪里能用，哪里没验'
+  items:
+    - title: '家属端是微信小程序吗？'
+      description: '是。需在微信开发者工具里配置 AppID 与模板消息；未配置时只做站内消息，不推送到手机。'
+    - title: '账单支持哪些费用？'
+      description: '床位费、护理费、餐费、代购与一次性费用；医保结算与政府补贴尚未接入。'
+    - title: '护理记录有电子签名吗？'
+      description: '当前按账号与时间留痕，不含手写签名与影像存证；更严格的合规要求需自行扩展。'
+    - title: '支持多院区吗？'
+      description: '数据按院区隔离，可多院区共用一个部署；跨院区调拨与集团报表未实现。'
+    - title: '健康数据接设备了吗？'
+      description: '没有对接血压、血糖等硬件；健康记录靠人工录入。'
+    - title: '能直接给机构用吗？'
+      description: '以仓库 <code>LICENSE</code> 为准；养老机构的备案与资质由使用方负责，项目不提供合规担保。'
+
+cta:
+  title: '想让入住到退住一条线走通？'
+  subtitle: '克隆下来建一位长者试试：起 MySQL 与 Redis，导入示例数据，四步走完接待、评估、分床、排护理、出账单。'

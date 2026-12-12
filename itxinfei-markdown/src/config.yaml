@@ -1,0 +1,37 @@
+site:
+  name: 心飞 Markdown
+  site: 'https://itxinfei-itxinfei-markdown.pages.dev/itxinfei-markdown'
+  base: '/itxinfei-markdown'
+  trailingSlash: true
+
+metadata:
+  title:
+    default: 心飞 Markdown · 装上就写，落盘就是纯文本
+    template: '%s — 心飞 Markdown'
+  description: '心飞 Markdown itxinfei-markdown：Tauri 打包的本地 Markdown 编辑器。写完直接存进你的文件夹，没有账号也没有云；检索、Git、双链都在本地做完，AI 是插件，拔掉不影响写作。'
+  robots:
+    index: true
+    follow: true
+  openGraph:
+    site_name: 心飞 Markdown
+    images:
+      - url: '~/assets/images/itxinfei-markdown-og.jpg'
+        width: 1200
+        height: 628
+    type: website
+
+i18n:
+  language: zh-CN
+  textDirection: ltr
+
+apps:
+  blog:
+    isEnabled: false
+
+analytics:
+  vendors:
+    googleAnalytics:
+      id: null
+
+ui:
+  theme: 'light'

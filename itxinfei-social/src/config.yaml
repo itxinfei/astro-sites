@@ -1,0 +1,37 @@
+site:
+  name: 心飞交友
+  site: 'https://itxinfei-itxinfei-social.pages.dev/itxinfei-social'
+  base: '/itxinfei-social'
+  trailingSlash: true
+
+metadata:
+  title:
+    default: 心飞交友 · 匹配、圈子、短视频、IM，一套代码自己托管
+    template: '%s — 心飞交友'
+  description: '心飞交友 itxinfei-social：资料与匹配、圈子动态、短视频、私聊与直播；WuKongIM 承载消息、LiveKit 承载音视频，Qdrant 做向量召回、Neo4j 存关系，多端一套账号，数据放自己的库。'
+  robots:
+    index: true
+    follow: true
+  openGraph:
+    site_name: 心飞交友
+    images:
+      - url: '~/assets/images/itxinfei-social-og.jpg'
+        width: 1200
+        height: 628
+    type: website
+
+i18n:
+  language: zh-CN
+  textDirection: ltr
+
+apps:
+  blog:
+    isEnabled: false
+
+analytics:
+  vendors:
+    googleAnalytics:
+      id: null
+
+ui:
+  theme: 'light'

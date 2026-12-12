@@ -1,0 +1,159 @@
+# 首页内容 —— 心飞头条 itxinfei-news
+hero:
+  badge: '10 个微服务 · Kafka 流水线 · ES + ClickHouse'
+  tagline: ''
+  title: '微服务 + 大数据的资讯平台，三端一体'
+  subtitle: '自媒体端写稿、管理后台审稿与运营、移动端读稿。同一份内容从采写到分发，走一条 Kafka 流水线；检索与推荐靠 Elasticsearch，阅读明细归档 ClickHouse，主库只承担写入与事务查询。'
+  image:
+    src: '/itxinfei-news-hero.jpg'
+    alt: '心飞头条品牌主视觉：并行铺展的细长光带'
+    width: 2047
+    height: 1152
+
+stats:
+  - amount: '10'
+    title: '个微服务'
+  - amount: '3'
+    title: '端共一份数据'
+  - amount: 'Kafka'
+    title: '发布与统计解耦'
+  - amount: '小时级'
+    title: '聚合报表'
+
+sections:
+  - id: platform
+    tagline: '核心能力'
+    title: '一套跑通的内容平台'
+    subtitle: '不是三个各写各的端，而是一套服务供三端调用：写稿、审核、分发、统计共用一份数据。'
+    columns: 3
+    items:
+      - title: '三端一套接口'
+        description: '三端走同一套网关与内容服务，字段与状态机只有一份定义。'
+        icon: 'tabler:devices'
+      - title: '状态机不能跳步'
+        description: '草稿、待审、已过、驳回、下线各有明确流转，任何人不能跳过审核直接发布。'
+        icon: 'tabler:arrows-split'
+      - title: '检索独立成层'
+        description: '标题、正文、作者一起进 Elasticsearch，按频道、时间、热度做筛选与聚合。'
+        icon: 'tabler:search'
+      - title: '发布与索引解耦'
+        description: '发布只写库并发消息，索引与统计各自消费；索引挂了不影响发布，补数据可重放。'
+        icon: 'tabler:arrows-exchange'
+      - title: '推荐位可调'
+        description: '推荐位、频道排序、热榜权重都在后台配，运营改配置即时生效，不用发版。'
+        icon: 'tabler:adjustments'
+      - title: '统计进仓不压主库'
+        description: '阅读、停留、分享落 ClickHouse 按小时聚合；主库只承担写入与事务查询。'
+        icon: 'tabler:chart-bar'
+
+  - id: pitfalls
+    tagline: '问题处理'
+    title: '六个地方最容易翻车'
+    subtitle: '错审、漏审、索引滞后、消息丢失、统计压库、热榜被刷。'
+    columns: 3
+    items:
+      - title: '审核被跳过直接发布'
+        description: '状态机只允许从待审到已过，接口里没有强制发布的口子；审核记录独立留痕。'
+        icon: 'tabler:shield-half'
+      - title: '索引比发布慢半拍'
+        description: '写库与建索引解耦，索引滞后可接受并可重放；前端按内容 ID 回源兜底。'
+        icon: 'tabler:refresh'
+      - title: '消费失败消息丢了'
+        description: '消费端手动确认加重试，失败进重试队列；补数据靠重放而不是重发稿。'
+        icon: 'tabler:database-import'
+      - title: '统计查询把主库拖慢'
+        description: '阅读明细进 ClickHouse 按小时聚合，报表查仓不查主库。'
+        icon: 'tabler:database-cog'
+      - title: '热榜被刷'
+        description: '热度按去重用户与时间衰减计算，异常频次落风控名单；权重可在后台调。'
+        icon: 'tabler:trending-up'
+      - title: '十服务一起起吃满内存'
+        description: '按职责切分按需部署，小规模可合并启动，规模化再拆开。'
+        icon: 'tabler:server-2'
+
+modules:
+  tagline: '工程结构'
+  title: '按职责切分，按需部署'
+  subtitle: '写、审、发、分发、统计各有服务；串起来才是一条完整的内容链路。'
+  tree: |
+    XINFEI NEWS
+    ├─ gateway      统一入口
+    ├─ content      写稿、草稿、内容状态机
+    ├─ audit        词表与人工审核队列
+    ├─ search       Elasticsearch 索引与检索
+    ├─ recommend    信息流与推荐位
+    ├─ ops          频道、标签、推荐位、热榜
+    ├─ stat         埋点消费与小时级报表
+    └─ portal       admin / app / wemedia 三端
+  items:
+    - title: '内容与审核'
+      desc: '内容服务管写稿、草稿、状态机；审核服务管机器词表与人工队列，审核记录独立留痕。'
+    - title: '检索与推荐'
+      desc: '检索服务维护 ES 索引；推荐服务按频道、标签、热度出信息流，推荐位由后台配。'
+    - title: '运营与统计'
+      desc: '运营服务管频道、标签、推荐位、热榜；统计服务消费埋点写 ClickHouse 出报表。'
+    - title: '三端'
+      desc: '管理后台、自媒体端用 Element Plus，移动端用 uni-app，一套代码出小程序与 App。'
+  note: '全量十个服务一起起会吃内存，按需启动；首次启动自动建索引，结构变了要重建。'
+
+steps:
+  tagline: '快速开始'
+  title: '四步走通一条链路'
+  subtitle: '先起中间件，再起网关与内容、检索、审核三个核心服务，最后起前端。'
+  items:
+    - title: '起中间件'
+      description: 'Nacos、MySQL、Redis、Kafka、Elasticsearch；导入初始化脚本并建索引模板。'
+      icon: 'tabler:database'
+    - title: '起核心服务'
+      description: '网关、内容、审核、检索；确认都注册到 Nacos。'
+      icon: 'tabler:server-2'
+    - title: '起前端'
+      description: '管理后台与自媒体端分别装依赖起 dev，指向网关地址。'
+      icon: 'tabler:browser'
+    - title: '走一遍链路'
+      description: '自媒体端写稿提交，后台审核通过，检索端能搜到，统计端能看到阅读。'
+      icon: 'tabler:route'
+
+stack:
+  - group: '服务框架'
+    items:
+      - 'JDK 25'
+      - 'Spring Boot 4.0.10'
+      - 'Spring Cloud 2025.1.5'
+      - 'Gateway'
+  - group: '消息与检索'
+    items:
+      - 'Kafka'
+      - 'Elasticsearch'
+      - '索引模板'
+  - group: '存储'
+    items:
+      - 'MySQL'
+      - 'ClickHouse'
+      - 'Redis'
+      - 'Nacos'
+  - group: '前端'
+    items:
+      - 'Element Plus（后台、自媒体）'
+      - 'uni-app（移动端）'
+
+faq:
+  tagline: '常见问题'
+  title: '接手前会问的几件事'
+  items:
+    - title: '推荐是算法模型吗？'
+      description: '当前按频道、标签、热度的规则推荐，不含机器学习模型；算法推荐未实现。'
+    - title: '内容审核靠什么？'
+      description: '仓库自带一份基础词表，业务方按自己的合规要求维护；不提供第三方词库对接。'
+    - title: '能扛多少流量？'
+      description: '没有公开压测基线；检索与统计可水平扩展，写入侧取决于 MySQL 与 Kafka 配置。'
+    - title: '视频内容支持吗？'
+      description: '内容模型以图文为主，视频走对象存储外链；视频转码与图集排版未实现。'
+    - title: '移动端上架了吗？'
+      description: '没有。uni-app 代码可编译出小程序与 App，未提交任何应用商店。'
+    - title: '内容合规谁负责？'
+      description: '以仓库 LICENSE 为准；内容合规责任由运营方承担，项目不提供合规担保。'
+
+cta:
+  title: '想跑一条完整的内容链路？'
+  subtitle: '克隆下来按四步起：十个服务按需启动，先跑网关与内容、审核、检索三件，就能走通写稿到搜到。'

@@ -1,0 +1,37 @@
+site:
+  name: 心飞权限
+  site: 'https://itxinfei-itxinfei-auth.pages.dev/itxinfei-auth'
+  base: '/itxinfei-auth'
+  trailingSlash: true
+
+metadata:
+  title:
+    default: 心飞权限 · 权限这件重复的活，抽成一套通用能力
+    template: '%s — 心飞权限'
+  description: '心飞权限 itxinfei-auth：Spring Cloud 权限脚手架。用户、角色、菜单、按钮、数据范围，网关统一鉴权一套起好；新业务接进来只需配菜单和接口，不用再写一遍登录与拦截器。'
+  robots:
+    index: true
+    follow: true
+  openGraph:
+    site_name: 心飞权限
+    images:
+      - url: '~/assets/images/itxinfei-auth-og.jpg'
+        width: 1200
+        height: 628
+    type: website
+
+i18n:
+  language: zh-CN
+  textDirection: ltr
+
+apps:
+  blog:
+    isEnabled: false
+
+analytics:
+  vendors:
+    googleAnalytics:
+      id: null
+
+ui:
+  theme: 'light'

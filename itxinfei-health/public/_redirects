@@ -1,0 +1,12 @@
+# Cloudflare Pages 路径前缀映射（GitHub Pages 自带 /itxinfei-health/，CF 站点根无前缀）
+# 顺序敏感：以下两条必须在其他规则之前，首条命中即生效。
+/itxinfei-health/       /            200
+
+/itxinfei-health        /itxinfei-health/      301
+/itxinfei-health/*      /:splat       200
+
+
+
+
+# ---- 内部资料（不对外发布，误投时兜底）----
+/技术选型与版本基线.md    /index.html   302

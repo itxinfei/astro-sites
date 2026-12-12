@@ -1,0 +1,51 @@
+# 项目级配置 —— 心飞金融 itxinfei-finance
+brand:
+  name: 心飞金融
+  full: 借贷核心与资金账务
+  glyph: JR
+  # 品牌金 #C9A227 压深到浅色模式白字达标
+  accentLight: '138 110 24'
+  accentDark: '217 184 74'
+
+repos:
+  gitee: 'https://gitee.com/itxinfei/itxinfei-finance'
+  github: 'https://github.com/itxinfei/itxinfei-finance'
+
+license: 'Apache-2.0'
+
+demos:
+  subtitle: '两个平台各部署 2 个页面，内容一致；演示为静态页面 + 本地假数据，不连服务器，账号 admin、密码 123456（后台已预填）。'
+  platforms:
+    - name: 'Cloudflare Pages'
+      short: 'Cloudflare'
+      base: 'https://itxinfei-itxinfei-finance.pages.dev/itxinfei-finance'
+      note: '国内访问稳定，演示请优先点这里'
+      icon: 'tabler:cloud'
+      recommended: true
+    - name: 'GitHub Pages'
+      short: 'GitHub'
+      base: 'https://itxinfei.github.io/itxinfei-finance'
+      note: '国内网络常打不开，作为海外备用入口'
+      icon: 'tabler:brand-github'
+  ends:
+    - name: '信贷后台'
+      page: 'Vue 3'
+      desc: '待审授信、待放款、今日到期三块并排；点开一单能看到合同、还款计划与历史凭证。'
+      path: '/demo/admin/'
+      note: '登录页已预填 admin / 123456；数据为本地假数据。'
+      cta: '进后台'
+    - name: 'H5 客户端'
+      page: 'uni-app H5'
+      desc: '授信申请、合同签约、还款计划与提前结清，按手机宽度渲染。'
+      path: '/demo/h5/'
+      cta: '进客户端'
+      note: '账号密码已预填；金额展示按分处理。'
+
+contact:
+  author: 'Itxinfei（心飞系列）'
+  email: '747011882@qq.com'
+  qq: '747011882'
+  qqGroup: '661543188'
+  note: '来信请说明来意 —— 项目问题、使用反馈或合作。'
+
+footerNote: []

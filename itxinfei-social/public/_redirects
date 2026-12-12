@@ -1,0 +1,34 @@
+# Cloudflare Pages 路径前缀映射（GitHub Pages 自带 /itxinfei-social/，CF 站点根无前缀）
+# 顺序敏感：以下两条必须在其他规则之前，首条命中即生效。
+/itxinfei-social/       /            200
+
+/itxinfei-social        /itxinfei-social/      301
+/itxinfei-social/*      /:splat       200
+
+
+
+
+# ---- 内部资料（不对外发布，误投时兜底）----
+/仓库收录白名单.md    /index.html   302
+/测试报告-端到端.md    /index.html   302
+/代码质量修复方法与预防指南.md    /index.html   302
+/后台管理系统页面设计审查报告-2026-11-05.md    /index.html   302
+/后台管理系统组件使用规范.md    /index.html   302
+/后台管理系统UI审查报告-三Skill联合-2026-11-07.md    /index.html   302
+/架构优化方案-2026-11-05.md    /index.html   302
+/软删除改造任务分配.md    /index.html   302
+/审查记录.md    /index.html   302
+/数据归属审计-2026-11-05.md    /index.html   302
+/头像裁剪交互规范.md    /index.html   302
+/网关安全审查-2026-11-05.md    /index.html   302
+/项目管理分析报告-2026-11-05.md    /index.html   302
+/AI-agent交接-品牌主色切换.md    /index.html   302
+/App端UI设计审查报告-2026-11-08.md    /index.html   302
+/App端UI审查报告-三Skill联合-2026-11-08.md    /index.html   302
+/App端UX审查报告-2026-11-06.md    /index.html   302
+/App全量工程审查报告-2026-11-08.md    /index.html   302
+/H5-tabbar机制与全局底栏.md    /index.html   302
+/icon-icons.md    /index.html   302
+/MySQL字符集乱码诊断与修复指南.md    /index.html   302
+/PRD-我的好友关系页优化-对标探探.md    /index.html   302
+/UX-AUDIT.md    /index.html   302

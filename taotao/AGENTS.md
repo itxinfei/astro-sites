@@ -62,14 +62,14 @@ C:\Users\itxinfei\.aiglobal\.rulesync\rules（入口 `CLAUDE.md`，另有 `front
 - 矮屏另写 `@media (max-height: 760px)` 收紧间距与装饰，不要靠缩字号救。
 - 验收用 Playwright 量 `getBoundingClientRect()`，标准是**内容块中心 = 所属栏中心，误差 ≤ 2px**；至少在 1920×1080 / 1440×900 / 1366×768 / 390×844 四档量，肉眼"看着还行"不算过。
 - 登录页模板复制到新项目后必须重新量：换文案长度、换主色深浅都会改变块高，别假设"同一个模板复制过去还是居中的"。
-- 事故留档：心飞呼叫 1920×1080 左栏内容压在 `y=80→610`、下方空 470px；xfqx 表单固定 `height:440px` + 绝对定位，1440×900 下偏低 40px 且内容一多就溢出。
+- 事故留档：心飞呼叫 1920×1080 左栏内容压在 `y=80→610`、下方空 470px；itxinfei-auth 表单固定 `height:440px` + 绝对定位，1440×900 下偏低 40px 且内容一多就溢出。
 
 # 8. 支付技术栈锁定（心飞系列，定版后不许另选）
 
-唯一真源：`D:\MyCode\xfjz\docs\方案设计\10-支付技术栈定版-ADR.md`。改支付先改它，再改代码。
+唯一真源：`D:\MyCode\itxinfei-housekeeping\docs\方案设计\10-支付技术栈定版-ADR.md`。改支付先改它，再改代码。
 
 - 渠道 SDK 只有两个：微信 **WxJava**（`wx-java-pay-spring-boot-starter` 4.8.0）、支付宝 **`alipay-sdk-java-all`**。禁止 `wechatpay-java`、`wechatpay-apache-httpclient`、`antom-sdk`、任何聚合支付 SDK
-- 接入点只有一个：`xfjz-trade` 的 `/trade/inner/*`。业务项目禁止引渠道 SDK、禁止持有私钥/证书/AppSecret、禁止自写验签与回调
+- 接入点只有一个：`itxinfei-housekeeping-trade` 的 `/trade/inner/*`。业务项目禁止引渠道 SDK、禁止持有私钥/证书/AppSecret、禁止自写验签与回调
 - 渠道编码固定 `ALI_PAY` / `WECHAT_PAY` / `MOCK` / `OFFLINE`；`ANTOM` 已停用
 - 金额口径：库内与 Java 内部一律 `long` 分；跨系统 HTTP DTO 用 `BigDecimal` 元两位小数。禁止 `double`/`float`
 - 支付成功只认 `tradingState=4` + `transactionId` 非空 + 金额与本地订单一致；禁止信任前端回传的「支付成功」
@@ -77,7 +77,7 @@ C:\Users\itxinfei\.aiglobal\.rulesync\rules（入口 `CLAUDE.md`，另有 `front
 - 业务项目下单必须带 `Idempotency-Key`；服务端按 `(app_id, product_order_no)` 唯一索引兜底
 - 本地一律 MOCK 渠道联调（`pay.realEnabled=false`），不碰真实资金；沙箱仅用于验证渠道协议
 - 已否决且不得重选：各项目直连渠道、Jeepay 作为底座、Antom 跨境、官方新 SDK 与 WxJava 双轨、聚合平台代收再清算
-- 变更流程：改 ADR → xfjz 提交（`docs:` 前缀）→ 同步本节 → 跑 `sync-rules.ps1` 分发 → 各项目改造。只改代码不改文档 = 违规
+- 变更流程：改 ADR → itxinfei-housekeeping 提交（`docs:` 前缀）→ 同步本节 → 跑 `sync-rules.ps1` 分发 → 各项目改造。只改代码不改文档 = 违规
 ## 技术栈版本基线（2026-11-30 现场实测，禁止凭记忆改）
 
 所有版本均逐台取证。改版本必须走：改 pom → 打包 → 解压 fat jar 验 `BOOT-INF/lib` 内真实版本 → 改本节。
@@ -115,7 +115,7 @@ C:\Users\itxinfei\.aiglobal\.rulesync\rules（入口 `CLAUDE.md`，另有 `front
 | Sa-Token | 1.46.0（starter 与插件统一，禁止残留 1.45.0） | 本地仓库 |
 | Knife4j | 4.5.0 | jar |
 | 微信 SDK | WxJava `weixin-java-pay` 4.8.0 | jar |
-| 支付宝 SDK | `alipay-sdk-java` 4.40.1097.ALL（xfwm 已由 4.40.1044 对齐） | jar |
+| 支付宝 SDK | `alipay-sdk-java` 4.40.1097.ALL（itxinfei-takeout 已由 4.40.1044 对齐） | jar |
 
 - Maven 3.9.16；本地仓库 `D:\devops\repository`；dev/test 共用 `192.168.20.88` 一套中间件
 - 禁止：把 Spring Boot 升到 4.1.x/4.2.0（中央已有但定版 4.0.10）、把 nacos-client 退回 3.1.1、把 xxl-job 换成不存在的 3.7.3

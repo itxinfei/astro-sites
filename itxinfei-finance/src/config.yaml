@@ -1,0 +1,37 @@
+site:
+  name: 心飞金融
+  site: 'https://itxinfei-itxinfei-finance.pages.dev/itxinfei-finance'
+  base: '/itxinfei-finance'
+  trailingSlash: true
+
+metadata:
+  title:
+    default: 心飞金融 · 一笔钱从出借到结清，中途不能同时进两个户
+    template: '%s — 心飞金融'
+  description: '心飞金融 itxinfei-finance：授信、签约、放款、按日计息、还款计划、扣款冲账、逾期处置、结清归档一条链路；分库分表后一笔账只有一个归属，跨库写用 Seata AT 兜住，重复扣款靠幂等键拦。'
+  robots:
+    index: true
+    follow: true
+  openGraph:
+    site_name: 心飞金融
+    images:
+      - url: '~/assets/images/itxinfei-finance-og.jpg'
+        width: 1200
+        height: 628
+    type: website
+
+i18n:
+  language: zh-CN
+  textDirection: ltr
+
+apps:
+  blog:
+    isEnabled: false
+
+analytics:
+  vendors:
+    googleAnalytics:
+      id: null
+
+ui:
+  theme: 'light'

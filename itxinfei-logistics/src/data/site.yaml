@@ -1,0 +1,75 @@
+# ============================================================
+# 项目级配置 —— 换一个项目，只改这个文件 + home.yaml
+# 品牌名 / 主色 / 仓库 / 联系方式 / 演示入口 / SEO 都在这里
+# ============================================================
+
+brand:
+  name: 心飞物流
+  full: 四端一体的运输管理系统
+  glyph: TMS
+  # 主色（RGB 三元组，不含 rgb()）。品牌红 #CC0029，亮色下白字对比达标。
+  accentLight: '204 0 41'
+  accentDark: '255 122 144'
+
+repos:
+  gitee: 'https://gitee.com/itxinfei/logistics'
+  github: 'https://github.com/itxinfei/itxinfei-logistics'
+
+license: 'AGPL-3.0'
+
+# 在线演示：两个平台各部署一份，首屏直接给两个平台的按钮。
+# base 不带尾斜杠，path 以 / 开头、以 / 结尾。
+demos:
+  subtitle: '两个平台同一套构建产物；演示站先登录，账号 admin、密码 123456，验证码照图输入。'
+  platforms:
+    - name: 'Cloudflare Pages'
+      short: 'Cloudflare'
+      base: 'https://itxinfei-logistics.pages.dev/itxinfei-logistics'
+      note: '国内访问稳定，演示请优先点这里'
+      icon: 'tabler:cloud'
+      recommended: true
+    - name: 'GitHub Pages'
+      short: 'GitHub'
+      base: 'https://itxinfei.github.io/itxinfei-logistics'
+      note: '国内网络常打不开，作为海外备用入口'
+      icon: 'tabler:brand-github'
+  ends:
+    - name: '后台管理端'
+      page: 'Vue 3 + Element Plus'
+      desc: '登录后进仪表盘；订单、调度、运输在途、基础档案、财务结算、系统管理都能点开。'
+      path: '/demo/admin/#/login'
+      note: '演示数据由前端 mock 应答，不连真实后端；验证码照图输入，左下角可重置数据。'
+      cta: '进入后台'
+    - name: '客户端 H5'
+      page: 'uni-app'
+      desc: '寄件下单、运单查询、物流跟踪、地址簿与个人中心，按手机宽度渲染。'
+      path: '/demo/app/customer/'
+      cta: '去寄件'
+      note: '账号密码已预填，验证码照图输入；数据为本地假数据。'
+    - name: '快递员端'
+      page: 'uni-app'
+      desc: '取件、派件、扫码接单、任务列表与交接，快递员日常作业界面。'
+      path: '/demo/app/courier/'
+      cta: '进快递员端'
+      note: '账号密码已预填，验证码照图输入；数据为本地假数据。'
+    - name: '司机端'
+      page: 'uni-app'
+      desc: '运输任务、车辆定位上报、节点打卡与异常上报，司机在途操作界面。'
+      path: '/demo/app/driver/'
+      cta: '进司机端'
+      note: '账号密码已预填，验证码照图输入；数据为本地假数据。'
+
+# 页脚联系块（全系列统一四行）
+contact:
+  author: 'Itxinfei（心飞系列）'
+  email: '747011882@qq.com'
+  qq: '747011882'
+  qqGroup: '661543188'
+  note: '来信请说明来意 —— 项目问题、使用反馈或合作。'
+
+# 页脚次级链接行（用 · 连接）
+footerNote: []
+
+
+
+

@@ -1,0 +1,204 @@
+# ============================================================
+# 首页内容 —— 骨架固定，只换这里的文案与条目
+# 所有事实来自 README 与仓库内实测记录，不写未核实的内容
+# ============================================================
+
+hero:
+  badge: '10 个可部署单元 · 14 个框架组件'
+  tagline: ''
+  title: '用户下单、机构接单，平台按比例抽成'
+  subtitle: '家政 O2O 服务端：区域与服务上架、用户下单进池、机构抢单或平台派单、上门履约、验收评价、按账期结算并按比例抽成。订单、交易、基础与营销三组模块，平台后台与用户端共用一套账号。'
+  image:
+    src: '/itxinfei-housekeeping-workbench.png'
+    alt: '心飞家政平台后台截图：区域与服务、机构审核、订单池与结算看板'
+    width: 1440
+    height: 900
+
+stats:
+  - amount: '10'
+    title: '个可部署单元'
+  - amount: '14'
+    title: '个框架组件'
+  - amount: '3'
+    title: '个业务端'
+  - amount: '1'
+    title: '单只归一家'
+
+# 通用能力块，按顺序渲染
+sections:
+  - id: stages
+    tagline: '核心能力'
+    title: '下单到抽成，八个环节'
+    subtitle: '前面四格是下单与接单，后面四格是履约与结算；一单被一家机构接走后，其他机构立即看不到。'
+    columns: 4
+    items:
+      - title: '区域上架'
+        description: '按城市、区县开通服务范围，再按机构上架可服务项与价格。'
+        icon: 'tabler:map-2'
+      - title: '用户下单'
+        description: '选区域、选服务、付款后进入待接单池。'
+        icon: 'tabler:shopping-cart'
+      - title: '机构抢单'
+        description: '机构在待抢单池里接单，成功即锁单。'
+        icon: 'tabler:hand-grab'
+      - title: '平台派单'
+        description: '系统按规则指派机构，带确认时限与超时回收。'
+        icon: 'tabler:send'
+      - title: '上门履约'
+        description: '服务人员上门打卡，完成上传服务凭证。'
+        icon: 'tabler:home-check'
+      - title: '验收评价'
+        description: '用户验收后评价，差评进人工跟进清单。'
+        icon: 'tabler:star'
+      - title: '按账期结算'
+        description: '订单进账期，逐单对账生成结算明细。'
+        icon: 'tabler:calendar-dollar'
+      - title: '平台抽成'
+        description: '按机构与品类配比例，结算时逐单计算。'
+        icon: 'tabler:percentage'
+
+  - id: chain
+    tagline: '业务链路'
+    title: '订单三段，边界清楚'
+    subtitle: '下单、接单、结算各自有状态与边界；跨段只用订单号关联，不靠一张大表塞所有字段。'
+    columns: 3
+    items:
+      - title: '下单'
+        description: '选区域、选服务、付款后进入待接单池。'
+        icon: 'tabler:file-plus'
+      - title: '接单'
+        description: '机构抢单或平台派单，成功即锁单，重复接单被拒。'
+        icon: 'tabler:lock'
+      - title: '结算'
+        description: '验收完成进账期，按比例算抽成后对账。'
+        icon: 'tabler:receipt-2'
+
+  - id: pitfalls
+    tagline: '问题处理'
+    title: '六个地方最容易翻车'
+    subtitle: '一单两家接走、抢单并发、抽成算错、退款扯皮、派单超时没人管、跨区域越界接单，每条都写了怎么接。'
+    columns: 3
+    items:
+      - title: '一单被两家机构接走'
+        description: '抢单是带条件的原子更新，只有状态仍是「待接单」才能改成「已接单」，失败直接返回已被接走。'
+        icon: 'tabler:shield-check'
+      - title: '高并发抢单把库打满'
+        description: '热单先做 Redis 预占与限流，落到库里的只有少量真实请求。'
+        icon: 'tabler:gauge'
+      - title: '抽成算错或重复结算'
+        description: '按订单号做结算幂等，同一单只生成一条结算明细；比例变更只影响之后的单。'
+        icon: 'tabler:calculator'
+      - title: '退款时两边扯皮'
+        description: '退款按阶段判定：未接单全额、已上门按服务项扣减，每一档规则可配并写进退款单。'
+        icon: 'tabler:cash-banknote'
+      - title: '派单超时没人接'
+        description: '派单带确认时限，超时自动回收再派；连续超时进人工调度清单并告警。'
+        icon: 'tabler:clock-exclamation'
+      - title: '机构跨区域接单'
+        description: '接单前校验机构服务范围与用户地址，不在范围内直接拒绝；范围变更需后台审核。'
+        icon: 'tabler:map-off'
+
+# 工程结构（代码树 + 注释列表）
+modules:
+  tagline: '工程结构'
+  title: '十个可部署单元，按需拆合'
+  subtitle: '订单按压力拆成接单、抢单、派单、历史四个单元，秒级抢单和低频事务分开跑；框架组件 14 个，谁用谁引。'
+  tree: |
+    XINFEI HOUSE
+    ├─ itxinfei-housekeeping-gateway        统一网关：鉴权与路由
+    ├─ itxinfei-housekeeping-customer       用户与机构账号
+    ├─ itxinfei-housekeeping-orders         订单域
+    │   ├─ orders-seize      抢单（高并发先扩这个）
+    │   ├─ orders-manager    订单管理
+    │   ├─ orders-dispatch   派单
+    │   ├─ orders-history    订单历史
+    │   └─ orders-base       订单公共模型
+    ├─ itxinfei-housekeeping-trade          交易与结算：支付、退款、账期、抽成
+    ├─ itxinfei-housekeeping-market         营销：优惠券与活动
+    ├─ itxinfei-housekeeping-publics        公共服务
+    ├─ itxinfei-housekeeping-foundations    基础数据：区域、服务项、机构与人员
+    ├─ itxinfei-housekeeping-api            接口契约
+    └─ itxinfei-housekeeping-framework      14 个框架组件：common / mysql / redis /
+                           rabbitmq / es / seata / sentinel / xxl-job /
+                           statemachine / shardingsphere / canal-sync /
+                           mvc / knife4j-web / thirdparty
+  items:
+    - title: 'itxinfei-housekeeping-gateway'
+      desc: '统一入口：登录态校验与路由，机构端与用户端共用一套鉴权。'
+    - title: 'itxinfei-housekeeping-orders × 4'
+      desc: '抢单、管理、派单、历史各自成服务，按压力单独扩容。'
+    - title: 'itxinfei-housekeeping-trade'
+      desc: '支付与退款、账期结算、抽成比例配置与结算明细对账。'
+    - title: 'itxinfei-housekeeping-foundations'
+      desc: '区域与服务上架、机构与人员、服务项与价格。'
+    - title: 'itxinfei-housekeeping-framework'
+      desc: '14 个组件：状态机、分库分表、Canal 同步、Seata、Sentinel 等按需引入。'
+    - title: '前端'
+      desc: '平台后台 Vue 3 + Element Plus；用户端与机构端起 uni-app，一套代码出 H5。'
+  note: '抢单与派单依赖真实库与并发控制，静态演示页只证明界面，不证明链路。'
+
+# 运行三步
+steps:
+  tagline: '快速开始'
+  title: '十分钟跑起来'
+  subtitle: '起中间件、起服务、起前端；仓库不含在线演示，下单与抢单要连真实库。'
+  items:
+    - title: '起中间件'
+      description: 'MySQL、Redis、RabbitMQ、Nacos、Seata 按部署手册起一套；建库脚本在 sql/，与 Seata 的 undo_log 一起建。'
+      icon: 'tabler:database'
+    - title: '起服务'
+      description: '根目录 mvn -DskipTests install，再按模块起网关、用户、订单与交易服务。'
+      icon: 'tabler:terminal-2'
+    - title: '起前端并下单'
+      description: '用户端与机构端起 uni-app 的 H5，平台后台起管理端；登录后建一条服务，走一遍下单到接单。'
+      icon: 'tabler:browser'
+
+# 技术栈
+stack:
+  - group: '构建基线'
+    items:
+      - 'JDK 25'
+      - 'Spring Boot 4.0.10'
+      - 'Spring Cloud 2025.1.5'
+      - 'Spring Cloud Alibaba 2025.1.0.0'
+  - group: '数据与中间件'
+    items:
+      - 'MySQL 8.4.13'
+      - 'Redis 8.10.3'
+      - 'RabbitMQ'
+      - 'Nacos 3.3.1'
+  - group: '事务与治理'
+    items:
+      - 'Seata 2.6.0'
+      - 'Sentinel'
+      - 'ShardingSphere-JDBC'
+      - 'Canal 同步'
+  - group: '前端'
+    items:
+      - 'Vue 3'
+      - 'Element Plus'
+      - 'uni-app'
+      - 'MyBatis-Plus'
+
+# 常见问题
+faq:
+  tagline: '常见问题'
+  title: '接手前会问的几件事'
+  items:
+    - title: '有在线演示吗？'
+      description: '有 3 个静态页面（平台后台、用户端、服务人员端），账号 <code>admin</code> / <code>123456</code>，数据是本地假数据。下单、抢单、结算依赖真实库与并发控制，静态页做不了。'
+    - title: '支付接的是真实渠道吗？'
+      description: '不是。默认走打桩支付，订单与结算链路可验证；真实渠道需要自己申请商户号并替换配置。'
+    - title: '抢单能扛多少并发？'
+      description: '抢单做了原子更新与热单预占，但仓库没做万人同抢的压测；上线前需要按自己的量级再验。'
+    - title: '抽成比例能按品类分别配吗？'
+      description: '支持按机构、品类、活动分别配比例；复杂的阶梯抽成与封顶规则只做了简化版。'
+    - title: '跨模块写入怎么保证一致？'
+      description: '下单要同时写订单与名额，接单要改状态并通知机构；跨库写用 <code>Seata</code> 包住，失败整笔回滚。'
+    - title: '能免费商用吗？'
+      description: '以仓库 <code>LICENSE</code> 为准，当前 Apache-2.0；家政类上线还需要自行处理经营资质与地方备案要求。'
+
+# 末屏 CTA
+cta:
+  title: '想把家政平台自己搭一套？'
+  subtitle: '克隆下来按三步起中间件与服务，走一遍下单到接单；平台后台、用户端、服务人员端都在仓库里。'

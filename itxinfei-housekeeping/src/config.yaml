@@ -1,0 +1,38 @@
+site:
+  name: 心飞家政
+  site: 'https://itxinfei-itxinfei-housekeeping.pages.dev/itxinfei-housekeeping'
+  base: '/itxinfei-housekeeping'
+  trailingSlash: true
+
+# Default SEO metadata
+metadata:
+  title:
+    default: 心飞家政 · XINFEI HOUSE，用户下单、机构接单、平台按比例抽成
+    template: '%s — 心飞家政'
+  description: '心飞家政 XINFEI HOUSE：区域与服务上架、用户下单、机构抢单或平台派单、上门履约、验收评价、按账期结算并按比例抽成；10 个可部署单元、14 个框架组件，平台后台、机构端、用户端共用一套账号。'
+  robots:
+    index: true
+    follow: true
+  openGraph:
+    site_name: 心飞家政
+    images:
+      - url: '~/assets/images/itxinfei-housekeeping-og.jpg'
+        width: 1200
+        height: 628
+    type: website
+
+i18n:
+  language: zh-CN
+  textDirection: ltr
+
+apps:
+  blog:
+    isEnabled: false
+
+analytics:
+  vendors:
+    googleAnalytics:
+      id: null
+
+ui:
+  theme: 'light'

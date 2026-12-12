@@ -1,0 +1,187 @@
+# 首页内容 —— 心飞到家 itxinfei-onsite
+hero:
+  badge: '四端一域 · 状态机驱动 · 分账按分存'
+  tagline: ''
+  title: '用户、技师、商户，在一张订单里碰头'
+  subtitle: '顾客按位置选人下单，商户派单，技师上门履约，三方围绕同一张订单流转；谁改了状态，另外两端刷新就看得到。订单只能沿定义好的边流转，跨状态跳转一律拒绝。'
+  image:
+    src: '/itxinfei-onsite-hero.jpg'
+    alt: '心飞到家品牌主视觉：暖棕同心光环与光点'
+    width: 2047
+    height: 1152
+
+stats:
+  - amount: '4'
+    title: '端共用一域'
+  - amount: '8'
+    title: '个订单节点'
+  - amount: '分'
+    title: '为金额单位'
+  - amount: 'Flyway'
+    title: '唯一 DDL 入口'
+
+sections:
+  - id: principle
+    tagline: '核心能力'
+    title: '三方服务这六条线，先立住再谈功能'
+    subtitle: '上门服务的坑大多不在页面，而在订单之外：钱怎么分、人怎么管、状态谁说了算。'
+    columns: 3
+    items:
+      - title: '四个端，一个订单域'
+        description: '四个应用共用一套账号与订单表，订单状态改一次其余三端刷新即见，不存在四份数据。'
+        icon: 'tabler:devices'
+      - title: '状态机说了算'
+        description: '未支付不能派单、未履约不能结算、已评价不能退款；接口里没有强制改状态的口子。'
+        icon: 'tabler:arrows-split'
+      - title: '金额只存分'
+        description: '库表、DTO、分账全部用整数存分，展示层才转元；四舍五入只发生在最后一步。'
+        icon: 'tabler:coin'
+      - title: '日志不留隐私'
+        description: '手机留前三后四，地址只留到街道，病情描述不进日志；排查按订单号反查。'
+        icon: 'tabler:eye-off'
+      - title: 'Flyway 是唯一 DDL 入口'
+        description: '建表改字段加索引全走迁移脚本，手写 SQL 不进生产库，新环境一条命令对齐结构。'
+        icon: 'tabler:database-import'
+      - title: 'M1 只跑通主链'
+        description: '支付与短信打桩，地图与结算通道未接；没做完的入口在界面上灰掉并写明。'
+        icon: 'tabler:checklist'
+
+  - id: flow
+    tagline: '订单流转'
+    title: '八节点，两段走'
+    subtitle: '下单段在顾客与商户之间完成，履约段在技师与商户之间完成；两段共用同一张订单。'
+    columns: 4
+    items:
+      - title: '选人下单'
+        description: '按位置看附近技师与服务项目，领券试算后下单。'
+        icon: 'tabler:map-pin'
+      - title: '支付'
+        description: '支付走打桩，点下去直接标记成功。'
+        icon: 'tabler:credit-card'
+      - title: '商户派单'
+        description: '按距离与空闲度派单，也可由技师抢单。'
+        icon: 'tabler:send'
+      - title: '技师接单'
+        description: '接单后进日程，行程导航与到店打卡。'
+        icon: 'tabler:user-check'
+      - title: '上门履约'
+        description: '服务记录与时长留痕，异常可上报。'
+        icon: 'tabler:heart-handshake'
+      - title: '完成确认'
+        description: '顾客确认完成后订单进结算前置态。'
+        icon: 'tabler:circle-check'
+      - title: '分账结算'
+        description: '服务费、平台抽成、技师实收在同一快照里算。'
+        icon: 'tabler:calculator'
+      - title: '评价售后'
+        description: '评价后订单置终态；已评价不能再退款。'
+        icon: 'tabler:star'
+
+  - id: pitfalls
+    tagline: '问题处理'
+    title: '三方系统最容易撕的六处'
+    subtitle: '订单对不上、分账算不清、技师爽约、结算拖账、退款收不回钱、施工中当成已上线。'
+    columns: 3
+    items:
+      - title: '三方看到的订单不一致'
+        description: '四端共用一套订单表与状态机，状态变更单点写入，其余端只读刷新。'
+        icon: 'tabler:git-merge'
+      - title: '改价后分账对不上'
+        description: '服务费、平台抽成、技师实收在一个快照里算，改价时重算整单而不是逐项加。'
+        icon: 'tabler:calculator'
+      - title: '技师爽约没人兜'
+        description: '爽约记违约并回池重派，订单状态不跳步；频次高的技师在派单侧降权。'
+        icon: 'tabler:user-exclamation'
+      - title: '结算拖成糊涂账'
+        description: '结算按订单快照生成台账，每笔可反查到订单与服务记录。'
+        icon: 'tabler:report-money'
+      - title: '退款收不回已分账的钱'
+        description: '退款前先校验分账状态，已结算的走冲正而不是直接退。'
+        icon: 'tabler:receipt-refund'
+      - title: '施工中功能被当成已交付'
+        description: '未完成的入口灰掉并写明原因，首页也标注 M1 边界。'
+        icon: 'tabler:progress-alert'
+
+modules:
+  tagline: '工程结构'
+  title: '一个模块化单体，四个前端'
+  subtitle: '后端按领域拆模块但只部署一个进程，四个前端各自独立；建表全部走 Flyway。'
+  tree: |
+    XINFEI HOMECARE
+    ├─ 后端（模块化单体，单进程）
+    │  ├─ 订单域        下单、派单、状态机、评价
+    │  ├─ 履约域        排班、打卡、服务记录
+    │  ├─ 分账域        快照、台账、结算、冲正
+    │  └─ 基础域        账号、门店、项目、权限
+    ├─ 运营端（Vue 3）
+    ├─ 商户端（Vue 3）
+    ├─ 技师端（uni-app）
+    └─ 顾客端（uni-app）
+  items:
+    - title: '订单域'
+      desc: '下单、派单、状态机、评价与售后；八节点两段走，跨状态跳转直接拒绝。'
+    - title: '履约域'
+      desc: '技师排班、行程导航、到店打卡、服务记录与时长留痕。'
+    - title: '分账域'
+      desc: '服务费、平台抽成、技师实收三笔数在同一快照里算，按分存整数。'
+    - title: '基础域'
+      desc: '账号与门店、服务项目与价格、角色权限；日志脱敏后落库。'
+  note: 'M1 阶段支付、短信打桩，地图与结算通道未接；四个端可只起需要的那个。'
+
+steps:
+  tagline: '快速开始'
+  title: '三步跑一遍主链'
+  subtitle: '中间件用 compose 起，建表由 Flyway 自动完成，四个端按需启动。'
+  items:
+    - title: '起中间件'
+      description: 'docker compose up -d 起 MySQL 8.4 与 Redis，库名与账号见 compose 文件。'
+      icon: 'tabler:brand-docker'
+    - title: '跑后端'
+      description: 'mvn spring-boot:run 一个进程起全部领域模块，启动时 Flyway 自动建表。'
+      icon: 'tabler:terminal-2'
+    - title: '起你要的那个端'
+      description: '顾客、技师、商户、运营四个前端各自 npm install && npm run dev，端口见各目录 README。'
+      icon: 'tabler:browser'
+
+stack:
+  - group: '构建基线'
+    items:
+      - 'JDK 25'
+      - 'Spring Boot 4.0.10'
+      - 'Spring Modulith 单体'
+      - 'MyBatis-Plus'
+  - group: '数据与迁移'
+    items:
+      - 'MySQL 8.4'
+      - 'Redis'
+      - 'Flyway'
+  - group: '前端'
+    items:
+      - 'Vue 3（运营端、商户端）'
+      - 'uni-app（技师端、顾客端）'
+  - group: '中间件'
+    items:
+      - 'docker compose'
+      - '支付打桩'
+      - '短信打桩'
+
+faq:
+  tagline: '常见问题'
+  title: '接手前会问的几件事'
+  items:
+    - title: '支付能真的收钱吗？'
+      description: '不能。M1 是打桩实现，点支付直接标记成功，不产生资金流水；订单与分账口径已按真实流程设计。'
+    - title: '短信验证码是真的吗？'
+      description: '同样打桩，验证码固定值写日志；接真实通道只需替换发送实现，调用点集中在通知模块。'
+    - title: '技师位置是真实定位吗？'
+      description: '位置用模拟坐标，没接地图服务；派单按距离排序的算法是真实实现的，换真实坐标即可。'
+    - title: '四个端必须全起吗？'
+      description: '不必。只跑一个端也能用后端全部接口，四个端各自独立启动、互不依赖。'
+    - title: '能上生产吗？'
+      description: 'M1 主链可闭环；地图、结算通道、真实短信未接，种子数据是演示用，生产要清掉。'
+    - title: '能商用吗？'
+      description: 'AGPL-3.0 免费含商用，条件是履行开源义务；不想开源就买商业许可，见 LICENSE-COMMERCIAL.md。'
+
+cta:
+  title: '想跑一遍主链？'
+  subtitle: 'compose 起中间件、一条命令跑后端，Flyway 自动建表；四个端按需启动，订单从下单到结算能一路点完。'

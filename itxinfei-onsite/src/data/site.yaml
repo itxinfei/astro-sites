@@ -1,0 +1,63 @@
+# 项目级配置 —— 心飞到家 itxinfei-onsite
+brand:
+  name: 心飞到家
+  full: 上门康养服务
+  glyph: HM
+  # 暖棕 #8A6A4F 压深到浅色模式白字达标
+  accentLight: '120 84 54'
+  accentDark: '214 168 120'
+
+repos:
+  gitee: 'https://gitee.com/itxinfei/itxinfei-onsite'
+  github: 'https://github.com/itxinfei/itxinfei-onsite'
+
+license: 'AGPL-3.0'
+
+demos:
+  subtitle: '两个平台各部署 4 个页面，内容一致；演示为静态页面 + 本地假数据，不连服务器，账号 admin、密码 123456（后台已预填）。'
+  platforms:
+    - name: 'Cloudflare Pages'
+      short: 'Cloudflare'
+      base: 'https://itxinfei-itxinfei-onsite.pages.dev/itxinfei-onsite'
+      note: '国内访问稳定，演示请优先点这里'
+      icon: 'tabler:cloud'
+      recommended: true
+    - name: 'GitHub Pages'
+      short: 'GitHub'
+      base: 'https://itxinfei.github.io/itxinfei-onsite'
+      note: '国内网络常打不开，作为海外备用入口'
+      icon: 'tabler:brand-github'
+  ends:
+    - name: '运营端'
+      page: 'Vue 3'
+      desc: '入驻审核、资质核验、全局调度、分账台账与风控报表。'
+      path: '/demo/admin/'
+      note: '账号已预填；数据为本地假数据。'
+      cta: '进运营端'
+    - name: '商户端'
+      page: 'Vue 3'
+      desc: '门店、技师、服务项目与派单；改价与上下架留痕。'
+      path: '/demo/merchant/'
+      cta: '进商户端'
+      note: '按门店视角看订单与技师。'
+    - name: '技师端'
+      page: 'uni-app'
+      desc: '接单抢单、日程排班、到店打卡、服务记录与收益提现。'
+      path: '/demo/therapist/'
+      cta: '进技师端'
+      note: '按手机宽度渲染。'
+    - name: '顾客端'
+      page: 'uni-app'
+      desc: '按位置选技师、领券试算、下单支付、追踪位置、完成后评价。'
+      path: '/demo/user/'
+      cta: '进顾客端'
+      note: '支付为打桩，不产生真实资金流水。'
+
+contact:
+  author: 'Itxinfei（心飞系列）'
+  email: '747011882@qq.com'
+  qq: '747011882'
+  qqGroup: '661543188'
+  note: '来信请说明来意 —— 项目问题、使用反馈或合作。'
+
+footerNote: []

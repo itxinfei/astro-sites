@@ -168,7 +168,7 @@ faq:
   title: '接手前会问的几件事'
   items:
     - title: '这个仓库和上游 JPower 是什么关系？'
-      description: '本仓库是上游 gdzWork/JPower v3.0.7 的 Boot 4 维护 fork，版本号 3.0.7-xfhj-boot4。origin 为 gitee.com/itxinfei/jpower，upstream 为 gitee.com/gdzWork/JPower。'
+      description: '本仓库是上游 gdzWork/JPower v3.0.7 的 Boot 4 维护 fork，版本号 3.0.7-itxinfei-callcenter-boot4。origin 为 gitee.com/itxinfei/jpower，upstream 为 gitee.com/gdzWork/JPower。'
     - title: '和上游 3.0.8 之后的版本有什么差异？'
       description: '上游 3.0.8 起移除了 asterisk 模块，本线予以保留；基线抬到 Spring Boot 4.0.10、Spring Cloud 2025.1.1、JDK 25、Spring AI 2.1、Redisson 4.8，并因 Boot 4 移除 Undertow 改用 Tomcat。差异逐条记录在 git log 里。'
     - title: '怎么同步上游补丁？'

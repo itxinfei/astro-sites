@@ -1,0 +1,37 @@
+site:
+  name: 心飞抽奖
+  site: 'https://itxinfei-itxinfei-lottery.pages.dev/itxinfei-lottery'
+  base: '/itxinfei-lottery'
+  trailingSlash: true
+
+metadata:
+  title:
+    default: 心飞抽奖 · 把一场现场抽奖，从头推到公示
+    template: '%s — 心飞抽奖'
+  description: '心飞抽奖 itxinfei-lottery：给年会、商场活动和直播间用的现场抽奖桌面程序。主控与大屏两个窗口同步，种子可复现，作废补抽留痕，结果导出即公示底稿，全程本地不联网。'
+  robots:
+    index: true
+    follow: true
+  openGraph:
+    site_name: 心飞抽奖
+    images:
+      - url: '~/assets/images/itxinfei-lottery-og.jpg'
+        width: 1200
+        height: 628
+    type: website
+
+i18n:
+  language: zh-CN
+  textDirection: ltr
+
+apps:
+  blog:
+    isEnabled: false
+
+analytics:
+  vendors:
+    googleAnalytics:
+      id: null
+
+ui:
+  theme: 'light'

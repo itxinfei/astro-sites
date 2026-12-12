@@ -9,7 +9,7 @@ metadata:
   title:
     default: Xinfei · 微服务快速开发平台
     template: '%s — Xinfei'
-  description: 'Xinfei：基于 Spring Cloud 2025.1.1 + Spring Boot 4.0.10 的微服务快速开发平台，本仓库为上游 v3.0.7 的 Boot 4 维护 fork（3.0.7-xfhj-boot4）。'
+  description: 'Xinfei：基于 Spring Cloud 2025.1.1 + Spring Boot 4.0.10 的微服务快速开发平台，本仓库为上游 v3.0.7 的 Boot 4 维护 fork（3.0.7-itxinfei-callcenter-boot4）。'
   robots:
     index: true
     follow: true

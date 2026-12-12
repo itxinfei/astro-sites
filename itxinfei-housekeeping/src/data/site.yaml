@@ -1,0 +1,65 @@
+# ============================================================
+# 项目级配置 —— 换一个项目，只改这个文件 + home.yaml
+# 品牌名 / 主色 / 仓库 / 联系方式 / 演示入口 / SEO 都在这里
+# ============================================================
+
+brand:
+  name: 心飞家政
+  full: 家政 O2O 服务端
+  glyph: JZ
+  # 主色（RGB 三元组，不含 rgb()）。品牌青绿 #2E9E7E 压深到浅色模式白字达标。
+  accentLight: '32 118 94'
+  accentDark: '79 195 161'
+
+repos:
+  gitee: 'https://gitee.com/itxinfei/itxinfei-housekeeping'
+  github: 'https://github.com/itxinfei/itxinfei-housekeeping'
+
+license: 'Apache-2.0'
+
+# 在线演示：两个平台各部署一份，首屏直接给两个平台的按钮。
+# base 不带尾斜杠，path 以 / 开头、以 / 结尾。
+demos:
+  subtitle: '两个平台各部署 3 个页面，内容一致；演示为静态页面 + 本地假数据，不连服务器，账号 admin、密码 123456（后台已预填）。'
+  platforms:
+    - name: 'Cloudflare Pages'
+      short: 'Cloudflare'
+      base: 'https://itxinfei-itxinfei-housekeeping.pages.dev/itxinfei-housekeeping'
+      note: '国内访问稳定，演示请优先点这里'
+      icon: 'tabler:cloud'
+      recommended: true
+    - name: 'GitHub Pages'
+      short: 'GitHub'
+      base: 'https://itxinfei.github.io/itxinfei-housekeeping'
+      note: '国内网络常打不开，作为海外备用入口'
+      icon: 'tabler:brand-github'
+  ends:
+    - name: '平台后台'
+      page: 'Vue 3 + Element Plus'
+      desc: '区域与服务上架、机构审核、抽成比例配置、账期结算与差异处理；数据看板看单量、接单率、完成率与投诉。'
+      path: '/demo/admin/'
+      note: '登录页已预填 admin / 123456，验证码照图输入；数据为本地假数据。'
+      cta: '进后台'
+    - name: '用户端'
+      page: 'uni-app H5'
+      desc: '按定位选区域与服务下单、看订单进度、查看上门人员信息、验收与评价。'
+      path: '/demo/user/'
+      cta: '去下单'
+      note: '按手机宽度渲染，账号密码已预填；订单进度有明确阶段与预计时间。'
+    - name: '服务人员端'
+      page: 'uni-app H5'
+      desc: '待抢单池按区域过滤、抢单与派单确认、上门打卡与完成上传、结算明细。'
+      path: '/demo/staff/'
+      cta: '进服务端'
+      note: '超时未确认的单会从列表消失，和真实规则一致。'
+
+# 页脚联系块（全系列统一四行）
+contact:
+  author: 'Itxinfei（心飞系列）'
+  email: '747011882@qq.com'
+  qq: '747011882'
+  qqGroup: '661543188'
+  note: '来信请说明来意 —— 项目问题、使用反馈或合作。'
+
+# 页脚次级链接行（用 · 连接）
+footerNote: []
