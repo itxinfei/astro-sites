@@ -1,6 +1,6 @@
 site:
   name: 心飞抽奖
-  site: 'https://itxinfei-itxinfei-lottery.pages.dev/itxinfei-lottery'
+  site: 'https://itxinfei-lottery.pages.dev/itxinfei-lottery'
   base: '/itxinfei-lottery'
   trailingSlash: true
 

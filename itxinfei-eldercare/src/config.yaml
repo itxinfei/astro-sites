@@ -1,6 +1,6 @@
 site:
   name: 心飞养老
-  site: 'https://itxinfei-itxinfei-eldercare.pages.dev/itxinfei-eldercare'
+  site: 'https://itxinfei-eldercare.pages.dev/itxinfei-eldercare'
   base: '/itxinfei-eldercare'
   trailingSlash: true
 

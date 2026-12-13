@@ -1,6 +1,6 @@
 site:
   name: 心飞健康
-  site: 'https://itxinfei-itxinfei-health.pages.dev/itxinfei-health'
+  site: 'https://itxinfei-health.pages.dev/itxinfei-health'
   base: '/itxinfei-health'
   trailingSlash: true
 

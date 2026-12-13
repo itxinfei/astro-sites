@@ -1,6 +1,6 @@
 site:
   name: 心飞餐饮
-  site: 'https://itxinfei-itxinfei-catering.pages.dev/itxinfei-catering'
+  site: 'https://itxinfei-catering.pages.dev/itxinfei-catering'
   base: '/itxinfei-catering'
   trailingSlash: true
 

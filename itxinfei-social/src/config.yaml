@@ -1,6 +1,6 @@
 site:
   name: 心飞交友
-  site: 'https://itxinfei-itxinfei-social.pages.dev/itxinfei-social'
+  site: 'https://itxinfei-social.pages.dev/itxinfei-social'
   base: '/itxinfei-social'
   trailingSlash: true
 

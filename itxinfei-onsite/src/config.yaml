@@ -1,6 +1,6 @@
 site:
   name: 心飞到家
-  site: 'https://itxinfei-itxinfei-onsite.pages.dev/itxinfei-onsite'
+  site: 'https://itxinfei-onsite.pages.dev/itxinfei-onsite'
   base: '/itxinfei-onsite'
   trailingSlash: true
 

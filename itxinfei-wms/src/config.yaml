@@ -1,6 +1,6 @@
 site:
   name: 心飞仓储
-  site: 'https://itxinfei-itxinfei-wms.pages.dev/itxinfei-wms'
+  site: 'https://itxinfei-wms.pages.dev/itxinfei-wms'
   base: '/itxinfei-wms'
   trailingSlash: true
 

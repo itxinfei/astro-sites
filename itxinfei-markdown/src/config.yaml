@@ -1,6 +1,6 @@
 site:
   name: 心飞 Markdown
-  site: 'https://itxinfei-itxinfei-markdown.pages.dev/itxinfei-markdown'
+  site: 'https://itxinfei-markdown.pages.dev/itxinfei-markdown'
   base: '/itxinfei-markdown'
   trailingSlash: true
 

@@ -1,6 +1,6 @@
 site:
   name: 心飞头条
-  site: 'https://itxinfei-itxinfei-news.pages.dev/itxinfei-news'
+  site: 'https://itxinfei-news.pages.dev/itxinfei-news'
   base: '/itxinfei-news'
   trailingSlash: true
 

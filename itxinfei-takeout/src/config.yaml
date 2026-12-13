@@ -1,6 +1,6 @@
 site:
   name: 心飞外卖
-  site: 'https://itxinfei-itxinfei-takeout.pages.dev/itxinfei-takeout'
+  site: 'https://itxinfei-takeout.pages.dev/itxinfei-takeout'
   base: '/itxinfei-takeout'
   trailingSlash: true
 

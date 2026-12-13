@@ -1,6 +1,6 @@
 site:
   name: 心飞金融
-  site: 'https://itxinfei-itxinfei-finance.pages.dev/itxinfei-finance'
+  site: 'https://itxinfei-finance.pages.dev/itxinfei-finance'
   base: '/itxinfei-finance'
   trailingSlash: true
 

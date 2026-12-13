@@ -1,6 +1,6 @@
 site:
   name: 心飞家政
-  site: 'https://itxinfei-itxinfei-housekeeping.pages.dev/itxinfei-housekeeping'
+  site: 'https://itxinfei-housekeeping.pages.dev/itxinfei-housekeeping'
   base: '/itxinfei-housekeeping'
   trailingSlash: true
 
