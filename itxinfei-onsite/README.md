@@ -7,8 +7,8 @@
 ```powershell
 pwsh D:\MyCode\_astro-base\new-site.ps1 `
   -Name "XFPay" -Full "支付中台" `
-  -Gitee "https://gitee.com/itxinfei/xfpay" `
-  -Github "https://github.com/itxinfei/xfpay" `
+  -Gitee "https://gitee.com/itxinfei/itxinfei-pay" `
+  -Github "https://github.com/itxinfei/itxinfei-pay" `
   -Dir "D:\MyCode\xfpay-site"
 ```
 

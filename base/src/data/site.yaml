@@ -13,7 +13,7 @@ brand:
 
 repos:
   gitee: 'https://gitee.com/itxinfei/jpower'
-  github: 'https://github.com/itxinfei/jpower'
+  github: 'https://github.com/itxinfei/itxinfei-cloud'
   upstream: 'https://gitee.com/gdzWork/JPower'
   upstreamName: '上游 gdzWork/JPower'
 

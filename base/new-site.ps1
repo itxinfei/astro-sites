@@ -2,7 +2,7 @@
 #
 # 用法：
 #   pwsh .\new-site.ps1 -Name "XFPay" -Full "支付中台" -Dir "D:\MyCode\xfpay-site" `
-#       -Gitee "https://gitee.com/itxinfei/xfpay" -Github "https://github.com/itxinfei/xfpay"
+#       -Gitee "https://gitee.com/itxinfei/itxinfei-pay" -Github "https://github.com/itxinfei/itxinfei-pay"
 #
 # 脚本只做四件事：复制母版（不带 node_modules/dist）、改写 site.yaml 的品牌与仓库、装依赖、打印下一步。
 # home.yaml 保留 JPower 示例内容，复制后按项目替换文案与 public 里的架构图。
