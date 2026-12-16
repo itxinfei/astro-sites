@@ -1,0 +1,153 @@
+# ============================================================
+# 首页内容 —— 骨架固定，只换这里的文案与条目
+# ============================================================
+
+hero:
+  badge: 'SPRING BOOT 4.0.10 · SPRING CLOUD 2025.1.5 · JDK 25'
+  tagline: ''
+  title: '冷链温湿度，全程不断档'
+  subtitle: '生鲜与医药仓储、运输环节的温湿度与电量监控、预警和统计分析。Netty 收设备报文，Flink 做实时处理，指标与阈值改成配置，预警自动发。'
+  image:
+    src: '/coldchain-architecture.svg'
+    alt: '心飞冷链分层架构：采集层 Netty、处理层 Flink、服务层、数据层'
+    width: 1200
+    height: 760
+
+stats:
+  - amount: '10'
+    title: '工程模块'
+  - amount: '4'
+    title: '自动化能力'
+  - amount: '3'
+    title: '实时组件'
+  - amount: '2'
+    title: '监控指标'
+
+sections:
+  - id: position
+    tagline: '定位'
+    title: '让冷链的每个环节都被记录'
+    subtitle: '冷链物资在生产、运输、存储、销售每一段都对温湿度有要求 —— 人工抄表既贵又不可靠，这套把采集、监控、预警、统计全部自动化。'
+    columns: 4
+    items:
+      - title: '数据采集自动化'
+        description: 'Netty 接收设备上报的温度、湿度、电量报文，不再靠人抄表。'
+        icon: 'tabler:radio'
+      - title: '监控指标配置化'
+        description: '指标与阈值是配置项，改一次配置即生效，不用发版。'
+        icon: 'tabler:adjustments'
+      - title: '预警通知自动化'
+        description: '温度超标自动触发通知，Flink 实时处理配合任务调度。'
+        icon: 'tabler:bell-ringing'
+      - title: '统计分析可视化'
+        description: '按设备与时间段汇总温湿度曲线，异常点单独标出。'
+        icon: 'tabler:chart-line'
+
+  - id: features
+    tagline: '业务能力'
+    title: '四件已经跑通的事'
+    subtitle: '来自 README 的能力清单，只写已经实现的。'
+    columns: 4
+    items:
+      - title: '设备接入'
+        description: 'Netty 服务承载设备长连接，报文解析后进实时链路。'
+        icon: 'tabler:device-desktop-analytics'
+      - title: '实时计算'
+        description: 'Flink 处理温度流，滑动窗口算超限与均值。'
+        icon: 'tabler:wave-sine'
+      - title: '定时任务'
+        description: 'jobs 模块跑周期性汇总与巡检任务。'
+        icon: 'tabler:clock'
+      - title: '后台管理'
+        description: 'admin 模块管设备、指标、预警规则与用户。'
+        icon: 'tabler:layout-dashboard'
+
+  - id: highlights
+    tagline: '工程实现'
+    title: '十个模块各自的位置'
+    subtitle: '采集、处理、服务、治理分开，任一层出问题不拖垮整体。'
+    columns: 4
+    items:
+      - title: 'Netty 采集'
+        description: '高并发长连接交给 Netty，设备上报不走 HTTP 轮询。'
+        icon: 'tabler:plug-connected'
+      - title: 'Flink 实时流'
+        description: 'Flink 消费温度流做窗口计算，超限即触发。'
+        icon: 'tabler:wave-sine'
+      - title: '网关统一入口'
+        description: 'gateway 承载后台与内部接口的路由鉴权。'
+        icon: 'tabler:router'
+      - title: 'Eureka 注册发现'
+        description: 'eureka 模块做服务注册与发现，服务间按名调用。'
+        icon: 'tabler:cloud-cog'
+      - title: 'Druid 连接池'
+        description: 'druid 模块统一数据源与连接池配置。'
+        icon: 'tabler:database'
+      - title: '监控模块'
+        description: 'monitor 收集服务运行指标，异常可追。'
+        icon: 'tabler:activity'
+      - title: '用户与权限'
+        description: 'user 模块管后台账号与角色。'
+        icon: 'tabler:users'
+      - title: '统一基线'
+        description: '根 POM 继承 Spring Boot 4.0.10，Spring Cloud 2025.1.5，JDK 25。'
+        icon: 'tabler:versions'
+
+modules:
+  tagline: '工程结构'
+  title: '从设备到界面的十层'
+  subtitle: '采集、计算、服务、治理四段，各段职责清楚。'
+  tree: |
+    itxinfei-coldchain
+    ├── itxinfei-coldchain-netty     设备接入（长连接）
+    ├── itxinfei-coldchain-flink     实时流处理
+    ├── itxinfei-coldchain-jobs      定时任务
+    ├── itxinfei-coldchain-admin     后台管理应用
+    ├── itxinfei-coldchain-gateway   网关
+    ├── itxinfei-coldchain-eureka    服务注册
+    ├── itxinfei-coldchain-user      用户与权限
+    ├── itxinfei-coldchain-druid     数据源与连接池
+    ├── itxinfei-coldchain-monitor   服务监控
+    └── itxinfei-coldchain-common    公共能力
+  items:
+    - title: 'itxinfei-coldchain-netty'
+      desc: '设备长连接与报文解析，是整条链路的入口。'
+    - title: 'itxinfei-coldchain-flink'
+      desc: '消费温度流做窗口聚合与超限判断，结果回写供预警使用。'
+    - title: 'itxinfei-coldchain-jobs'
+      desc: '周期性汇总与巡检任务，产出报表数据。'
+    - title: 'itxinfei-coldchain-admin'
+      desc: '后台界面载体，设备、指标、规则、用户都从这里管。'
+  note: '技术栈以根 pom 为准：Spring Boot 4.0.10、Spring Cloud 2025.1.5、JDK 25、Netty、Flink、Eureka、Druid。'
+
+steps:
+  tagline: '运行'
+  title: '三步把监控跑起来'
+  subtitle: '技术栈：JDK 25、Maven 3.9、MySQL 8、Redis、Kafka（Flink 数据源）。'
+  items:
+    - title: '准备中间件'
+      description: '起 MySQL、Redis 与 Kafka，Flink 集群按需单独部署。'
+      icon: 'tabler:number-1'
+    - title: '初始化数据库'
+      description: '导入设备、指标、预警规则与用户表。'
+      icon: 'tabler:number-2'
+    - title: '启动链路'
+      description: '先起 eureka 与 gateway，再起 netty 采集与 admin，Flink 作业单独提交。'
+      icon: 'tabler:number-3'
+
+faq:
+  tagline: '常见问题'
+  title: '接手前会问的几件事'
+  items:
+    - title: '没有真实设备怎么测？'
+      description: '按 Netty 服务的报文协议自己发模拟数据即可，协议定义在 netty 模块里。'
+    - title: '演示环境怎么进？'
+      description: '演示站是静态 mock 页，不连真实后端，访问码 itxinfei。'
+    - title: 'Flink 是必需的吗？'
+      description: '实时超限判断依赖 Flink；只看历史数据可以先不起，jobs 与 admin 能单独工作。'
+    - title: '指标阈值在哪改？'
+      description: '指标与阈值是配置项，存在库里，后台改完即时生效。'
+
+cta:
+  title: '采集自动化，预警不等人工发现'
+  subtitle: 'master 为稳定版。接入新设备先对 netty 的报文协议，再加指标配置。'

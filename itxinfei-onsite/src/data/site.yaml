@@ -18,7 +18,7 @@ demos:
   platforms:
     - name: 'Cloudflare Pages'
       short: 'Cloudflare'
-      base: 'https://itxinfei-onsite.pages.dev/itxinfei-onsite'
+      base: 'https://itxinfei-onsite.pages.dev'
       note: '国内访问稳定，演示请优先点这里'
       icon: 'tabler:cloud'
       recommended: true

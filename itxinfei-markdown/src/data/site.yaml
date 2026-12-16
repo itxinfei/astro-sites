@@ -14,11 +14,11 @@ repos:
 license: 'Apache-2.0'
 
 demos:
-  subtitle: '两个平台各部署 1 个页面，内容一致；演示为静态页面 + 本地假数据，不连服务器，账号已预填。桌面端要读写本机文件，网页演示不了落盘与 Git。'
+  subtitle: '两个平台各部署 3 个页面，内容一致；桌面端写与预览，文档库管标签归档，手机上随时读。'
   platforms:
     - name: 'Cloudflare Pages'
       short: 'Cloudflare'
-      base: 'https://itxinfei-markdown.pages.dev/itxinfei-markdown'
+      base: 'https://itxinfei-markdown.pages.dev'
       note: '国内访问稳定，演示请优先点这里'
       icon: 'tabler:cloud'
       recommended: true
@@ -34,7 +34,18 @@ demos:
       path: '/demo/desktop/'
       note: '演示只呈现界面；真实落盘与 Git 在桌面程序里。'
       cta: '看界面'
-
+    - name: '文档库'
+      page: 'Vue 3'
+      desc: '文档总数、总字数与未归档数量；文档列表按更新时间排，标签与归档状态一眼可见。'
+      path: '/demo/admin/'
+      note: '登录页已预填；数据为本地假数据。'
+      cta: '进文档库'
+    - name: '阅读端'
+      page: 'uni-app'
+      desc: '最近与收藏、长文阅读、分享与导出；手机上接着电脑上没写完的读。'
+      path: '/demo/mobile/'
+      note: '按手机宽度渲染。'
+      cta: '进阅读端'
 contact:
   author: 'Itxinfei（心飞系列）'
   email: 'itxinfei@gmail.com'

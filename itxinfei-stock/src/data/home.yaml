@@ -1,0 +1,177 @@
+# ============================================================
+# 首页内容 —— 骨架固定，只换这里的文案与条目
+# ============================================================
+
+hero:
+  badge: 'SPRING CLOUD ALIBABA · JDK 25 · FIX 协议'
+  tagline: ''
+  title: '行情、下单、撮合，一条交易链'
+  subtitle: '对标 MT4/MT5 的金融交易平台工程：外汇、贵金属、期货、股票的注册开户、行情订阅、市价与委托下单、撤单和撮合。OAuth2 统一鉴权，Sentinel 熔断限流，RocketMQ 订阅分发，Seata 保一致性。'
+  image:
+    src: '/stock-architecture.svg'
+    alt: '心飞智投架构：接入层、网关与鉴权、交易服务、行情与撮合、监控与数据层'
+    width: 1200
+    height: 760
+
+stats:
+  - amount: '16'
+    title: '工程模块'
+  - amount: '4'
+    title: '交易品种'
+  - amount: '6'
+    title: '核心业务'
+  - amount: '10'
+    title: '技术组件'
+
+sections:
+  - id: position
+    tagline: '定位'
+    title: '四类品种，一套交易链路'
+    subtitle: '金融交易平台的难点在品种规则各异、数据量大、下单与撮合必须一致 —— 这套按这三件事设计。'
+    columns: 3
+    items:
+      - title: '注册开户'
+        description: '用户注册、实名与开户审核，权限与额度按账户计。'
+        icon: 'tabler:user-plus'
+      - title: '行情订阅'
+        description: '按品种订阅行情，推送走消息通道，不轮询。'
+        icon: 'tabler:chart-candle'
+      - title: '市价与委托下单'
+        description: '市价单即时成交，限价单进委托队列。'
+        icon: 'tabler:arrows-exchange'
+      - title: '撤单'
+        description: '未成交委托可撤，状态与资金占用同步回滚。'
+        icon: 'tabler:arrow-back-up'
+      - title: '撮合交易'
+        description: '委托与对手盘撮合，成交结果回写持仓。'
+        icon: 'tabler:arrows-join'
+      - title: '持仓与结算'
+        description: '持仓、盈亏与日终结算。'
+        icon: 'tabler:wallet'
+
+  - id: features
+    tagline: '业务能力'
+    title: '四个交易域服务'
+    subtitle: '来自仓库模块清单。'
+    columns: 4
+    items:
+      - title: 'quote 行情'
+        description: '行情数据接入、K 线与分表存储。'
+        icon: 'tabler:chart-line'
+      - title: 'deal 交易'
+        description: '下单、撤单与成交处理。'
+        icon: 'tabler:receipt'
+      - title: 'pending 委托'
+        description: '未成交委托的挂单池与撮合触发。'
+        icon: 'tabler:hourglass'
+      - title: 'position 持仓'
+        description: '持仓变动、隔夜利息与盈亏计算。'
+        icon: 'tabler:briefcase'
+      - title: 'finance 财务'
+        description: '出入金、账户余额与日终结算。'
+        icon: 'tabler:cash'
+      - title: 'proxy 与 gateway'
+        description: '外部接入代理与统一网关。'
+        icon: 'tabler:router'
+      - title: 'user 与 oauth'
+        description: '账户体系与 OAuth2 授权。'
+        icon: 'tabler:shield-lock'
+      - title: 'task 与 admin'
+        description: '定时任务与后台管理。'
+        icon: 'tabler:clock'
+
+  - id: highlights
+    tagline: '工程实现'
+    title: '金融场景的技术约束'
+    subtitle: 'README 的技术栈表与痛点表，逐条对应。'
+    columns: 4
+    items:
+      - title: 'FIX 协议'
+        description: '遵循 FIX 通用协议对接，便于接外部券商与流动性。'
+        icon: 'tabler:exchange'
+      - title: 'OAuth2 鉴权'
+        description: 'Spring Security OAuth2 统一令牌与权限。'
+        icon: 'tabler:key'
+      - title: 'Sentinel 熔断'
+        description: '行情与交易接口限流降级，避免雪崩。'
+        icon: 'tabler:shield-bolt'
+      - title: 'Seata 一致性'
+        description: '下单扣款与撮合成交跨服务，用分布式事务保证。'
+        icon: 'tabler:arrows-exchange'
+      - title: 'RocketMQ 分发'
+        description: '行情与成交结果订阅分发，削峰解耦。'
+        icon: 'tabler:message-2'
+      - title: 'CAT 全链路监控'
+        description: '交易链路逐段耗时可查。'
+        icon: 'tabler:activity'
+      - title: 'Netty + Protobuf'
+        description: '高频通信走 Netty 与 Protobuf/gRPC。'
+        icon: 'tabler:bolt'
+      - title: 'Sharding-JDBC'
+        description: 'K 线等时序数据按表分片，单表压力可控。'
+        icon: 'tabler:database-cog'
+
+modules:
+  tagline: '工程结构'
+  title: '十六个模块'
+  subtitle: '接入、交易、行情、持仓、财务、支撑各自分开。'
+  tree: |
+    itxinfei-stock
+    ├── itxinfei-stock-gateway      网关
+    ├── itxinfei-stock-proxy        外部接入代理
+    ├── itxinfei-stock-oauth        授权服务
+    ├── itxinfei-stock-user         用户
+    ├── itxinfei-stock-admin-user   后台用户
+    ├── itxinfei-stock-quote        行情（K 线分表）
+    ├── itxinfei-stock-deal         交易
+    ├── itxinfei-stock-pending      委托挂单
+    ├── itxinfei-stock-position     持仓
+    ├── itxinfei-stock-finance      财务结算
+    ├── itxinfei-stock-task         定时任务
+    ├── itxinfei-stock-starter      启动与自动装配
+    ├── itxinfei-stock-common       公共能力
+    ├── itxinfei-stock-entity       实体
+    ├── itxinfei-stock-struct-proto Protobuf 结构
+    └── mybatis-generator           代码生成
+  items:
+    - title: 'itxinfei-stock-quote'
+      desc: '行情接入与 K 线存储，Sharding-JDBC 按表分片。'
+    - title: 'itxinfei-stock-deal'
+      desc: '下单、撤单与成交处理，交易链路的中心。'
+    - title: 'itxinfei-stock-position'
+      desc: '持仓与隔夜利息，撮合成交后回写。'
+    - title: 'itxinfei-stock-finance'
+      desc: '出入金、余额与日终结算。'
+  note: '技术栈以 README 与 pom 为准：Spring Boot 4.0.10、JDK 25、Spring Cloud Alibaba、Nacos、Sentinel、Seata、RocketMQ、OAuth2、CAT、Netty/Protobuf/gRPC、Sharding-JDBC、XXL-JOB、Ceph。'
+
+steps:
+  tagline: '运行'
+  title: '三步把交易平台跑起来'
+  subtitle: '技术栈：JDK 25、Maven 3.9、MySQL 8、Redis、Nacos、RocketMQ、XXL-JOB。'
+  items:
+    - title: '准备中间件'
+      description: '起 MySQL、Redis、Nacos、RocketMQ 与 XXL-JOB，CAT 可选。'
+      icon: 'tabler:number-1'
+    - title: '初始化数据库'
+      description: '导入用户、行情、交易、持仓、财务各库表脚本。'
+      icon: 'tabler:number-2'
+    - title: '按序启动'
+      description: '先 gateway 与 oauth，再 quote / deal / pending / position / finance。'
+      icon: 'tabler:number-3'
+
+faq:
+  tagline: '常见问题'
+  title: '接手前会问的几件事'
+  items:
+    - title: '行情数据从哪来？'
+      description: '需接外部行情源或模拟推送，仓库不含真实行情账号；quote 模块负责接入与存储。'
+    - title: '演示环境怎么进？'
+      description: '演示站是静态 mock 页，不连真实后端，访问码 itxinfei。'
+    - title: 'K 线为什么分表？'
+      description: 'K 线是高频时序写入，按周期与标的分表（Sharding-JDBC）把单表压力控制住。'
+    - title: '这套能直接上生产吗？'
+      description: '是工程与学习用的交易平台底座：撮合、风控与合规需按实际业务另做，且必须接真实行情与清算渠道。'
+
+cta:
+  title: '行情进来，撮合出去'
+  subtitle: 'master 为稳定版。改交易规则先动 deal 与 pending 的边界，动行情先看 quote 的分片键。'

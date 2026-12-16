@@ -14,11 +14,11 @@ repos:
 license: 'Apache-2.0'
 
 demos:
-  subtitle: '两个平台各部署 2 个页面，内容一致；演示为静态页面 + 本地假数据，不连服务器，账号 admin、密码 123456（后台已预填）。'
+  subtitle: '两个平台各部署 3 个页面，内容一致；机构审件、顾问跟单、用户在自己 H5 里申请与还款。'
   platforms:
     - name: 'Cloudflare Pages'
       short: 'Cloudflare'
-      base: 'https://itxinfei-finance.pages.dev/itxinfei-finance'
+      base: 'https://itxinfei-finance.pages.dev'
       note: '国内访问稳定，演示请优先点这里'
       icon: 'tabler:cloud'
       recommended: true
@@ -32,15 +32,20 @@ demos:
       page: 'Vue 3'
       desc: '待审授信、待放款、今日到期三块并排；点开一单能看到合同、还款计划与历史凭证。'
       path: '/demo/admin/'
-      note: '登录页已预填 admin / 123456；数据为本地假数据。'
+      note: '登录页已预填 admin / 123456。'
       cta: '进后台'
-    - name: 'H5 客户端'
+    - name: '顾问端'
+      page: 'Vue 3'
+      desc: '我的客户、今日跟进、待放款与本月成交；补件、面签、额度复议按紧急度排。'
+      path: '/demo/advisor/'
+      note: '顾问视角，只看本人名下客户。'
+      cta: '进顾问端'
+    - name: '用户 H5'
       page: 'uni-app H5'
       desc: '授信申请、合同签约、还款计划与提前结清，按手机宽度渲染。'
       path: '/demo/h5/'
+      note: '金额展示按分处理，账号密码已预填。'
       cta: '进客户端'
-      note: '账号密码已预填；金额展示按分处理。'
-
 contact:
   author: 'Itxinfei（心飞系列）'
   email: 'itxinfei@gmail.com'

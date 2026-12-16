@@ -1,0 +1,140 @@
+# ============================================================
+# 首页内容 —— 骨架固定，只换这里的文案与条目
+# ============================================================
+
+hero:
+  badge: 'ACTIVITI 7 · LOWCODE · JDK 25'
+  tagline: ''
+  title: '流程画出来，不发版就能改'
+  subtitle: 'Activiti7 流程引擎 + 低代码表单设计的流程中心：流程图设计、表单设计、审批办理与流程状态图。内置 22 个办理功能范例，可作为 OA 与审批系统的底座。'
+  image:
+    src: '/workflow-architecture.svg'
+    alt: '心飞流程架构：流程设计与表单设计、流程引擎、办理功能、数据层'
+    width: 1200
+    height: 760
+
+stats:
+  - amount: '22'
+    title: '办理功能范例'
+  - amount: '3'
+    title: '流程图模式'
+  - amount: '1'
+    title: '低代码表单器'
+  - amount: '1'
+    title: '流程引擎'
+
+sections:
+  - id: position
+    tagline: '定位'
+    title: '审批不该写死在代码里'
+    subtitle: '流程一变就发版，是 OA 类系统最常见的痛点 —— 这套把流程与表单都做成可设计的，改流程不用改代码。'
+    columns: 4
+    items:
+      - title: '流程设计'
+        description: '可视化画流程，节点与连线直接落引擎定义。'
+        icon: 'tabler:sitemap'
+      - title: '表单设计'
+        description: '拖拽生成业务表单，与流程节点绑定。'
+        icon: 'tabler:forms'
+      - title: '审批办理'
+        description: '待办、已办、加签、抄送、驳回等 22 个功能范例。'
+        icon: 'tabler:checklist'
+      - title: '流程状态图'
+        description: '查看当前实例走到哪、历史轨迹如何。'
+        icon: 'tabler:chart-dots'
+
+  - id: features
+    tagline: '业务能力'
+    title: '四种视角看同一个流程'
+    subtitle: 'README 提到的多模式流程图，解决开发与业务理解不一致。'
+    columns: 3
+    items:
+      - title: '开发版流程图'
+        description: '面向开发者，显示节点类型与关键配置。'
+        icon: 'tabler:code'
+      - title: '业务横版'
+        description: '面向业务人员，横向排列更易读。'
+        icon: 'tabler:layout-board'
+      - title: '业务竖版'
+        description: '节点多时竖向展开，适合长流程。'
+        icon: 'tabler:columns'
+      - title: '任务办理'
+        description: '待办列表、办理表单、流转意见。'
+        icon: 'tabler:clipboard-check'
+      - title: '加签与转办'
+        description: '办理人可加签、转办、退回。'
+        icon: 'tabler:user-share'
+      - title: '流程监控'
+        description: '按实例查状态与耗时，异常流程可干预。'
+        icon: 'tabler:activity'
+
+  - id: highlights
+    tagline: '工程实现'
+    title: '引擎与低代码怎么配合'
+    subtitle: '对应仓库实际实现。'
+    columns: 3
+    items:
+      - title: 'Activiti7'
+        description: '流程定义、实例与任务由引擎管理，业务只写办理逻辑。'
+        icon: 'tabler:engine'
+      - title: '低代码表单'
+        description: '表单结构与字段配置化，改表单不动代码。'
+        icon: 'tabler:forms'
+      - title: '22 个办理功能'
+        description: '常见审批动作都有范例，直接对照实现。'
+        icon: 'tabler:list-check'
+      - title: '统一基线'
+        description: '根 POM 继承 Spring Boot 4.0.10，JDK 25。'
+        icon: 'tabler:versions'
+
+modules:
+  tagline: '工程结构'
+  title: '主工程与前端'
+  subtitle: '后端在 hiss-center，前端工程随仓提供。'
+  tree: |
+    itxinfei-workflow
+    ├── hiss-center            流程中心后端（Activiti7 + 低代码）
+    │   ├── 流程定义与实例     Activiti7 引擎
+    │   ├── 表单设计           低代码表单
+    │   └── 办理功能           22 个范例
+    └── 前端工程               流程图 / 表单设计器与办理界面
+  items:
+    - title: 'hiss-center'
+      desc: '流程引擎、表单与办理功能的实现主体。'
+    - title: '22 个办理功能'
+      desc: '待办、已办、加签、抄送、驳回、撤回等，每个都有对照实现。'
+    - title: '前端设计器'
+      desc: '流程与表单的可视化设计界面。'
+  note: '技术栈以 README 与 pom 为准：Activiti7 流程引擎、低代码表单、Spring Boot 4.0.10、JDK 25。官网原地址写的是 localhost:8081，实际部署请按自己环境改。'
+
+steps:
+  tagline: '运行'
+  title: '三步把流程中心跑起来'
+  subtitle: '技术栈：JDK 25、Maven 3.9、MySQL 8、Redis。'
+  items:
+    - title: '准备环境'
+      description: '装 JDK 25 与 Maven，起 MySQL 与 Redis。'
+      icon: 'tabler:number-1'
+    - title: '初始化数据库'
+      description: '导入 Activiti 表结构与业务库，引擎表由引擎自动建也可。'
+      icon: 'tabler:number-2'
+    - title: '启动并画一个流程'
+      description: '启动 hiss-center，进设计器画流程与表单，再发起实例试办理。'
+      icon: 'tabler:number-3'
+
+faq:
+  tagline: '常见问题'
+  title: '接手前会问的几件事'
+  items:
+    - title: '改流程真的要发版吗？'
+      description: '不用。流程定义在设计器里画完即发布，引擎按新定义走；代码只在办理逻辑变化时才改。'
+    - title: '演示环境怎么进？'
+      description: '演示站是静态 mock 页，不连真实后端，访问码 itxinfei。'
+    - title: '适合直接当 OA 用吗？'
+      description: '是流程中心的底座：流程与表单能力齐，组织架构、权限与业务模块需按自己场景补。'
+    - title: '前端怎么起？'
+      description: '前端工程随仓提供，按 README 说明安装依赖后启动，默认连本机 8081 后端。'
+
+cta:
+  title: '流程与表单，都做成可设计的'
+  subtitle: 'master 为稳定版。加办理动作照 22 个范例改，加流程只在设计器里画。'

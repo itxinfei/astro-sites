@@ -8,6 +8,7 @@ interface DemoEnd {
   desc?: string;
   note?: string;
   path: string;
+  cta?: string;
 }
 
 interface Platform {
@@ -76,7 +77,7 @@ const { id = 'demo', tagline, title = '在线演示', subtitle, platforms = [], 
                         {end.note && <p class="mt-1 text-[0.75rem] leading-[1.6] text-muted">{end.note}</p>}
                       </div>
                       <a class="btn btn-primary shrink-0 px-3 py-1.5 text-[0.8125rem]" href={`${platform.base}${end.path}`} target="_blank" rel="noopener">
-                        进入后台
+                        {end.cta ?? '进入演示'}
                       </a>
                     </div>
                   ))

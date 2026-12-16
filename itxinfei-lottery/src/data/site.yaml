@@ -14,11 +14,11 @@ repos:
 license: 'Apache-2.0'
 
 demos:
-  subtitle: '两个平台各部署 1 个页面，内容一致；演示为静态页面 + 本地假数据，不连服务器，账号已预填。真实抽奖在桌面程序里跑。'
+  subtitle: '两个平台各部署 3 个页面，内容一致；现场大屏投出来抽，会务在后台配奖池，员工在手机上查资格与领奖。'
   platforms:
     - name: 'Cloudflare Pages'
       short: 'Cloudflare'
-      base: 'https://itxinfei-lottery.pages.dev/itxinfei-lottery'
+      base: 'https://itxinfei-lottery.pages.dev'
       note: '国内访问稳定，演示请优先点这里'
       icon: 'tabler:cloud'
       recommended: true
@@ -34,7 +34,18 @@ demos:
       path: '/demo/desktop/'
       note: '演示只呈现界面与假数据；真实滚动与落库在桌面程序里。'
       cta: '看大屏'
-
+    - name: '活动后台'
+      page: 'Vue 3'
+      desc: '参与人数、已开奖轮次与剩余奖品；奖池按等级列出数量与已抽出数，库存告急直接提示。'
+      path: '/demo/admin/'
+      note: '登录页已预填；数据为本地假数据。'
+      cta: '进活动后台'
+    - name: '参与端'
+      page: 'uni-app'
+      desc: '抽奖资格、等待开奖、已中奖与领取码，按手机宽度渲染。'
+      path: '/demo/mobile/'
+      note: '可见范围由工号与签到核验控制。'
+      cta: '进参与端'
 contact:
   author: 'Itxinfei（心飞系列）'
   email: 'itxinfei@gmail.com'

@@ -1,0 +1,38 @@
+site:
+  name: '心飞充值'
+  site: 'https://itxinfei.github.io/itxinfei-recharge'
+  base: '/itxinfei-recharge'
+  trailingSlash: false
+
+# Default SEO metadata
+metadata:
+  title:
+    default: '心飞充值 · 话费充值服务'
+    template: '%s — 心飞充值'
+  description: '心飞充值：话费充值后端脚手架，充值服务端与渠道对接分开，定时对账与补单交给独立调度服务，服务发现走 Spring Cloud Consul。'
+  robots:
+    index: true
+    follow: true
+  openGraph:
+    site_name: '心飞充值'
+    images:
+      - url: '~/assets/images/default.png'
+        width: 1200
+        height: 628
+    type: website
+
+i18n:
+  language: zh-CN
+  textDirection: ltr
+
+apps:
+  blog:
+    isEnabled: false
+
+analytics:
+  vendors:
+    googleAnalytics:
+      id: null
+
+ui:
+  theme: 'system'

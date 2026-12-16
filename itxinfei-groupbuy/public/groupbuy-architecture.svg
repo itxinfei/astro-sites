@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" width="1200" height="760" role="img" aria-label="XINFEI GROUPBUY 分层架构">
+  <rect width="1200" height="760" rx="20" fill="#14161A"/>
+  <g>
+    <text x="48" y="72" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="15" fill="#BEF264" letter-spacing="3">XINFEI GROUPBUY</text>
+    <text x="220" y="72" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="15" fill="#6B7280">SPRING CLOUD · JDK 25</text>
+    <line x1="48" y1="92" x2="1152" y2="92" stroke="#2A2F38" stroke-width="1"/>
+  </g>
+  <g>
+    <rect x="48" y="116" width="752" height="96" rx="12" fill="#1B1F26" stroke="#2C3139"/>
+    <text x="76" y="158" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="13" fill="#BEF264" letter-spacing="2">接入层</text>
+    <text x="76" y="188" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="19" fill="#F3F4F6">会员端 · 团长端</text>
+  </g>
+  <g>
+    <rect x="48" y="228" width="752" height="96" rx="12" fill="#1B1F26" stroke="#2C3139"/>
+    <text x="76" y="270" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="13" fill="#BEF264" letter-spacing="2">网关层</text>
+    <text x="76" y="300" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="19" fill="#F3F4F6">ssyx-service-gateway　路由 / 鉴权</text>
+  </g>
+  <g>
+    <rect x="48" y="340" width="752" height="96" rx="12" fill="#1B1F26" stroke="#2C3139"/>
+    <text x="76" y="382" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="13" fill="#BEF264" letter-spacing="2">业务层</text>
+    <text x="76" y="412" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="19" fill="#F3F4F6">ssyx-service　平台 / 团长 / 会员（按域分包）</text>
+  </g>
+  <g>
+    <rect x="48" y="452" width="752" height="96" rx="12" fill="#1B1F26" stroke="#2C3139"/>
+    <text x="76" y="494" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="13" fill="#BEF264" letter-spacing="2">支撑层</text>
+    <text x="76" y="524" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="19" fill="#F3F4F6">ssyx-service-client · ssyx-model · ssyx-common</text>
+  </g>
+  <g>
+    <rect x="48" y="564" width="752" height="96" rx="12" fill="#1B1F26" stroke="#2C3139"/>
+    <text x="76" y="606" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="13" fill="#BEF264" letter-spacing="2">数据层</text>
+    <text x="76" y="636" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="19" fill="#F3F4F6">MySQL · Redis · RabbitMQ · ElasticSearch</text>
+  </g>
+  <g>
+    <rect x="828" y="116" width="324" height="164" rx="12" fill="#1B1F26" stroke="#2C3139"/>
+    <text x="856" y="152" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="13" fill="#BEF264" letter-spacing="2">并发与检索</text>
+    <text x="856" y="184" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="15" fill="#D1D5DB">Redisson 分布式锁防超卖</text>
+    <text x="856" y="210" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="15" fill="#D1D5DB">RabbitMQ 削波削峰</text>
+    <text x="856" y="236" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="15" fill="#D1D5DB">ElasticSearch 全文检索</text>
+    <text x="856" y="262" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="15" fill="#D1D5DB">Knife4j 接口文档</text>
+  </g>
+  <g>
+    <rect x="828" y="304" width="324" height="152" rx="12" fill="#1B1F26" stroke="#2C3139"/>
+    <text x="856" y="340" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="13" fill="#BEF264" letter-spacing="2">中间件与存储</text>
+    <rect x="856" y="360" width="268" height="38" rx="8" fill="#232830"/>
+    <text x="876" y="385" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="15" fill="#E5E7EB">3 个业务角色</text>
+    <rect x="856" y="406" width="268" height="38" rx="8" fill="#232830"/>
+    <text x="876" y="431" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="15" fill="#E5E7EB">4 个链路环节</text>
+  </g>
+  <text x="48" y="716" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="13" fill="#6B7280">模块名取自仓库 pom.xml 与 README 工程结构，非示意图臆造。</text>
+</svg>

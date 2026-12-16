@@ -14,11 +14,11 @@ repos:
 license: 'AGPL-3.0'
 
 demos:
-  subtitle: '两个平台各部署 2 个页面，内容一致；演示为静态页面 + 本地假数据，不连服务器，账号 admin、密码 123456（后台已预填）。'
+  subtitle: '两个平台各部署 3 个页面，内容一致；机构、家属、护理员三端都能直接进，账号 admin、密码 123456（后台已预填）。'
   platforms:
     - name: 'Cloudflare Pages'
       short: 'Cloudflare'
-      base: 'https://itxinfei-eldercare.pages.dev/itxinfei-eldercare'
+      base: 'https://itxinfei-eldercare.pages.dev'
       note: '国内访问稳定，演示请优先点这里'
       icon: 'tabler:cloud'
       recommended: true
@@ -30,17 +30,22 @@ demos:
   ends:
     - name: '院方后台'
       page: 'Vue 3 + Element Plus'
-      desc: '在院人数、床位占用、今日待办、欠费汇总四张卡；入住列表、护理计划、账单列表与审批待办都能点开。'
+      desc: '在院人数、床位占用、今日待办、欠费汇总四张卡；入住列表、护理计划、账单与审批待办都能点开。'
       path: '/demo/admin/'
-      note: '登录页已预填 admin / 123456，验证码照图输入；数据为本地假数据。'
+      note: '登录页已预填 admin / 123456。'
       cta: '进后台'
     - name: '家属端'
       page: '微信小程序'
-      desc: '今日照护、护理计划、月度账单、欠费提醒与通知消息；绑定长者后只看自家长辈。'
+      desc: '今日照护、血压血糖、护理计划、月度账单与视频探视；绑定长者后只看自家长辈。'
       path: '/demo/family/'
+      note: '按手机宽度渲染。'
       cta: '进家属端'
-      note: '按手机宽度渲染；可见范围由绑定关系控制。'
-
+    - name: '照护端'
+      page: '微信小程序'
+      desc: '班次、待办、巡查打卡与用药双人核对；异常指标一键上报医生。'
+      path: '/demo/staff/'
+      note: '护理员视角，只看本班负责的老人。'
+      cta: '进照护端'
 contact:
   author: 'Itxinfei（心飞系列）'
   email: 'itxinfei@gmail.com'

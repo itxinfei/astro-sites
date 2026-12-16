@@ -14,11 +14,11 @@ repos:
 license: 'Apache-2.0'
 
 demos:
-  subtitle: '两个平台各部署 2 个页面，内容一致；演示为静态页面 + 本地假数据，不连服务器，账号 admin、密码 123456（后台已预填）。'
+  subtitle: '两个平台各部署 3 个页面，内容一致；用户端看推荐、平台管运营、审核台处理拦截与举报。'
   platforms:
     - name: 'Cloudflare Pages'
       short: 'Cloudflare'
-      base: 'https://itxinfei-social.pages.dev/itxinfei-social'
+      base: 'https://itxinfei-social.pages.dev'
       note: '国内访问稳定，演示请优先点这里'
       icon: 'tabler:cloud'
       recommended: true
@@ -30,17 +30,22 @@ demos:
   ends:
     - name: '运营后台'
       page: 'Vue 3'
-      desc: '审核队列、举报处理、用户与认证审核、会员订单；数据看板看新增、活跃、付费转化与内容通过率。'
+      desc: '用户、实名认证、推荐位与数据看板；新增、活跃、付费转化与内容通过率一屏可见。'
       path: '/demo/admin/'
-      note: '登录页已预填 admin / 123456；数据为本地假数据。'
+      note: '登录页已预填 admin / 123456。'
       cta: '进后台'
     - name: '用户端'
       page: 'uni-app H5'
-      desc: '推荐、圈子、消息、我的四个主入口；个人页有资料完成度、认证状态、会员入口与隐私设置。'
+      desc: '推荐、动态、聊天与会员；个人页有资料完成度、认证状态与隐私设置。'
       path: '/demo/app/'
+      note: '按手机宽度渲染。'
       cta: '进用户端'
-      note: '按手机宽度渲染，账号密码已预填。'
-
+    - name: '内容审核台'
+      page: 'Vue 3'
+      desc: '待审队列、机审拦截、举报与处置；涉黄、骚扰、盗用头像按紧急度排。'
+      path: '/demo/censor/'
+      note: '审核视角，处置动作只演示不改真实数据。'
+      cta: '进审核台'
 contact:
   author: 'Itxinfei（心飞系列）'
   email: 'itxinfei@gmail.com'

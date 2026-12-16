@@ -1,0 +1,38 @@
+site:
+  name: '心飞产品助手'
+  site: 'https://itxinfei.github.io/itxinfei-pm-skill'
+  base: '/itxinfei-pm-skill'
+  trailingSlash: false
+
+# Default SEO metadata
+metadata:
+  title:
+    default: '心飞产品助手 · 产品经理 AI Skill'
+    template: '%s — 心飞产品助手'
+  description: '心飞产品助手：76 个能力模块装进一个 skill，13 种 AI 工具通用；给材料先读再问，产出按六视角评审打分。'
+  robots:
+    index: true
+    follow: true
+  openGraph:
+    site_name: '心飞产品助手'
+    images:
+      - url: '~/assets/images/default.png'
+        width: 1200
+        height: 628
+    type: website
+
+i18n:
+  language: zh-CN
+  textDirection: ltr
+
+apps:
+  blog:
+    isEnabled: false
+
+analytics:
+  vendors:
+    googleAnalytics:
+      id: null
+
+ui:
+  theme: 'system'

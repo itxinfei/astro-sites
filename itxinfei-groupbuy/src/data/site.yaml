@@ -1,0 +1,61 @@
+# ============================================================
+# 项目级配置 —— 换一个项目，只改这个文件 + home.yaml
+# ============================================================
+
+brand:
+  name: '心飞团购'
+  full: '社区团购'
+  glyph: 'GBY'
+  accentLight: '63 98 18'
+  accentDark: '190 242 100'
+
+repos:
+  gitee: 'https://gitee.com/itxinfei/itxinfei-groupbuy'
+  github: 'https://github.com/itxinfei/itxinfei-groupbuy'
+  upstream: ''
+  upstreamName: ''
+
+demos:
+  subtitle: '两个平台同一套构建产物；演示站先登录，访问码 itxinfei。'
+  platforms:
+    - name: 'Cloudflare Pages'
+      short: 'Cloudflare'
+      base: 'https://itxinfei-groupbuy.pages.dev'
+      note: '国内访问稳定，演示请优先点这里'
+      icon: 'tabler:cloud'
+      recommended: true
+    - name: 'GitHub Pages'
+      short: 'GitHub'
+      base: 'https://itxinfei.github.io/itxinfei-groupbuy'
+      note: '国内网络常打不开，作为海外备用入口'
+      icon: 'tabler:brand-github'
+  ends:
+    - name: '运营后台'
+      page: '平台侧'
+      desc: '成交额、爆品库存、自提点与结算。'
+      path: '/demo/admin/'
+      note: '演示数据由前端 mock 应答，不连真实后端；访问码 itxinfei。'
+      cta: '打开'
+    - name: '用户端'
+      page: '移动端'
+      desc: '今日团购、自提码、订单与售后。'
+      path: '/demo/app/'
+      note: '演示数据由前端 mock 应答，不连真实后端；访问码 itxinfei。'
+      cta: '打开'
+    - name: '团长工作台'
+      page: '团长侧'
+      desc: '我的佣金、自提核销、团员与订单。'
+      path: '/demo/leader/'
+      note: '演示数据由前端 mock 应答，不连真实后端；访问码 itxinfei。'
+      cta: '打开'
+
+contact:
+  author: '心飞为你飞・itxinfei'
+  email: 'itxinfei@gmail.com'
+  qq: '747011882'
+  qqGroup: '661543188'
+  note: '来信请说明来意 —— 项目问题、使用反馈或合作。'
+
+footerNote:
+  - text: 'Spring Boot 4.0.10 · JDK 25 维护线'
+    href: '/'

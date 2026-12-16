@@ -1,0 +1,148 @@
+# ============================================================
+# 首页内容 —— 骨架固定，只换这里的文案与条目
+# ============================================================
+
+hero:
+  badge: 'SPRING CLOUD · JDK 25 · 秒杀与团购双前端'
+  tagline: ''
+  title: '团长开团，用户自提'
+  subtitle: '社区团购围绕平台、团长、用户三个角色：团长开团发链接，用户提前下单，平台发货到自提点，用户提货。秒杀与下单用 Redisson 锁加 RabbitMQ 削峰，商品检索走 ElasticSearch。'
+  image:
+    src: '/groupbuy-architecture.svg'
+    alt: '心飞团购分层架构：前台会员、前台团长、基础支撑、服务与数据层'
+    width: 1200
+    height: 760
+
+stats:
+  - amount: '5'
+    title: '工程模块'
+  - amount: '3'
+    title: '业务角色'
+  - amount: '4'
+    title: '链路环节'
+  - amount: '3'
+    title: '并发手段'
+
+sections:
+  - id: position
+    tagline: '定位'
+    title: '平台、团长、用户三层分工'
+    subtitle: '社区团购的难点在秒杀并发与三方流程衔接 —— 这套把三层功能拆开，热点路径单独加固。'
+    columns: 4
+    items:
+      - title: '前台会员'
+        description: '浏览商品、参与团购、下单支付、到自提点提货。'
+        icon: 'tabler:user'
+      - title: '前台团长'
+        description: '开团、发链接、看佣金，团长是社区里的节点。'
+        icon: 'tabler:users-group'
+      - title: '基础支撑'
+        description: '商品、活动、订单、库存、自提点等平台侧能力。'
+        icon: 'tabler:settings'
+      - title: '平台调度'
+        description: '收集订单后调供应链，从仓库发货到自提点。'
+        icon: 'tabler:truck-delivery'
+
+  - id: features
+    tagline: '业务能力'
+    title: '走通的四个环节'
+    subtitle: '来自 README 的业务流程说明。'
+    columns: 4
+    items:
+      - title: '团长开团'
+        description: '团长发布优惠商品链接，抽取佣金。'
+        icon: 'tabler:speakerphone'
+      - title: '提前下单'
+        description: '用户提前一天下单，订单按团聚合。'
+        icon: 'tabler:shopping-cart'
+      - title: '发货到自提点'
+        description: '平台按团汇总后从仓库发货到团长家或便利店。'
+        icon: 'tabler:package-export'
+      - title: '用户提货'
+        description: '用户到自提点凭订单提货，链路闭环。'
+        icon: 'tabler:shopping-bag-check'
+
+  - id: highlights
+    tagline: '工程实现'
+    title: '高并发场景怎么扛'
+    subtitle: '秒杀与下单是热点，手段都落在代码里。'
+    columns: 4
+    items:
+      - title: 'Redisson 分布式锁'
+        description: '秒杀扣库存用分布式锁防超卖。'
+        icon: 'tabler:lock'
+      - title: 'RabbitMQ 削峰'
+        description: '下单请求先入队再消费，峰值得以削平。'
+        icon: 'tabler:message-2'
+      - title: '线程池异步'
+        description: '非关键路径异步化，主链路只做必要的事。'
+        icon: 'tabler:bolt'
+      - title: 'ElasticSearch 检索'
+        description: '商品全文检索与可视化监控，Kibana 看数据。'
+        icon: 'tabler:search'
+      - title: 'Gateway + Feign'
+        description: '网关统一入口，服务间 OpenFeign 调用。'
+        icon: 'tabler:router'
+      - title: 'Nacos 注册配置'
+        description: '服务注册与配置集中管理。'
+        icon: 'tabler:cloud-cog'
+      - title: 'Knife4j 文档'
+        description: 'Swagger 自动生成接口文档，前后端对齐靠它。'
+        icon: 'tabler:api'
+      - title: '统一基线'
+        description: '根 POM 继承 Spring Boot 4.0.10，JDK 25，MyBatis-Plus 3.5.18.1。'
+        icon: 'tabler:versions'
+
+modules:
+  tagline: '工程结构'
+  title: '五个模块，业务按域分包'
+  subtitle: 'service 里按业务域再分包，model 与 client 独立。'
+  tree: |
+    itxinfei-groupbuy
+    ├── ssyx-service-gateway   网关
+    ├── ssyx-service           业务服务（按域分包）
+    ├── ssyx-service-client    服务间调用定义
+    ├── ssyx-model             实体与 DTO
+    └── ssyx-common            公共能力
+  items:
+    - title: 'ssyx-service'
+      desc: '平台、团长、会员三侧业务的落脚点，内部按域分包。'
+    - title: 'ssyx-service-client'
+      desc: 'Feign 接口定义，供各服务跨域调用。'
+    - title: 'ssyx-model'
+      desc: '实体与传输对象，服务间共用。'
+    - title: 'ssyx-common'
+      desc: '统一返回、异常、常量与工具。'
+  note: '技术栈以根 pom 与 README 为准：Spring Boot 4.0.10、JDK 25、Spring Cloud、Nacos、Gateway、OpenFeign、MyBatis-Plus 3.5.18.1、Redisson、RabbitMQ、ElasticSearch、Knife4j。'
+
+steps:
+  tagline: '运行'
+  title: '三步把团购跑起来'
+  subtitle: '技术栈：JDK 25、Maven 3.9、MySQL 8、Redis、RabbitMQ、Nacos、ElasticSearch。'
+  items:
+    - title: '准备中间件'
+      description: '起 MySQL、Redis、RabbitMQ、Nacos 与 ElasticSearch，Kibana 可选。'
+      icon: 'tabler:number-1'
+    - title: '初始化数据'
+      description: '导入库表脚本与基础字典，商品数据建索引后进检索。'
+      icon: 'tabler:number-2'
+    - title: '启动服务'
+      description: '先起网关，再起业务服务，前端按会员端与团长端分别启动。'
+      icon: 'tabler:number-3'
+
+faq:
+  tagline: '常见问题'
+  title: '接手前会问的几件事'
+  items:
+    - title: '秒杀为什么不超卖？'
+      description: '扣减库存前先拿 Redisson 分布式锁，同一商品的并发请求排队执行；下单请求再经 RabbitMQ 削峰，避免数据库被打满。'
+    - title: '演示环境怎么进？'
+      description: '演示站是静态 mock 页，不连真实后端，访问码 itxinfei。'
+    - title: '没有 ElasticSearch 能跑吗？'
+      description: '商品列表与详情可以不依赖检索；全文搜索与监控依赖 ES，按需启停。'
+    - title: '技术栈版本？'
+      description: '根 pom 实测 Spring Boot 4.0.10 + JDK 25 + MyBatis-Plus 3.5.18.1；任务调度用的是 XXL-JOB 2.3.0。'
+
+cta:
+  title: '社区里的生意，按团组织'
+  subtitle: 'master 为稳定版。加营销玩法先看 service 的域分包，热点路径务必先想锁与削峰。'

@@ -1,0 +1,154 @@
+# ============================================================
+# 首页内容 —— 骨架固定，只换这里的文案与条目
+# ============================================================
+
+hero:
+  badge: 'SPRING BOOT 4.0.10 · JDK 25'
+  tagline: ''
+  title: '客户资源归公司，不归个人'
+  subtitle: '线索、客户、商机、合同、回款与售后工单一条链，支持公海池回收再分配、跟进提醒与业绩看板。销售离职带不走客户，这是设计目标。'
+  image:
+    src: '/crm-architecture.svg'
+    alt: '心飞客管分层架构：线索池、客户、商机、合同、回款、售后，服务与数据分层'
+    width: 1200
+    height: 760
+
+stats:
+  - amount: '11'
+    title: '工程模块'
+  - amount: '6'
+    title: '业务环节'
+  - amount: '3'
+    title: '经营看板'
+  - amount: '1'
+    title: '公海池机制'
+
+sections:
+  - id: position
+    tagline: '定位'
+    title: '以客户为中心的一条链'
+    subtitle: '渠道变多、线索量变大之后，Excel 与微信记录撑不住 —— 这套把跟进、成交、售后串成一条可追溯的链。'
+    columns: 4
+    items:
+      - title: '线索统一录入'
+        description: '多渠道线索进同一张表，分池分配，跟进记录全程留痕。'
+        icon: 'tabler:inbox'
+      - title: '客户归公司'
+        description: '客户资源不属于个人，离职或长期不跟进自动回收到公海池。'
+        icon: 'tabler:users-group'
+      - title: '商机与合同'
+        description: '商机推进到合同，金额与回款计划一并落库。'
+        icon: 'tabler:file-invoice'
+      - title: '业绩看板'
+        description: '按销售目标与计划自动统计，不靠人工汇总表格。'
+        icon: 'tabler:chart-histogram'
+
+  - id: features
+    tagline: '业务能力'
+    title: '六个环节各管一段'
+    subtitle: '来自 README 的业务模块清单。'
+    columns: 3
+    items:
+      - title: '线索管理'
+        description: 'clues 模块管录入、分配与跟进状态。'
+        icon: 'tabler:list-search'
+      - title: '客户与公海池'
+        description: 'business 模块管客户归属、公海回收与再分配。'
+        icon: 'tabler:user-shield'
+      - title: '合同'
+        description: 'contract 模块管合同签订、变更与归档。'
+        icon: 'tabler:file-certificate'
+      - title: '报表统计'
+        description: 'report 模块按目标与计划出业绩看板。'
+        icon: 'tabler:report-analytics'
+      - title: '任务与提醒'
+        description: 'task 模块承载跟进提醒与待办。'
+        icon: 'tabler:bell'
+      - title: '系统与权限'
+        description: 'system 模块管账号、角色与数据权限。'
+        icon: 'tabler:settings'
+
+  - id: highlights
+    tagline: '工程实现'
+    title: '工程结构与关键取舍'
+    subtitle: '对应仓库实际的模块划分与依赖。'
+    columns: 4
+    items:
+      - title: '后台应用独立'
+        description: 'admin 是后台界面载体，与业务模块分离部署。'
+        icon: 'tabler:layout-dashboard'
+      - title: '框架层抽离'
+        description: 'framework 沉淀 Web、安全、异常等横切能力。'
+        icon: 'tabler:layers-intersect'
+      - title: '代码生成器'
+        description: 'generator 按库表生成 CRUD，新增业务模块起步快。'
+        icon: 'tabler:code'
+      - title: 'MyBatis 审查'
+        description: 'mybatis-review 模块做 SQL 审查与拦截。'
+        icon: 'tabler:database-search'
+      - title: '公共模块'
+        description: 'common 放工具、常量与统一返回。'
+        icon: 'tabler:box'
+      - title: '统一基线'
+        description: '根 POM 继承 Spring Boot 4.0.10，JDK 25。'
+        icon: 'tabler:versions'
+
+modules:
+  tagline: '工程结构'
+  title: '十一个模块'
+  subtitle: 'admin 是应用壳，business 是核心业务，其余按能力分工。'
+  tree: |
+    itxinfei-crm
+    ├── itxinfei-crm-admin         后台应用（界面载体）
+    ├── itxinfei-crm-business      客户与商机核心业务
+    ├── itxinfei-crm-clues         线索管理
+    ├── itxinfei-crm-contract      合同管理
+    ├── itxinfei-crm-report        报表与业绩看板
+    ├── itxinfei-crm-task          任务与提醒
+    ├── itxinfei-crm-system        系统与权限
+    ├── itxinfei-crm-framework     框架层（安全、Web、异常）
+    ├── itxinfei-crm-generator     代码生成
+    ├── itxinfei-crm-mybatis-review  SQL 审查
+    └── itxinfei-crm-common        公共能力
+  items:
+    - title: 'itxinfei-crm-business'
+      desc: '客户、商机与公海池的核心逻辑，是这套系统的重心。'
+    - title: 'itxinfei-crm-clues'
+      desc: '线索录入、分配与跟进状态维护。'
+    - title: 'itxinfei-crm-report'
+      desc: '按销售目标与计划汇总业绩，输出看板数据。'
+    - title: 'itxinfei-crm-framework'
+      desc: '横切能力集中在这一层，业务模块不重复写安全与异常处理。'
+  note: '技术栈以根 pom 为准：Spring Boot 4.0.10、JDK 25、MyBatis（含 mybatis-review 审查模块）、Maven 多模块。'
+
+steps:
+  tagline: '运行'
+  title: '三步把客管跑起来'
+  subtitle: '技术栈：JDK 25、Maven 3.9、MySQL 8、Redis。'
+  items:
+    - title: '准备环境'
+      description: '装 JDK 25 与 Maven，准备 MySQL 8 与 Redis。'
+      icon: 'tabler:number-1'
+    - title: '初始化数据库'
+      description: '导入库表与初始账号、角色、字典数据。'
+      icon: 'tabler:number-2'
+    - title: '启动应用'
+      description: '启动 admin 模块，登录后进线索与客户页。'
+      icon: 'tabler:number-3'
+
+faq:
+  tagline: '常见问题'
+  title: '接手前会问的几件事'
+  items:
+    - title: '公海池是怎么运作的？'
+      description: '客户有归属人；超过设定天数未跟进，或归属人离职时回收进公海池，再由主管重新分配给其他销售。规则数据在客户模块里。'
+    - title: '演示环境怎么进？'
+      description: '演示站是静态 mock 页，不连真实后端，访问码 itxinfei。'
+    - title: '能对接外部线索渠道吗？'
+      description: '线索模块有统一录入入口，其他渠道按它的数据结构写入即可，不必改业务逻辑。'
+    - title: '这套适合拿来做什么？'
+      description: '作为中小企业 CRM 的参考实现：看客户归属与回收机制怎么设计、销售链路怎么串、报表怎么由业务数据直接生成。'
+
+cta:
+  title: '客户是公司的资产'
+  subtitle: 'master 为稳定版。改公海回收规则看客户模块配置，加业务环节优先复用 generator 起手。'

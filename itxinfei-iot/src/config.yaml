@@ -1,0 +1,38 @@
+site:
+  name: '心飞物控'
+  site: 'https://itxinfei.github.io/itxinfei-iot'
+  base: '/itxinfei-iot'
+  trailingSlash: false
+
+# Default SEO metadata
+metadata:
+  title:
+    default: '心飞物控 · 物联网设备监控中台'
+    template: '%s — 心飞物控'
+  description: '心飞物控：接收设备报文解析指标、按告警级别比对并通过 Webhook 透传，采集 GPS 定位与自定义看板，时序数据走 InfluxDB。'
+  robots:
+    index: true
+    follow: true
+  openGraph:
+    site_name: '心飞物控'
+    images:
+      - url: '~/assets/images/default.png'
+        width: 1200
+        height: 628
+    type: website
+
+i18n:
+  language: zh-CN
+  textDirection: ltr
+
+apps:
+  blog:
+    isEnabled: false
+
+analytics:
+  vendors:
+    googleAnalytics:
+      id: null
+
+ui:
+  theme: 'system'

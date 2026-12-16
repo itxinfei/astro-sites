@@ -1,0 +1,38 @@
+site:
+  name: '心飞团购'
+  site: 'https://itxinfei.github.io/itxinfei-groupbuy'
+  base: '/itxinfei-groupbuy'
+  trailingSlash: false
+
+# Default SEO metadata
+metadata:
+  title:
+    default: '心飞团购 · 社区团购'
+    template: '%s — 心飞团购'
+  description: '心飞团购：围绕平台、团长、用户三角色的社区团购，Redisson 锁防超卖，RabbitMQ 削峰，ElasticSearch 做商品检索。'
+  robots:
+    index: true
+    follow: true
+  openGraph:
+    site_name: '心飞团购'
+    images:
+      - url: '~/assets/images/default.png'
+        width: 1200
+        height: 628
+    type: website
+
+i18n:
+  language: zh-CN
+  textDirection: ltr
+
+apps:
+  blog:
+    isEnabled: false
+
+analytics:
+  vendors:
+    googleAnalytics:
+      id: null
+
+ui:
+  theme: 'system'

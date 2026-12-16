@@ -1,0 +1,162 @@
+# ============================================================
+# 首页内容 —— 骨架固定，只换这里的文案与条目
+# ============================================================
+
+hero:
+  badge: 'SPRING BOOT 4.0.10 · SPRING CLOUD 2025.1.5 · JDK 25'
+  tagline: ''
+  title: '汽车后市场的十五个模块'
+  subtitle: '门店、接车、维修工单、配件、订单、评价与运营拆成 10 个可独立部署的服务，公共能力抽成 5 个共享模块。从车主进店到完单结算，一条链路走完。'
+  image:
+    src: '/carkeeper-architecture.svg'
+    alt: '心飞养车分层架构：接入层、网关、业务服务、共享模块与中间件'
+    width: 1200
+    height: 760
+
+stats:
+  - amount: '15'
+    title: '工程模块'
+  - amount: '10'
+    title: '业务服务'
+  - amount: '5'
+    title: '共享模块'
+  - amount: '7'
+    title: '核心能力'
+
+sections:
+  - id: position
+    tagline: '定位'
+    title: '从车主进店到完单结算'
+    subtitle: '门店、接车、维修、配件各是一摊业务 —— 这套按业务边界切开，每摊都能单独演进。'
+    columns: 4
+    items:
+      - title: '门店与接车'
+        description: '门店信息与接车登记分离，接车单带着车辆与客户信息进工单。'
+        icon: 'tabler:building-store'
+      - title: '维修工单'
+        description: '工单串起维修项目、配件消耗与工时，状态推进即业务推进。'
+        icon: 'tabler:tool'
+      - title: '配件管理'
+        description: '配件库独立成服务，库存与工单消耗对上。'
+        icon: 'tabler:packages'
+      - title: '订单与评价'
+        description: '完单生成订单，评价单独落 MongoDB，不挤业务库。'
+        icon: 'tabler:star'
+
+  - id: features
+    tagline: '业务能力'
+    title: '拆开之后各自负责什么'
+    subtitle: '来自 README 的业务服务清单与架构说明。'
+    columns: 3
+    items:
+      - title: '多门店运营'
+        description: '门店服务管店铺与营业信息，多门店共用一套系统。'
+        icon: 'tabler:building-community'
+      - title: '接车登记'
+        description: '记录车辆与客户进店信息，是后续工单与结算的起点。'
+        icon: 'tabler:car'
+      - title: '维修工单流转'
+        description: '工单承载维修项目与配件消耗，跨服务靠 Feign 调用。'
+        icon: 'tabler:clipboard-list'
+      - title: '配件检索'
+        description: '独立 search 服务承载配件与商户检索，条件多也不拖慢主链路。'
+        icon: 'tabler:search'
+      - title: '评价体系'
+        description: '评论服务独立，数据存 MongoDB，与业务库解耦。'
+        icon: 'tabler:message-star'
+      - title: '运营管理'
+        description: '运营服务管活动与配置，系统服务管账号权限。'
+        icon: 'tabler:settings'
+
+  - id: highlights
+    tagline: '工程实现'
+    title: '微服务拆分的几个关键决定'
+    subtitle: '全部对应到 pom 与模块结构，不写没落地的规划。'
+    columns: 4
+    items:
+      - title: '网关统一入口'
+        description: 'systeamGateway 承载路由与鉴权，外部只暴露一个口。'
+        icon: 'tabler:router'
+      - title: 'JWT 统一鉴权'
+        description: '独立用户服务签发令牌，Spring Security 校验。'
+        icon: 'tabler:shield-lock'
+      - title: 'Seata 分布式事务'
+        description: '工单、配件、订单跨服务流转，一致性交给 Seata。'
+        icon: 'tabler:arrows-exchange'
+      - title: 'Nacos 注册配置'
+        description: '服务注册发现与配置集中管理，改参数不必重启。'
+        icon: 'tabler:cloud-cog'
+      - title: '多存储选型'
+        description: 'MySQL 存业务、MongoDB 存评论、Redis 做缓存，各用其长。'
+        icon: 'tabler:database'
+      - title: 'OpenFeign 调用'
+        description: '服务间同步调用走 Feign，接口定义在 feign 模块里。'
+        icon: 'tabler:plug-connected'
+      - title: '共享模块沉淀'
+        description: 'common / model / feign / utils / basic 五块，避免重复造轮子。'
+        icon: 'tabler:stack-2'
+      - title: '统一基线'
+        description: '根 POM 继承 Spring Boot 4.0.10，随全仓技术基线一起升级。'
+        icon: 'tabler:versions'
+
+modules:
+  tagline: '工程结构'
+  title: '十个服务，五个共享模块'
+  subtitle: '按业务域拆服务，按复用性抽共享模块。'
+  tree: |
+    itxinfei-carkeeper
+    ├── itxinfei-carkeeper-user            用户与鉴权
+    ├── itxinfei-carkeeper-shop            门店
+    ├── itxinfei-carkeeper-order           订单
+    ├── itxinfei-carkeeper-fitting         配件
+    ├── itxinfei-carkeeper-search          检索
+    ├── itxinfei-carkeeper-comment         评价（MongoDB）
+    ├── itxinfei-carkeeper-operations      运营
+    ├── itxinfei-carkeeper-systeam         系统与账号
+    ├── itxinfei-carkeeper-systeamGateway  网关
+    ├── itxinfei-carkeeper-apis            对外接口聚合
+    ├── itxinfei-carkeeper-common          公共能力
+    ├── itxinfei-carkeeper-model           实体与 DTO
+    ├── itxinfei-carkeeper-feign           服务间调用定义
+    ├── itxinfei-carkeeper-utils           工具
+    └── itxinfei-carkeeper-basic           基础配置
+  items:
+    - title: '十个业务服务'
+      desc: '用户、门店、订单、配件、检索、评价、运营、系统、网关与接口聚合，各自独立部署。'
+    - title: '五个共享模块'
+      desc: 'common / model / feign / utils / basic 沉淀公共代码与基础配置。'
+    - title: '网关与接口聚合'
+      desc: 'systeamGateway 路由鉴权，apis 聚合对外接口，外部只认一个入口。'
+  note: '技术栈以 README 与 pom 为准：Spring Boot 4.0.10、Spring Cloud 2025.1.5、JDK 25、Nacos、Gateway、Seata、OpenFeign、MySQL、MongoDB、Redis、Spring Security + JWT。'
+
+steps:
+  tagline: '运行'
+  title: '三步把服务跑起来'
+  subtitle: '技术栈：JDK 25、Maven 3.9、MySQL 8、MongoDB、Redis、Nacos。'
+  items:
+    - title: '准备中间件'
+      description: '起 MySQL、MongoDB、Redis 与 Nacos，注册中心必须先于服务。'
+      icon: 'tabler:number-1'
+    - title: '初始化数据库'
+      description: '导入业务库脚本，配件库与订单库按仓库说明分开建。'
+      icon: 'tabler:number-2'
+    - title: '依次启动'
+      description: '先起网关与用户服务，再起其余业务服务，Feign 调用依赖注册中心里的实例。'
+      icon: 'tabler:number-3'
+
+faq:
+  tagline: '常见问题'
+  title: '接手前会问的几件事'
+  items:
+    - title: '为什么评论要单独存 MongoDB？'
+      description: '评论是追加型数据、结构灵活且量大，放 MongoDB 不占业务库，也不影响订单与工单的读写。'
+    - title: '演示环境怎么进？'
+      description: '演示站是静态 mock 页，不连真实后端，访问码 itxinfei。'
+    - title: '分布式事务用在哪？'
+      description: '工单完成要扣配件、生成订单，跨多个服务；这类操作走 Seata 保证一致。'
+    - title: '这套适合拿来做什么？'
+      description: '作为汽车服务行业微服务的参考实现：看按业务域怎么切服务、共享模块怎么抽、跨服务一致性怎么保。'
+
+cta:
+  title: '按业务切服务，按复用抽模块'
+  subtitle: 'master 为稳定版。加新业务优先起独立服务，共用能力先看 common 与 feign 里有没有现成的。'

@@ -1,0 +1,38 @@
+site:
+  name: '心飞客管'
+  site: 'https://itxinfei.github.io/itxinfei-crm'
+  base: '/itxinfei-crm'
+  trailingSlash: false
+
+# Default SEO metadata
+metadata:
+  title:
+    default: '心飞客管 · 客户关系管理'
+    template: '%s — 心飞客管'
+  description: '心飞客管：线索、客户、商机、合同、回款与售后工单一条链，公海池回收再分配，业绩看板由业务数据直接生成。'
+  robots:
+    index: true
+    follow: true
+  openGraph:
+    site_name: '心飞客管'
+    images:
+      - url: '~/assets/images/default.png'
+        width: 1200
+        height: 628
+    type: website
+
+i18n:
+  language: zh-CN
+  textDirection: ltr
+
+apps:
+  blog:
+    isEnabled: false
+
+analytics:
+  vendors:
+    googleAnalytics:
+      id: null
+
+ui:
+  theme: 'system'

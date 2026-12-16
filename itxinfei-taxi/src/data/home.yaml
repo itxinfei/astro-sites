@@ -1,0 +1,181 @@
+# ============================================================
+# 首页内容 —— 骨架固定，只换这里的文案与条目
+# ============================================================
+
+hero:
+  badge: 'SPRING CLOUD · EUREKA · JDK 25 · 20 模块'
+  tagline: ''
+  title: '乘客、司机、订单，各自成服务'
+  subtitle: '网约车平台微服务工程：乘客端、司机端、听单与订单、派单、计价、支付、钱包、地图各为独立服务。Eureka 注册、Config 配置、Zuul 网关、Hystrix 熔断、Zipkin 链路追踪。'
+  image:
+    src: '/taxi-architecture.svg'
+    alt: '心飞约车架构：乘客端 / 司机端 / 听单、网关、业务层与能力层服务、治理组件'
+    width: 1200
+    height: 760
+
+stats:
+  - amount: '20'
+    title: '工程模块'
+  - amount: '3'
+    title: '端侧入口'
+  - amount: '12'
+    title: '能力层服务'
+  - amount: '5'
+    title: '治理组件'
+
+sections:
+  - id: position
+    tagline: '定位'
+    title: '业务层与能力层分开'
+    subtitle: '乘客、司机、听单是入口，订单、派单、计价、支付是能力 —— 这样改入口不影响能力，改能力不锁入口。'
+    columns: 3
+    items:
+      - title: '乘客端'
+        description: 'api-passenger：叫车、看司机位置、订单与支付。'
+        icon: 'tabler:user'
+      - title: '司机端'
+        description: 'api-driver：接单、行程中、完单与服务分。'
+        icon: 'tabler:steering-wheel'
+      - title: '司机听单'
+        description: 'api-listen-order：司机上线听单，长连接推送。'
+        icon: 'tabler:headphones'
+      - title: '订单与派单'
+        description: 'service-order 管订单，service-order-dispatch 管派单策略。'
+        icon: 'tabler:route'
+      - title: '计价与钱包'
+        description: 'service-valuation 算价，service-wallet 管余额。'
+        icon: 'tabler:calculator'
+      - title: '地图与短信'
+        description: 'service-map 做路径与位置，service-sms 发通知。'
+        icon: 'tabler:map'
+
+  - id: features
+    tagline: '业务能力'
+    title: '叫车这条链上的每一环'
+    subtitle: '来自 README 的服务拆分表。'
+    columns: 4
+    items:
+      - title: '叫车下单'
+        description: '乘客端提交起点终点，生成订单待派。'
+        icon: 'tabler:map-pin'
+      - title: '派单'
+        description: '按距离与状态选司机，推送听单。'
+        icon: 'tabler:send'
+      - title: '行程中'
+        description: '位置上报与轨迹记录，地图服务参与。'
+        icon: 'tabler:route-2'
+      - title: '计价'
+        description: '按时长、里程与规则算价，支持预估与实结。'
+        icon: 'tabler:receipt-2'
+      - title: '支付'
+        description: 'service-payment 对接支付渠道，钱包抵扣。'
+        icon: 'tabler:credit-card'
+      - title: '短信与验证码'
+        description: '注册登录验证码与行程通知。'
+        icon: 'tabler:message'
+      - title: '车牌识别'
+        description: 'service-plate 做车牌识别（含 OpenCV 模型）。'
+        icon: 'tabler:car'
+      - title: 'APP 更新'
+        description: 'service-app-update 管客户端版本与灰度。'
+        icon: 'tabler:download'
+
+  - id: highlights
+    tagline: '工程实现'
+    title: 'Spring Cloud 全家桶怎么用'
+    subtitle: 'README 明确写到的选型，不写规划。'
+    columns: 4
+    items:
+      - title: 'Eureka 注册'
+        description: '服务注册与发现，按名调用。'
+        icon: 'tabler:cloud-cog'
+      - title: 'Config 配置'
+        description: '配置集中管理，config-client 两种接入方式都给了。'
+        icon: 'tabler:settings'
+      - title: 'Zuul 网关'
+        description: 'itxinfei-taxi-gateway 统一入口与路由。'
+        icon: 'tabler:router'
+      - title: 'Hystrix 熔断'
+        description: '下游异常时快速失败，不拖垮调用链。'
+        icon: 'tabler:shield-bolt'
+      - title: 'Zipkin 链路'
+        description: '跨服务调用耗时可视化，定位慢环节。'
+        icon: 'tabler:activity'
+      - title: '二方库 common'
+        description: 'internal-common 统一放通用、工具、异常与校验。'
+        icon: 'tabler:box'
+      - title: 'JMS 削峰'
+        description: '生产与消费分开，派单与通知走异步。'
+        icon: 'tabler:message-2'
+      - title: '统一基线'
+        description: '根 POM 继承 Spring Boot 4.0.10，JDK 25。'
+        icon: 'tabler:versions'
+
+modules:
+  tagline: '工程结构'
+  title: '二十个模块'
+  subtitle: '入口层、能力层、治理组件与共享库分开。'
+  tree: |
+    itxinfei-taxi
+    ├── api-passenger            乘客端
+    ├── api-driver               司机端
+    ├── api-listen-order         司机听单
+    ├── itxinfei-taxi-gateway    网关
+    ├── itxinfei-taxi-common     共享库
+    ├── service-order            订单
+    ├── service-order-dispatch   派单
+    ├── service-passenger-user   乘客用户
+    ├── service-valuation        计价
+    ├── service-payment          支付
+    ├── service-wallet           钱包
+    ├── service-sms              短信
+    ├── service-verification-code 验证码
+    ├── service-map              地图
+    ├── service-plate            车牌识别
+    ├── service-app-update       客户端更新
+    ├── service-jms-produce      消息生产
+    ├── service-jms-consumer     消息消费
+    ├── config-client            配置客户端
+    └── cloud-admin              管理端
+  items:
+    - title: 'service-order / -dispatch'
+      desc: '订单状态机与派单策略分开，改派单不动订单。'
+    - title: 'service-valuation'
+      desc: '计价规则集中，预估与实结共用一套实现。'
+    - title: 'service-plate'
+      desc: '车牌识别模块，含 OpenCV 模型文件，运行时工作目录需为其根目录。'
+    - title: 'itxinfei-taxi-common'
+      desc: '二方库，统一通用工具、异常与校验。'
+  note: '技术栈以 README 与 pom 为准：Spring Boot 4.0.10、JDK 25、Spring Cloud（Eureka / Config / Zuul / Hystrix / Zipkin）、OpenFeign、MyBatis。'
+
+steps:
+  tagline: '运行'
+  title: '三步把约车跑起来'
+  subtitle: '技术栈：JDK 25、Maven 3.9、MySQL 8、Redis、Eureka、Config。'
+  items:
+    - title: '准备治理组件'
+      description: '先起 Eureka 与 Config，服务要靠它们注册与取配置。'
+      icon: 'tabler:number-1'
+    - title: '初始化数据库'
+      description: '导入订单、乘客、司机、钱包、计价规则等库表。'
+      icon: 'tabler:number-2'
+    - title: '按序启动服务'
+      description: '先 gateway，再能力层服务，最后起三个 api 端。'
+      icon: 'tabler:number-3'
+
+faq:
+  tagline: '常见问题'
+  title: '接手前会问的几件事'
+  items:
+    - title: '车牌识别为什么单独成模块？'
+      description: '它带 OpenCV 模型文件（约 71 MB），独立成服务避免拖累主工程；运行时工作目录必须是 service-plate 根目录，模型路径是相对写死的。'
+    - title: '演示环境怎么进？'
+      description: '演示站是静态 mock 页，不连真实后端；运营后台与乘客端各一个入口，访问码 itxinfei。'
+    - title: '地图与支付能直接用吗？'
+      description: '地图与支付需要各自的第三方账号与密钥，仓库不含可用凭据。'
+    - title: '这套为什么还在用 Zuul 与 Eureka？'
+      description: '是早期 Spring Cloud 体系的完整样例，便于对照学习；新项目建议换 Gateway 与 Nacos，本仓按冻结基线维持 Boot 4.0.10 + JDK 25。'
+
+cta:
+  title: '入口轻，能力稳'
+  subtitle: 'master 为稳定版。改派单只看 dispatch，改计价只看 valuation，两者互不牵连。'

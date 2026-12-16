@@ -1,0 +1,38 @@
+site:
+  name: '心飞课堂'
+  site: 'https://itxinfei.github.io/itxinfei-edu-course'
+  base: '/itxinfei-edu-course'
+  trailingSlash: false
+
+# Default SEO metadata
+metadata:
+  title:
+    default: '心飞课堂 · B2C 在线教育'
+    template: '%s — 心飞课堂'
+  description: '心飞课堂：12 个微服务加网关的在线教育全栈项目，课程点播走阿里云 OSS/VOD，Canal 订阅 binlog 做数据同步。'
+  robots:
+    index: true
+    follow: true
+  openGraph:
+    site_name: '心飞课堂'
+    images:
+      - url: '~/assets/images/default.png'
+        width: 1200
+        height: 628
+    type: website
+
+i18n:
+  language: zh-CN
+  textDirection: ltr
+
+apps:
+  blog:
+    isEnabled: false
+
+analytics:
+  vendors:
+    googleAnalytics:
+      id: null
+
+ui:
+  theme: 'system'

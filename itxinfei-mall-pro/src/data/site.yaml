@@ -1,0 +1,61 @@
+# ============================================================
+# 项目级配置 —— 换一个项目，只改这个文件 + home.yaml
+# ============================================================
+
+brand:
+  name: '心飞商城'
+  full: '一站式电商平台'
+  glyph: 'MALL'
+  accentLight: '192 38 211'
+  accentDark: '240 171 252'
+
+repos:
+  gitee: 'https://gitee.com/itxinfei/itxinfei-mall-pro'
+  github: 'https://github.com/itxinfei/itxinfei-mall-pro'
+  upstream: ''
+  upstreamName: ''
+
+demos:
+  subtitle: '两个平台同一套构建产物；演示站先登录，访问码 itxinfei。'
+  platforms:
+    - name: 'Cloudflare Pages'
+      short: 'Cloudflare'
+      base: 'https://itxinfei-mall-pro.pages.dev'
+      note: '国内访问稳定，演示请优先点这里'
+      icon: 'tabler:cloud'
+      recommended: true
+    - name: 'GitHub Pages'
+      short: 'GitHub'
+      base: 'https://itxinfei.github.io/itxinfei-mall-pro'
+      note: '国内网络常打不开，作为海外备用入口'
+      icon: 'tabler:brand-github'
+  ends:
+    - name: '运营后台'
+      page: '平台侧'
+      desc: '成交额、商品与订单、超时与售后。'
+      path: '/demo/admin/'
+      note: '演示数据由前端 mock 应答，不连真实后端；访问码 itxinfei。'
+      cta: '打开'
+    - name: '用户端'
+      page: '移动端'
+      desc: '浏览商品、下单、物流与售后。'
+      path: '/demo/app/'
+      note: '演示数据由前端 mock 应答，不连真实后端；访问码 itxinfei。'
+      cta: '打开'
+    - name: '商家后台'
+      page: '商家侧'
+      desc: '店铺销售额、商品库存、待发货订单。'
+      path: '/demo/merchant/'
+      note: '演示数据由前端 mock 应答，不连真实后端；访问码 itxinfei。'
+      cta: '打开'
+
+contact:
+  author: '心飞为你飞・itxinfei'
+  email: 'itxinfei@gmail.com'
+  qq: '747011882'
+  qqGroup: '661543188'
+  note: '来信请说明来意 —— 项目问题、使用反馈或合作。'
+
+footerNote:
+  - text: '一站式电商平台 · 心飞系列'
+    href: '/'

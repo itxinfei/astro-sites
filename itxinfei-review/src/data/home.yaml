@@ -1,0 +1,154 @@
+# ============================================================
+# 首页内容 —— 骨架固定，只换这里的文案与条目
+# ============================================================
+
+hero:
+  badge: 'SPRING BOOT 4.0.10 · JDK 25 · REDIS 实战'
+  tagline: ''
+  title: '一套业务，六种 Redis 用法'
+  subtitle: '商户点评与探店平台，单体应用：短信登录共享会话、缓存穿透击穿雪崩三套处理、优惠券秒杀 Lua 原子扣减、Redis GEO 附近商户、点赞榜与签到、UV 去重。'
+  image:
+    src: '/review-architecture.svg'
+    alt: '心飞点评架构：客户端与后台、单体服务、Redis 多场景、MySQL'
+    width: 1200
+    height: 760
+
+stats:
+  - amount: '6'
+    title: 'Redis 场景'
+  - amount: '5'
+    title: '功能模块'
+  - amount: '1'
+    title: '单体应用'
+  - amount: '8081'
+    title: '服务端口'
+
+sections:
+  - id: position
+    tagline: '定位'
+    title: '不是业务系统，是 Redis 落地样板'
+    subtitle: '同一个应用里把 Redis 的六类典型场景摆在一起，控制器与模块一一对应，方便对照学习。'
+    columns: 3
+    items:
+      - title: '共享登录态'
+        description: '短信登录的 session 存 Redis，token 作键，拦截器统一校验。'
+        icon: 'tabler:key'
+      - title: '缓存三件套'
+        description: '穿透用布隆过滤思路、击穿用逻辑过期加互斥锁重建、雪崩做随机过期。'
+        icon: 'tabler:shield-bolt'
+      - title: '秒杀扣减'
+        description: 'Lua 脚本原子扣库存 + 分布式锁 + 异步下单，避免超卖。'
+        icon: 'tabler:bolt'
+      - title: '附近商户'
+        description: 'Redis GEO 按经纬度做距离检索与范围查询。'
+        icon: 'tabler:map-2'
+      - title: '点赞排行'
+        description: 'List 存实时点赞，SortedSet 做点赞榜。'
+        icon: 'tabler:heart'
+      - title: '签到与 UV'
+        description: 'BitMap 记签到，HyperLogLog 做 UV 去重。'
+        icon: 'tabler:calendar-check'
+
+  - id: features
+    tagline: '功能模块'
+    title: '六个业务模块'
+    subtitle: '来自 README 的功能模块表。'
+    columns: 3
+    items:
+      - title: '短信登录'
+        description: '验证码登录，登录态回落 Redis，服务无状态。'
+        icon: 'tabler:message'
+      - title: '商户查询'
+        description: '商户列表与详情，带缓存治理策略。'
+        icon: 'tabler:building-store'
+      - title: '优惠券秒杀'
+        description: '限时券抢购，库存原子扣减 + 异步落单。'
+        icon: 'tabler:ticket'
+      - title: '探店笔记'
+        description: '发布与浏览笔记，带点赞与排行。'
+        icon: 'tabler:notebook'
+      - title: '关注与好友'
+        description: '关注关系与关注流。'
+        icon: 'tabler:users'
+      - title: '签到'
+        description: '按用户按天签到，BitMap 存状态。'
+        icon: 'tabler:calendar-check'
+
+  - id: highlights
+    tagline: '工程实现'
+    title: '单体工程的取舍'
+    subtitle: '不拆微服务，是为了让 Redis 的用法在一处看清。'
+    columns: 3
+    items:
+      - title: '单体结构'
+        description: '一个 Spring Boot 应用，模块按业务分包，控制器对应页面。'
+        icon: 'tabler:box'
+      - title: 'MyBatis-Plus'
+        description: '持久层用 MyBatis-Plus，实体别名包 com.itxinfei.review.entity。'
+        icon: 'tabler:database'
+      - title: 'Lettuce 连接池'
+        description: 'Redis 单机 6379，max-active 10，够教学与演示。'
+        icon: 'tabler:plug'
+      - title: '拦截器鉴权'
+        description: '登录态校验在拦截器里统一做，业务代码不重复判。'
+        icon: 'tabler:shield-lock'
+      - title: '统一基线'
+        description: '根 POM 继承 Spring Boot 4.0.10，JDK 25。'
+        icon: 'tabler:versions'
+      - title: '单库建表脚本'
+        description: '库名 hmdp，脚本在 src/main/resources/db/hmdp.sql。'
+        icon: 'tabler:database'
+
+modules:
+  tagline: '工程结构'
+  title: '单体应用，按业务分包'
+  subtitle: '没有多模块，源码按 controller / service / mapper 组织。'
+  tree: |
+    itxinfei-review
+    ├── src/main/java/com/itxinfei/review
+    │   ├── controller      登录、商户、优惠券、笔记、签到
+    │   ├── service         业务与缓存策略
+    │   ├── mapper          MyBatis-Plus 持久层
+    │   └── entity          实体（别名包 com.itxinfei.review.entity）
+    └── src/main/resources
+        └── db/hmdp.sql     库表与初始数据
+  items:
+    - title: 'controller 层'
+      desc: '一模块一控制器，与前端页面一一对应。'
+    - title: 'service 层'
+      desc: '缓存策略、秒杀逻辑、签到与排行榜都在这一层。'
+    - title: 'db/hmdp.sql'
+      desc: '建库脚本，含商户、优惠券、笔记、用户等表与初始数据。'
+  note: '技术栈以 README 与 pom 为准：Spring Boot 4.0.10、JDK 25、MySQL（库名 hmdp）、Redis（Lettuce）、MyBatis-Plus，服务端口 8081。'
+
+steps:
+  tagline: '运行'
+  title: '三步把点评跑起来'
+  subtitle: '技术栈：JDK 25、Maven 3.9、MySQL 8、Redis。'
+  items:
+    - title: '准备存储'
+      description: '起 MySQL 与 Redis（6379），Redis 必备，否则登录态与秒杀都不工作。'
+      icon: 'tabler:number-1'
+    - title: '初始化数据库'
+      description: '执行 db/hmdp.sql 建库建表，并导入初始商户与优惠券数据。'
+      icon: 'tabler:number-2'
+    - title: '启动应用'
+      description: 'mvn spring-boot:run 后访问 8081，客户端与后台共用一套接口。'
+      icon: 'tabler:number-3'
+
+faq:
+  tagline: '常见问题'
+  title: '接手前会问的几件事'
+  items:
+    - title: '为什么不拆微服务？'
+      description: '这个项目的目标是把 Redis 六类用法在一个应用里看清；拆成微服务反而增加干扰。'
+    - title: '演示环境怎么进？'
+      description: '演示站是静态 mock 页，不连真实后端；管理端与客户端各一个入口，访问码 itxinfei。'
+    - title: '秒杀怎么保证不超卖？'
+      description: 'Lua 脚本在 Redis 里原子扣减库存，配分布式锁与异步下单，三层防住超卖与击穿。'
+    - title: '缓存三件套具体怎么做？'
+      description: '穿透用布隆过滤思路拦不存在的键，击穿用逻辑过期加互斥锁重建，雪崩给过期时间加随机抖动。'
+
+cta:
+  title: 'Redis 的六种用法，一处看完'
+  subtitle: 'master 为稳定版。改缓存策略先看 service 层的对应实现，别在 controller 里加。'

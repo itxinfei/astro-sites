@@ -20,11 +20,11 @@ license: 'Apache-2.0'
 # 在线演示：两个平台各部署一份，首屏直接给两个平台的按钮。
 # base 不带尾斜杠，path 以 / 开头、以 / 结尾。
 demos:
-  subtitle: '两个平台同一套构建产物；演示站先登录，账号 admin、密码 123456。'
+  subtitle: '两个平台各部署 3 个页面，内容一致；后台管单据与主数据，PDA 扫码作业，看板看库容与时效。'
   platforms:
     - name: 'Cloudflare Pages'
       short: 'Cloudflare'
-      base: 'https://itxinfei-wms.pages.dev/itxinfei-wms'
+      base: 'https://itxinfei-wms.pages.dev'
       note: '国内访问稳定，演示请优先点这里'
       icon: 'tabler:cloud'
       recommended: true
@@ -46,7 +46,12 @@ demos:
       path: '/demo/pda/'
       cta: '进 PDA 演示'
       note: '演示数据固定，不写入；先登录再进任务台。'
-
+    - name: '库存看板'
+      page: 'Vue 3'
+      desc: '在库 SKU、库容占用、待上架与待拣货；库区超 85% 与超时拣货直接标红。'
+      path: '/demo/screen/'
+      cta: '看库存看板'
+      note: '适合仓内投屏，宽屏浏览更清楚。'
 # 页脚联系块（全系列统一四行）
 contact:
   author: 'Itxinfei（心飞系列）'

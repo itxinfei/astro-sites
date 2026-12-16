@@ -1,0 +1,148 @@
+# ============================================================
+# 首页内容 —— 骨架固定，只换这里的文案与条目
+# ============================================================
+
+hero:
+  badge: 'SPRING BOOT 4.0.10 · JDK 25 · CONSUL'
+  tagline: ''
+  title: '充值下单，一条链路'
+  subtitle: '话费充值后端脚手架：充值服务端与渠道对接分开，定时对账与补单交给独立调度服务，服务发现走 Spring Cloud Consul，前台页面单独成模块。'
+  image:
+    src: '/recharge-architecture.svg'
+    alt: '心飞充值架构：用户端与后台、充值服务端、调度服务、Consul、数据层'
+    width: 1200
+    height: 760
+
+stats:
+  - amount: '5'
+    title: '工程模块'
+  - amount: '2'
+    title: '交付端口'
+  - amount: '3'
+    title: '调度三件'
+  - amount: '56085'
+    title: '服务端口'
+
+sections:
+  - id: position
+    tagline: '定位'
+    title: '把充值做成可接的底座'
+    subtitle: '充值业务本身不复杂，难在下单与渠道对接的耦合、对账补单的人工成本 —— 这套按这两点拆。'
+    columns: 4
+    items:
+      - title: '充值下单'
+        description: '选运营商、输号码、选面额，生成充值订单。'
+        icon: 'tabler:phone'
+      - title: '渠道对接'
+        description: '服务端与充值对接分模块，跨服务用 Feign 解耦。'
+        icon: 'tabler:plug-connected'
+      - title: '定时对账'
+        description: '独立调度服务统一排任务，对账与补单不必人工盯。'
+        icon: 'tabler:clock'
+      - title: '前台页面'
+        description: 'itxinfei-recharge-web 独立，不跟后端混在一个工程。'
+        icon: 'tabler:device-mobile'
+
+  - id: features
+    tagline: '业务能力'
+    title: '五个模块各管一段'
+    subtitle: '来自 README 的模块表。'
+    columns: 3
+    items:
+      - title: '充值服务端'
+        description: 'server 模块承接下单与渠道回调，端口 56085，上下文 /itxinfei-recharge。'
+        icon: 'tabler:server'
+      - title: '调度服务'
+        description: 'schedule-service 统一编排任务，schedule-job 执行，schedule-feign 提供客户端。'
+        icon: 'tabler:calendar-repeat'
+      - title: '公共能力'
+        description: 'common 模块放统一返回、异常与常量。'
+        icon: 'tabler:box'
+      - title: '用户端'
+        description: 'H5 演示页走完选择到下单的链路。'
+        icon: 'tabler:device-mobile'
+      - title: '后台管理'
+        description: '订单、渠道、对账与补单集中在后台。'
+        icon: 'tabler:layout-dashboard'
+      - title: '对账与补单'
+        description: '调度任务比对渠道与本地流水，差异可补。'
+        icon: 'tabler:file-search'
+
+  - id: highlights
+    tagline: '工程实现'
+    title: '拆分的三个决定'
+    subtitle: '对应模块与依赖，不写没落地的。'
+    columns: 3
+    items:
+      - title: 'Consul 服务发现'
+        description: '用 Spring Cloud Consul 统一注册发现，不用额外维护一套。'
+        icon: 'tabler:cloud-cog'
+      - title: 'Feign 解耦'
+        description: '调度通过 Feign 客户端调充值服务端，两边独立演进。'
+        icon: 'tabler:arrows-exchange'
+      - title: '独立调度'
+        description: '调度服务与任务执行分开，任务配置与执行互不绑死。'
+        icon: 'tabler:clock-play'
+      - title: 'MyBatis-Plus'
+        description: '持久层用 MyBatis-Plus，简单 CRUD 不手写。'
+        icon: 'tabler:database'
+      - title: 'Redis 缓存'
+        description: '热点配置与频控走 Redis。'
+        icon: 'tabler:bolt'
+      - title: '统一基线'
+        description: '根 POM 已升到 Spring Boot 4.0.10 + JDK 25。'
+        icon: 'tabler:versions'
+
+modules:
+  tagline: '工程结构'
+  title: '五个模块'
+  subtitle: '各模块独立 pom，按需单独构建。'
+  tree: |
+    itxinfei-recharge
+    ├── itxinfei-recharge-server           充值服务端（56085）
+    ├── itxinfei-recharge-schedule-service 调度服务
+    ├── itxinfei-recharge-schedule-job     调度任务执行
+    ├── itxinfei-recharge-schedule-feign   调度 Feign 客户端
+    └── itxinfei-recharge-common           公共能力
+  items:
+    - title: 'itxinfei-recharge-server'
+      desc: '下单接口与渠道回调入口，上下文 /itxinfei-recharge。'
+    - title: 'itxinfei-recharge-schedule-service'
+      desc: '任务编排与触发，对账与补单的调度方。'
+    - title: 'itxinfei-recharge-schedule-job'
+      desc: '任务具体执行体，与调度方分离。'
+    - title: 'itxinfei-recharge-schedule-feign'
+      desc: '调度侧调用充值服务端的客户端定义。'
+  note: '技术栈以根 pom 实测为准：Spring Boot 4.0.10、JDK 25、Spring Cloud Consul、OpenFeign、MyBatis-Plus、MySQL、Redis。README 技术栈表仍写 JDK 8 / Boot 2.1.3，是升级前的旧记录，待同步。'
+
+steps:
+  tagline: '运行'
+  title: '三步把充值跑起来'
+  subtitle: '技术栈：JDK 25、Maven 3.9、MySQL 8、Redis、Consul。'
+  items:
+    - title: '准备中间件'
+      description: '起 MySQL、Redis 与 Consul；Consul 先于服务启动。'
+      icon: 'tabler:number-1'
+    - title: '初始化数据库'
+      description: '导入充值订单、渠道配置与对账相关库表。'
+      icon: 'tabler:number-2'
+    - title: '启动服务'
+      description: '先起 server，再起 schedule-service 与 schedule-job。'
+      icon: 'tabler:number-3'
+
+faq:
+  tagline: '常见问题'
+  title: '接手前会问的几件事'
+  items:
+    - title: 'README 写 JDK 8 / Boot 2.1.3，到底哪个对？'
+      description: '以根 pom 为准：已升级到 Spring Boot 4.0.10 + JDK 25。README 的技术栈表是升级前记录，属待同步项。'
+    - title: '演示环境怎么进？'
+      description: '演示站是静态 mock 页，不连真实后端，访问码 itxinfei；后台与用户端各一个入口。'
+    - title: '真实充值渠道能接吗？'
+      description: '渠道对接在独立模块里，需要自己的渠道账号与签名规则；仓库不含可用凭据。'
+    - title: '对账任务怎么加？'
+      description: '在 schedule-job 里加任务实现，由 schedule-service 编排触发，不必改充值主链路。'
+
+cta:
+  title: '下单与渠道解耦，对账不必人工'
+  subtitle: 'master 为稳定版。接新渠道先动对接模块，加对账任务只碰 schedule-job。'

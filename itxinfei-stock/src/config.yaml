@@ -1,0 +1,38 @@
+site:
+  name: '心飞智投'
+  site: 'https://itxinfei.github.io/itxinfei-stock'
+  base: '/itxinfei-stock'
+  trailingSlash: false
+
+# Default SEO metadata
+metadata:
+  title:
+    default: '心飞智投 · 金融交易平台'
+    template: '%s — 心飞智投'
+  description: '心飞智投：对标 MT4/MT5 的金融交易平台工程，覆盖外汇、贵金属、期货、股票的注册开户、行情订阅、下单撤单与撮合，遵循 FIX 协议。'
+  robots:
+    index: true
+    follow: true
+  openGraph:
+    site_name: '心飞智投'
+    images:
+      - url: '~/assets/images/default.png'
+        width: 1200
+        height: 628
+    type: website
+
+i18n:
+  language: zh-CN
+  textDirection: ltr
+
+apps:
+  blog:
+    isEnabled: false
+
+analytics:
+  vendors:
+    googleAnalytics:
+      id: null
+
+ui:
+  theme: 'system'

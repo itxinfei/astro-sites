@@ -1,0 +1,38 @@
+site:
+  name: '心飞点评'
+  site: 'https://itxinfei.github.io/itxinfei-review'
+  base: '/itxinfei-review'
+  trailingSlash: false
+
+# Default SEO metadata
+metadata:
+  title:
+    default: '心飞点评 · 商户点评与探店'
+    template: '%s — 心飞点评'
+  description: '心飞点评：商户点评与探店平台，单体 Spring Boot 应用，用一套业务覆盖 Redis 的共享登录态、缓存治理、优惠券秒杀、地理检索、签到与排行榜。'
+  robots:
+    index: true
+    follow: true
+  openGraph:
+    site_name: '心飞点评'
+    images:
+      - url: '~/assets/images/default.png'
+        width: 1200
+        height: 628
+    type: website
+
+i18n:
+  language: zh-CN
+  textDirection: ltr
+
+apps:
+  blog:
+    isEnabled: false
+
+analytics:
+  vendors:
+    googleAnalytics:
+      id: null
+
+ui:
+  theme: 'system'

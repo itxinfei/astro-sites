@@ -1,0 +1,155 @@
+# ============================================================
+# 首页内容 —— 骨架固定，只换这里的文案与条目
+# ============================================================
+
+hero:
+  badge: 'SPRING BOOT 4.0.10 · JDK 25'
+  tagline: ''
+  title: '投保到理赔，一个平台走完'
+  subtitle: '专业互联网保险平台：产品购买、投保、保单管理、在线理赔一条链，风控与定价交给规则引擎，加密、鉴权、消息、支付、字典抽成通用基础服务。'
+  image:
+    src: '/insurance-architecture.svg'
+    alt: '心飞保险分层架构：接入层、网关、业务服务、规则引擎、基础服务与数据层'
+    width: 1200
+    height: 760
+
+stats:
+  - amount: '12'
+    title: '工程模块'
+  - amount: '4'
+    title: '业务环节'
+  - amount: '5'
+    title: '通用基础服务'
+  - amount: '1'
+    title: '规则引擎'
+
+sections:
+  - id: position
+    tagline: '定位'
+    title: '四个业务环节，一条链路'
+    subtitle: '保险业务的核心是把投保、保单、理赔串起来，中间还要能算清风险与费率 —— 这套按这个链条切模块。'
+    columns: 4
+    items:
+      - title: '产品购买'
+        description: '产品陈列与投保入口，按规则引擎给出的方案匹配。'
+        icon: 'tabler:shopping-bag'
+      - title: '投保'
+        description: '填写投保信息、核保、生成保单，状态可查。'
+        icon: 'tabler:file-pencil'
+      - title: '保单管理'
+        description: '保单查询、变更、续保与到期提醒。'
+        icon: 'tabler:file-certificate'
+      - title: '在线理赔'
+        description: '提交理赔材料、跟踪处理进度、结果回写。'
+        icon: 'tabler:first-aid-kit'
+
+  - id: features
+    tagline: '业务能力'
+    title: '规则引擎与交易各自独立'
+    subtitle: '来自 README 的模块清单与行业背景说明。'
+    columns: 3
+    items:
+      - title: '规则引擎'
+        description: 'bolee-rule 承载风控与定价规则，改规则不必改业务代码。'
+        icon: 'tabler:binary-tree'
+      - title: '交易'
+        description: 'bolee-trade 管投保支付与退款，支付渠道适配在外层。'
+        icon: 'tabler:credit-card'
+      - title: '积分'
+        description: 'bolee-points 记录与结算用户积分，属独立能力。'
+        icon: 'tabler:coin'
+      - title: '短信'
+        description: 'bolee-sms 统一短信通道，投保与理赔通知复用。'
+        icon: 'tabler:message'
+      - title: '文件与字典'
+        description: 'bolee-file 管影像材料，bolee-dict 管枚举字典。'
+        icon: 'tabler:folder'
+      - title: '定时任务'
+        description: 'bolee-task 跑保单到期、对账等周期任务。'
+        icon: 'tabler:clock'
+
+  - id: highlights
+    tagline: '工程实现'
+    title: '拆分与治理的取舍'
+    subtitle: '对应仓库实际的模块与依赖。'
+    columns: 4
+    items:
+      - title: '网关统一入口'
+        description: 'bolee-gateway 承载路由与鉴权，外部只认一个口。'
+        icon: 'tabler:router'
+      - title: '安全独立'
+        description: 'bolee-security 抽离认证鉴权，业务服务不重复写。'
+        icon: 'tabler:shield-lock'
+      - title: '框架层'
+        description: 'bolee-framework 管 Web、异常、日志等横切能力。'
+        icon: 'tabler:layers-intersect'
+      - title: 'HTTP 客户端封装'
+        description: 'bolee-apache-httpclient 统一外部渠道调用。'
+        icon: 'tabler:plug-connected'
+      - title: 'Nacos 注册配置'
+        description: '服务注册发现与配置集中管理。'
+        icon: 'tabler:cloud-cog'
+      - title: '统一基线'
+        description: '根 POM 继承 Spring Boot 4.0.10，JDK 25。'
+        icon: 'tabler:versions'
+
+modules:
+  tagline: '工程结构'
+  title: '十二个模块，业务与基础分开'
+  subtitle: 'insurance 与 trade 是业务，rule 是决策，其余是通用能力。'
+  tree: |
+    itxinfei-insurance
+    ├── bolee-insurance                保险核心业务
+    ├── bolee-trade                    交易（支付与退款）
+    ├── bolee-rule                     规则引擎
+    ├── bolee-points                   积分
+    ├── bolee-gateway                  网关
+    ├── bolee-security                 认证鉴权
+    ├── bolee-framework                框架层
+    ├── bolee-sms                      短信
+    ├── bolee-task                     定时任务
+    ├── bolee-file                     文件（影像材料）
+    ├── bolee-dict                     数据字典
+    └── bolee-apache-httpclient        外部渠道调用
+  items:
+    - title: 'bolee-insurance'
+      desc: '产品、投保、保单、理赔的核心业务实现。'
+    - title: 'bolee-rule'
+      desc: '风控与定价规则集中在这里，规则可配置。'
+    - title: 'bolee-trade'
+      desc: '投保支付、退保退款与支付渠道适配。'
+    - title: '五个通用基础服务'
+      desc: 'security / sms / task / file / dict，每个业务服务直接复用。'
+  note: '技术栈以根 pom 与 README 为准：Spring Boot 4.0.10、JDK 25、Nacos、Gateway、Maven 多模块。'
+
+steps:
+  tagline: '运行'
+  title: '三步把平台跑起来'
+  subtitle: '技术栈：JDK 25、Maven 3.9、MySQL 8、Redis、Nacos。'
+  items:
+    - title: '准备中间件'
+      description: '起 MySQL、Redis 与 Nacos，注册中心先于服务。'
+      icon: 'tabler:number-1'
+    - title: '初始化数据库'
+      description: '导入产品、保单、理赔、规则相关库表。'
+      icon: 'tabler:number-2'
+    - title: '启动服务'
+      description: '先起 gateway 与 security，再起 insurance 与 trade。'
+      icon: 'tabler:number-3'
+
+faq:
+  tagline: '常见问题'
+  title: '接手前会问的几件事'
+  items:
+    - title: '规则引擎能改什么？'
+      description: '风控判断条件与定价因子是配置项，改规则不必动业务代码；规则内容在 bolee-rule 模块里维护。'
+    - title: '演示环境怎么进？'
+      description: '演示站是静态 mock 页，不连真实后端，访问码 itxinfei。'
+    - title: '真实支付能跑吗？'
+      description: '交易模块有支付渠道适配，但仓库不含可用商户凭据，需要接自己的渠道账号。'
+    - title: '这套适合拿来做什么？'
+      description: '作为互联网保险平台的分层样板：看四段业务怎么落模块、规则引擎怎么与业务解耦、通用能力怎么抽。'
+
+cta:
+  title: '业务四段，能力共用'
+  subtitle: 'master 为稳定版。加险种先动 insurance，改风控先动 rule。'

@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" width="1200" height="760" role="img" aria-label="XINFEI LINUX OPS 分层架构">
+  <rect width="1200" height="760" rx="20" fill="#14161A"/>
+  <g>
+    <text x="48" y="72" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="15" fill="#D6D3D1" letter-spacing="3">XINFEI LINUX OPS</text>
+    <text x="232" y="72" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="15" fill="#6B7280">资料库 · 五套课程 · 四阶段</text>
+    <line x1="48" y1="92" x2="1152" y2="92" stroke="#2A2F38" stroke-width="1"/>
+  </g>
+  <g>
+    <rect x="48" y="116" width="752" height="96" rx="12" fill="#1B1F26" stroke="#2C3139"/>
+    <text x="76" y="158" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="13" fill="#D6D3D1" letter-spacing="2">初级阶段</text>
+    <text x="76" y="188" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="19" fill="#F3F4F6">操作系统 · 命令行 · Shell · 用户与组 · 软件包 · 服务管理</text>
+  </g>
+  <g>
+    <rect x="48" y="228" width="752" height="96" rx="12" fill="#1B1F26" stroke="#2C3139"/>
+    <text x="76" y="270" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="13" fill="#D6D3D1" letter-spacing="2">中级阶段</text>
+    <text x="76" y="300" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="19" fill="#F3F4F6">TCP/IP · 网络排障 · iptables · SELinux · SSH · 加固审计</text>
+  </g>
+  <g>
+    <rect x="48" y="340" width="752" height="96" rx="12" fill="#1B1F26" stroke="#2C3139"/>
+    <text x="76" y="382" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="13" fill="#D6D3D1" letter-spacing="2">高级阶段</text>
+    <text x="76" y="412" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="19" fill="#F3F4F6">Nginx/Apache · MySQL/PostgreSQL · 云平台 · KVM · Docker/K8s</text>
+  </g>
+  <g>
+    <rect x="48" y="452" width="752" height="96" rx="12" fill="#1B1F26" stroke="#2C3139"/>
+    <text x="76" y="494" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="13" fill="#D6D3D1" letter-spacing="2">专家阶段</text>
+    <text x="76" y="524" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="19" fill="#F3F4F6">Ansible · CI/CD · Zabbix/Prometheus · ELK · 云原生 · DevOps</text>
+  </g>
+  <g>
+    <rect x="48" y="564" width="752" height="96" rx="12" fill="#1B1F26" stroke="#2C3139"/>
+    <text x="76" y="606" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="13" fill="#D6D3D1" letter-spacing="2">资料层</text>
+    <text x="76" y="636" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="19" fill="#F3F4F6">五套课程体系目录 + linux笔记.md 汇总入口</text>
+  </g>
+  <g>
+    <rect x="828" y="116" width="324" height="164" rx="12" fill="#1B1F26" stroke="#2C3139"/>
+    <text x="856" y="152" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="13" fill="#D6D3D1" letter-spacing="2">取用建议</text>
+    <text x="856" y="184" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="15" fill="#D1D5DB">浅克隆只取文档</text>
+    <text x="856" y="210" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="15" fill="#D1D5DB">按阶段推进</text>
+    <text x="856" y="236" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="15" fill="#D1D5DB">按主题查知识点</text>
+    <text x="856" y="262" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="15" fill="#D1D5DB">完整克隆约 450 MB</text>
+  </g>
+  <g>
+    <rect x="828" y="304" width="324" height="152" rx="12" fill="#1B1F26" stroke="#2C3139"/>
+    <text x="856" y="340" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="13" fill="#D6D3D1" letter-spacing="2">中间件与存储</text>
+    <rect x="856" y="360" width="268" height="38" rx="8" fill="#232830"/>
+    <text x="876" y="385" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="15" fill="#E5E7EB">4 个学习阶段</text>
+    <rect x="856" y="406" width="268" height="38" rx="8" fill="#232830"/>
+    <text x="876" y="431" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="15" fill="#E5E7EB">5 套课程体系</text>
+  </g>
+  <text x="48" y="716" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="13" fill="#6B7280">模块名取自仓库 pom.xml 与 README 工程结构，非示意图臆造。</text>
+</svg>

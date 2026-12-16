@@ -1,0 +1,67 @@
+# ============================================================
+# 项目级配置 —— 换一个项目，只改这个文件 + home.yaml
+# 品牌名 / 主色 / 仓库 / 联系方式 / 演示入口 / SEO 都在这里
+# ============================================================
+
+brand:
+  name: '心飞聚付'
+  full: '聚合支付平台'
+  glyph: 'PAY'
+  # 主色（RGB 三元组，不含 rgb()）。浅色模式压深保证白字 4.5:1 以上。
+  accentLight: '30 64 175'
+  accentDark: '96 165 250'
+
+repos:
+  gitee: 'https://gitee.com/itxinfei/itxinfei-pay'
+  github: 'https://github.com/itxinfei/itxinfei-pay'
+  upstream: ''
+  upstreamName: ''
+
+# 在线演示：两个平台各部署一份，首屏直接给两个平台的按钮。
+# base 不带尾斜杠，path 以 / 开头、以 / 结尾。
+demos:
+  subtitle: '两个平台同一套构建产物；演示站先登录，访问码 itxinfei。'
+  platforms:
+    - name: 'Cloudflare Pages'
+      short: 'Cloudflare'
+      base: 'https://itxinfei-pay.pages.dev'
+      note: '国内访问稳定，演示请优先点这里'
+      icon: 'tabler:cloud'
+      recommended: true
+    - name: 'GitHub Pages'
+      short: 'GitHub'
+      base: 'https://itxinfei.github.io/itxinfei-pay'
+      note: '国内网络常打不开，作为海外备用入口'
+      icon: 'tabler:brand-github'
+  ends:
+    - name: '运营后台'
+      page: 'Vue 3 + Element Plus'
+      desc: '商户审核、交易流水、对账、渠道配置、报表都能点开。'
+      path: '/demo/admin/'
+      note: '演示数据由前端 mock 应答，不连真实后端；访问码 itxinfei。'
+      cta: '打开'
+    - name: '商户门户'
+      page: '商户自助'
+      desc: '收款概览、退款处理、对账单下载，商户只看自己的数据。'
+      path: '/demo/merchant/'
+      note: '演示数据由前端 mock 应答，不连真实后端；访问码 itxinfei。'
+      cta: '打开'
+    - name: '收银台（H5）'
+      page: '移动端'
+      desc: '扫码收银、支付结果、退款进度，手机尺寸下演示。'
+      path: '/demo/cashier/'
+      note: '演示数据由前端 mock 应答，不连真实后端；访问码 itxinfei。'
+      cta: '打开'
+
+# 页脚联系块（全系列统一四行）
+contact:
+  author: '心飞为你飞・itxinfei'
+  email: 'itxinfei@gmail.com'
+  qq: '747011882'
+  qqGroup: '661543188'
+  note: '来信请说明来意 —— 项目问题、使用反馈或合作。'
+
+# 页脚次级链接行（用 · 连接）
+footerNote:
+  - text: 'Spring Boot 4.0.10 · JDK 25 维护线'
+    href: '/'

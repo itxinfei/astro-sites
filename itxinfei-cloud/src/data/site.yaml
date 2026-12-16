@@ -4,7 +4,7 @@
 # ============================================================
 
 brand:
-  name: Itxinfei
+  name: 心飞云
   full: 微服务快速开发平台
   glyph: IT
   # 主色（RGB 三元组，不含 rgb()）。浅色模式压深保证白字 4.5:1 以上。
@@ -20,11 +20,11 @@ license: 'Apache-2.0'
 # 在线演示：两个平台各部署一份，首屏直接给两个平台的按钮。
 # base 不带尾斜杠，path 以 / 开头、以 / 结尾。
 demos:
-  subtitle: '两个平台各部署一份，内容一致；同一套构建产物，两个镜像。国内访问优先走 Cloudflare。'
+  subtitle: '两个平台各部署 3 个页面，内容一致；平台侧管服务与实例、租户管自己的应用与配额、值班看监控大屏。'
   platforms:
     - name: 'Cloudflare Pages'
       short: 'Cloudflare'
-      base: 'https://itxinfei-cloud.pages.dev/itxinfei-cloud'
+      base: 'https://itxinfei-cloud.pages.dev'
       note: '国内访问稳定，演示请优先点这里'
       icon: 'tabler:cloud'
       recommended: true
@@ -34,15 +34,27 @@ demos:
       note: '国内网络常打不开，作为海外镜像保留'
       icon: 'tabler:brand-github'
   ends:
-    - name: '后台管理端'
-      page: 'Vue 3 + Element Plus'
-      desc: '登录后进工作台；用户、部门、岗位、字典、参数、日志等页面都能点开。'
-      path: '/demo/admin/#/auth/login'
-      note: '演示数据由前端 mock 应答，不连真实后端；左下角可重置。'
-
+    - name: '平台后台'
+      page: 'Vue 3'
+      desc: '运行服务、实例数、今日调用与平均耗时；服务清单里异常实例与健康检查失败单独标出。'
+      path: '/demo/admin/'
+      note: '登录页已预填；数据为本地假数据。'
+      cta: '进平台后台'
+    - name: '租户控制台'
+      page: 'Vue 3'
+      desc: '以租户身份看自己的应用、调用量、错误率与配额；实例接近上限时直接提示。'
+      path: '/demo/console/'
+      note: '侧栏可切「我的应用 / 资源与配额」。'
+      cta: '进租户控制台'
+    - name: '监控大屏'
+      page: 'Vue 3'
+      desc: 'QPS、成功率、P99 与异常服务；慢服务与超时调用按影响面排序，适合值班投屏。'
+      path: '/demo/screen/'
+      note: '宽屏浏览更清楚。'
+      cta: '看监控大屏'
 # 页脚联系块（全系列统一四行）
 contact:
-  author: 'Itxinfei（心飞系列）'
+  author: '心飞云（心飞系列）'
   email: 'itxinfei@gmail.com'
   qq: '747011882'
   qqGroup: '661543188'

@@ -1,0 +1,48 @@
+# ============================================================
+# 项目级配置 —— 换一个项目，只改这个文件 + home.yaml
+# ============================================================
+
+brand:
+  name: '心飞产品助手'
+  full: '产品经理 AI Skill'
+  glyph: 'PM'
+  accentLight: '4 120 87'
+  accentDark: '110 231 183'
+
+repos:
+  gitee: 'https://gitee.com/itxinfei/itxinfei-pm-skill'
+  github: 'https://github.com/itxinfei/itxinfei-pm-skill'
+  upstream: ''
+  upstreamName: ''
+
+demos:
+  subtitle: '两个平台同一套构建产物；本仓是 AI 技能类产品（产品经理 Skill），只有一个能力演示页，不做多端拆分。访问码 itxinfei。'
+  platforms:
+    - name: 'Cloudflare Pages'
+      short: 'Cloudflare'
+      base: 'https://itxinfei-pm-skill.pages.dev'
+      note: '国内访问稳定，演示请优先点这里'
+      icon: 'tabler:cloud'
+      recommended: true
+    - name: 'GitHub Pages'
+      short: 'GitHub'
+      base: 'https://itxinfei.github.io/itxinfei-pm-skill'
+      note: '国内网络常打不开，作为海外备用入口'
+      icon: 'tabler:brand-github'
+  ends:
+    - name: '能力演示'
+      page: '演示页（静态页面）'
+      desc: '看 76 个模块怎么被问出来、评审怎么打分、产出长什么样。'
+      path: '/demo/'
+      note: 'AI 技能类产品无多端，演示为单页；数据由前端 mock 应答，不连真实后端。'
+      cta: '打开演示'
+contact:
+  author: '心飞为你飞・itxinfei'
+  email: 'itxinfei@gmail.com'
+  qq: '747011882'
+  qqGroup: '661543188'
+  note: '来信请说明来意 —— 项目问题、使用反馈或合作。'
+
+footerNote:
+  - text: '产品经理 AI Skill · 心飞系列'
+    href: '/'

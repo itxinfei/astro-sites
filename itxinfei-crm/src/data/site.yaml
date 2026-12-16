@@ -1,0 +1,61 @@
+# ============================================================
+# 项目级配置 —— 换一个项目，只改这个文件 + home.yaml
+# ============================================================
+
+brand:
+  name: '心飞客管'
+  full: '客户关系管理'
+  glyph: 'CRM'
+  accentLight: '109 40 217'
+  accentDark: '196 181 253'
+
+repos:
+  gitee: 'https://gitee.com/itxinfei/itxinfei-crm'
+  github: 'https://github.com/itxinfei/itxinfei-crm'
+  upstream: ''
+  upstreamName: ''
+
+demos:
+  subtitle: '两个平台同一套构建产物；演示站先登录，访问码 itxinfei。'
+  platforms:
+    - name: 'Cloudflare Pages'
+      short: 'Cloudflare'
+      base: 'https://itxinfei-crm.pages.dev'
+      note: '国内访问稳定，演示请优先点这里'
+      icon: 'tabler:cloud'
+      recommended: true
+    - name: 'GitHub Pages'
+      short: 'GitHub'
+      base: 'https://itxinfei.github.io/itxinfei-crm'
+      note: '国内网络常打不开，作为海外备用入口'
+      icon: 'tabler:brand-github'
+  ends:
+    - name: '运营后台'
+      page: 'Vue 3 + Element Plus'
+      desc: '工作台、客户分配、团队业绩与权限。'
+      path: '/demo/admin/'
+      note: '演示数据由前端 mock 应答，不连真实后端；访问码 itxinfei。'
+      cta: '打开'
+    - name: '销售工作台'
+      page: '销售视角'
+      desc: '个人看板、商机漏斗、今日待办，按销售角色看数据。'
+      path: '/demo/sales/'
+      note: '演示数据由前端 mock 应答，不连真实后端；访问码 itxinfei。'
+      cta: '打开'
+    - name: '客户经理 App'
+      page: '移动端'
+      desc: '手机跟进客户、记跟进、看合同与回款。'
+      path: '/demo/mobile/'
+      note: '演示数据由前端 mock 应答，不连真实后端；访问码 itxinfei。'
+      cta: '打开'
+
+contact:
+  author: '心飞为你飞・itxinfei'
+  email: 'itxinfei@gmail.com'
+  qq: '747011882'
+  qqGroup: '661543188'
+  note: '来信请说明来意 —— 项目问题、使用反馈或合作。'
+
+footerNote:
+  - text: 'Spring Boot 4.0.10 · JDK 25 维护线'
+    href: '/'

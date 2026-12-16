@@ -1,0 +1,38 @@
+site:
+  name: '心飞商城'
+  site: 'https://itxinfei.github.io/itxinfei-mall-pro'
+  base: '/itxinfei-mall-pro'
+  trailingSlash: false
+
+# Default SEO metadata
+metadata:
+  title:
+    default: '心飞商城 · 一站式电商平台'
+    template: '%s — 心飞商城'
+  description: '心飞商城：商品、订单、支付、会员、库存、优惠券全流程微服务化，网关统一入口，Redis 缓存，消息队列异步，分布式事务保障一致性。'
+  robots:
+    index: true
+    follow: true
+  openGraph:
+    site_name: '心飞商城'
+    images:
+      - url: '~/assets/images/default.png'
+        width: 1200
+        height: 628
+    type: website
+
+i18n:
+  language: zh-CN
+  textDirection: ltr
+
+apps:
+  blog:
+    isEnabled: false
+
+analytics:
+  vendors:
+    googleAnalytics:
+      id: null
+
+ui:
+  theme: 'system'

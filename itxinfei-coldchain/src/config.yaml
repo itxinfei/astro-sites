@@ -1,0 +1,38 @@
+site:
+  name: '心飞冷链'
+  site: 'https://itxinfei.github.io/itxinfei-coldchain'
+  base: '/itxinfei-coldchain'
+  trailingSlash: false
+
+# Default SEO metadata
+metadata:
+  title:
+    default: '心飞冷链 · 冷链温控监测'
+    template: '%s — 心飞冷链'
+  description: '心飞冷链：生鲜与医药仓储运输的温湿度监控，Netty 收设备报文，Flink 做实时处理，指标阈值配置化，预警自动发。'
+  robots:
+    index: true
+    follow: true
+  openGraph:
+    site_name: '心飞冷链'
+    images:
+      - url: '~/assets/images/default.png'
+        width: 1200
+        height: 628
+    type: website
+
+i18n:
+  language: zh-CN
+  textDirection: ltr
+
+apps:
+  blog:
+    isEnabled: false
+
+analytics:
+  vendors:
+    googleAnalytics:
+      id: null
+
+ui:
+  theme: 'system'

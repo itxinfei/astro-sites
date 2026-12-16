@@ -1,0 +1,141 @@
+# ============================================================
+# 首页内容 —— 骨架固定，只换这里的文案与条目
+# ============================================================
+
+hero:
+  badge: 'SPRING BOOT 4.0.10 · JDK 25'
+  tagline: ''
+  title: '租房全流程，两端各管一段'
+  subtitle: '移动端把找房、看房预约、租约管理收进一条链路；后台管公寓房源、租赁与用户。前后端分离，接口定义与库表设计随仓库一起给出。'
+  image:
+    src: '/apartment-architecture.svg'
+    alt: '心飞公寓架构示意：移动端与后台两端口，服务与数据分层'
+    width: 1200
+    height: 760
+
+stats:
+  - amount: '3'
+    title: '工程模块'
+  - amount: '4'
+    title: '移动端功能'
+  - amount: '3'
+    title: '后台能力'
+  - amount: '2'
+    title: '交付端口'
+
+sections:
+  - id: position
+    tagline: '定位'
+    title: '找房、看房、签约，一条链路'
+    subtitle: '公寓租赁的业务本就不长，难点在两端分工与数据一致 —— 这套把两端职责切开，各自只做自己那段。'
+    columns: 4
+    items:
+      - title: '房源检索'
+        description: '按地理位置、租金范围、支付方式等条件筛房源，结果直接进详情。'
+        icon: 'tabler:search'
+      - title: '看房预约'
+        description: '选定合适时间预约实地看房，预约记录跟着房源走。'
+        icon: 'tabler:calendar-event'
+      - title: '租约管理'
+        description: '查看租约合同，提交终止或延长申请，状态跟着后台处理推进。'
+        icon: 'tabler:file-certificate'
+      - title: '后台运营'
+        description: '房源、租赁、用户三块在后台统一管理，管理动作回写同一条数据。'
+        icon: 'tabler:layout-dashboard'
+
+  - id: features
+    tagline: '业务能力'
+    title: '六件事已经落在代码里'
+    subtitle: '来自 README 的移动端模块与后台模块清单，只写已经实现的。'
+    columns: 3
+    items:
+      - title: '多维房源检索'
+        description: '地理、租金、支付方式组合筛选，替代逐个翻列表。'
+        icon: 'tabler:filter'
+      - title: '预约时间管理'
+        description: '用户选时间、后台看预约，避免电话来回确认。'
+        icon: 'tabler:clock-hour-4'
+      - title: '租约全周期'
+        description: '签约、查看合同、终止与延长都在租约模块里走完。'
+        icon: 'tabler:repeat'
+      - title: '浏览历史'
+        description: '记录看过的房源，方便回头比较再做决定。'
+        icon: 'tabler:history'
+      - title: '公寓房源管理'
+        description: '后台维护公寓与房源信息，是移动端检索的数据源。'
+        icon: 'tabler:building'
+      - title: '用户与租赁管理'
+        description: '后台看用户、管租赁订单，与前台申请对齐。'
+        icon: 'tabler:users'
+
+  - id: highlights
+    tagline: '工程实现'
+    title: '结构上做了什么取舍'
+    subtitle: '对应仓库实际的三个模块与随仓文档。'
+    columns: 3
+    items:
+      - title: '前后端分离'
+        description: '移动端与后台各自独立，接口契约先行，改一端不牵动另一端。'
+        icon: 'tabler:arrows-split'
+      - title: 'model 层抽离'
+        description: '实体与 DTO 单独成模块，两端与业务层共用同一套对象定义。'
+        icon: 'tabler:box'
+      - title: '接口与库表文档'
+        description: '后台与移动端的接口定义、库表设计随仓库给出，不必口头约定。'
+        icon: 'tabler:file-text'
+      - title: '统一基线'
+        description: '根 POM 继承 Spring Boot 4.0.10，JDK 25，MyBatis-Plus 3.5.18.1。'
+        icon: 'tabler:versions'
+      - title: 'Maven 多模块'
+        description: 'common / model / web 三层，改动范围清楚。'
+        icon: 'tabler:stack-2'
+
+modules:
+  tagline: '工程结构'
+  title: '三个模块，一条依赖线'
+  subtitle: 'common 放公共能力，model 放对象定义，web 承载后台与接口。'
+  tree: |
+    itxinfei-apartment
+    ├── itxinfei-apartment-common        公共工具、常量、返回结构
+    ├── itxinfei-apartment-model         实体与 DTO 定义
+    └── itxinfei-apartment-web           后台接口与业务实现
+  items:
+    - title: 'itxinfei-apartment-common'
+      desc: '工具类、通用常量与统一返回结构，被 model 与 web 共同依赖。'
+    - title: 'itxinfei-apartment-model'
+      desc: '房源、租赁、用户等实体与传输对象，两端共用同一套定义。'
+    - title: 'itxinfei-apartment-web'
+      desc: '后台管理与移动端接口的实现所在，业务逻辑集中在这一层。'
+  note: '技术栈以根 pom 实测为准：Spring Boot 4.0.10、JDK 25、MyBatis-Plus 3.5.18.1、Maven 多模块。'
+
+steps:
+  tagline: '运行'
+  title: '三步把服务跑起来'
+  subtitle: '技术栈：JDK 25、Maven 3.9、MySQL 8。'
+  items:
+    - title: '准备环境'
+      description: '装 JDK 25 与 Maven，准备一个 MySQL 8 实例。'
+      icon: 'tabler:number-1'
+    - title: '初始化数据库'
+      description: '按仓库文档导入库表脚本，房源与租赁表必建。'
+      icon: 'tabler:number-2'
+    - title: '启动模块'
+      description: 'mvn clean package 后启动 web 模块，后台接口即刻可用。'
+      icon: 'tabler:number-3'
+
+faq:
+  tagline: '常见问题'
+  title: '接手前会问的几件事'
+  items:
+    - title: '移动端是原生 App 还是 H5？'
+      description: 'README 只描述移动端业务功能，没有绑定具体技术栈；接口层与后台是同一套。演示站为纯前端 mock，用来展示交互与数据形态。'
+    - title: '演示环境怎么进？'
+      description: '演示站是静态 mock 页，不连真实后端，访问码 itxinfei。'
+    - title: '技术栈版本？'
+      description: '根 pom 实测 Spring Boot 4.0.10 + JDK 25 + MyBatis-Plus 3.5.18.1，随全仓基线一起升级。'
+    - title: '这套适合拿来做什么？'
+      description: '作为前后端分离的公寓租赁系统样板：看两端怎么分工、接口与库表怎么定，再按自己的业务改。'
+
+cta:
+  title: '两端各管一段，数据只存一份'
+  subtitle: 'master 为稳定版。房源、租赁、用户三块都在 web 模块里，加字段先改 model。'

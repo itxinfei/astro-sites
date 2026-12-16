@@ -14,11 +14,11 @@ repos:
 license: 'Apache-2.0'
 
 demos:
-  subtitle: '两个平台各部署 2 个页面，内容一致；后台按真实界面 1:1 还原，假数据全部跑在浏览器里，账号已预填，点登录直接进坐席工作台。'
+  subtitle: '两个平台各部署 3 个页面，内容一致；平台侧看话务、坐席接话、值班看大屏，三端都点得进去，数据全在浏览器里。'
   platforms:
     - name: 'Cloudflare Pages'
       short: 'Cloudflare'
-      base: 'https://itxinfei-callcenter.pages.dev/itxinfei-callcenter'
+      base: 'https://itxinfei-callcenter.pages.dev'
       note: '国内访问稳定，演示请优先点这里'
       icon: 'tabler:cloud'
       recommended: true
@@ -28,19 +28,24 @@ demos:
       note: '国内网络常打不开，作为海外备用入口'
       icon: 'tabler:brand-github'
   ends:
-    - name: '管理端'
+    - name: '运营后台'
       page: 'Vue 3'
-      desc: '登录后进坐席工作台：队列与技能组、IVR 编排、排班与状态监控、录音回放与质检打分。'
+      desc: '今日话务量、接通率、平均通话与排队超时；排队超时自动告警，坐席与技能组状态每行都有。'
       path: '/demo/admin/'
-      note: '账号已预填，点登录即可；数据为浏览器内假数据。'
-      cta: '进管理端'
-    - name: 'H5 软电话'
+      note: '登录页已预填；数据为本地假数据。'
+      cta: '进运营后台'
+    - name: '坐席工作台'
       page: 'WebRTC'
-      desc: '接听挂断、保持转接、客户资料弹屏与通话小结，浏览器直连不用装软电话。'
-      path: '/demo/admin/softphone.html'
-      cta: '开软电话'
-      note: '按手机宽度渲染；切设备不影响队列与话单。'
-
+      desc: '当前通话计时、客户尾号与历史工单；话术提示按节点走，通话记录可回看。'
+      path: '/demo/agent/'
+      note: '按坐席视角渲染，只显示本人话单。'
+      cta: '进坐席工作台'
+    - name: '话务大屏'
+      page: 'Vue 3'
+      desc: '在线通话、排队、放弃率与坐下人数实时刷新；队列明细按等待时长排序，超时队列单独标红。'
+      path: '/demo/screen/'
+      note: '适合投屏，宽屏浏览更清楚。'
+      cta: '看话务大屏'
 contact:
   author: 'Itxinfei（心飞系列）'
   email: 'itxinfei@gmail.com'

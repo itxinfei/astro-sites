@@ -1,0 +1,38 @@
+site:
+  name: 心飞聚付
+  site: 'https://itxinfei.github.io/itxinfei-pay'
+  base: '/itxinfei-pay'
+  trailingSlash: false
+
+# Default SEO metadata
+metadata:
+  title:
+    default: 心飞聚付 · 聚合支付平台
+    template: '%s — 心飞聚付'
+  description: '心飞聚付：Spring Boot 4.0.10 + JDK 25 的聚合支付平台，线上聚合收银台、线下扫码、商户 SaaS 与分润对账跑在同一套微服务里。'
+  robots:
+    index: true
+    follow: true
+  openGraph:
+    site_name: 心飞聚付
+    images:
+      - url: '~/assets/images/default.png'
+        width: 1200
+        height: 628
+    type: website
+
+i18n:
+  language: zh-CN
+  textDirection: ltr
+
+apps:
+  blog:
+    isEnabled: false
+
+analytics:
+  vendors:
+    googleAnalytics:
+      id: null
+
+ui:
+  theme: 'system'

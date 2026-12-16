@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" width="1200" height="760" role="img" aria-label="XINFEI WORKFLOW 分层架构">
+  <rect width="1200" height="760" rx="20" fill="#14161A"/>
+  <g>
+    <text x="48" y="72" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="15" fill="#A5B4FC" letter-spacing="3">XINFEI WORKFLOW</text>
+    <text x="220" y="72" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="15" fill="#6B7280">ACTIVITI 7 · LOWCODE · JDK 25</text>
+    <line x1="48" y1="92" x2="1152" y2="92" stroke="#2A2F38" stroke-width="1"/>
+  </g>
+  <g>
+    <rect x="48" y="116" width="752" height="96" rx="12" fill="#1B1F26" stroke="#2C3139"/>
+    <text x="76" y="158" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="13" fill="#A5B4FC" letter-spacing="2">设计层</text>
+    <text x="76" y="188" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="19" fill="#F3F4F6">流程图设计器 · 低代码表单设计器</text>
+  </g>
+  <g>
+    <rect x="48" y="228" width="752" height="96" rx="12" fill="#1B1F26" stroke="#2C3139"/>
+    <text x="76" y="270" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="13" fill="#A5B4FC" letter-spacing="2">引擎层</text>
+    <text x="76" y="300" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="19" fill="#F3F4F6">Activiti7　流程定义 / 实例 / 任务</text>
+  </g>
+  <g>
+    <rect x="48" y="340" width="752" height="96" rx="12" fill="#1B1F26" stroke="#2C3139"/>
+    <text x="76" y="382" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="13" fill="#A5B4FC" letter-spacing="2">办理层</text>
+    <text x="76" y="412" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="19" fill="#F3F4F6">22 个办理功能范例（待办 / 加签 / 抄送 / 驳回）</text>
+  </g>
+  <g>
+    <rect x="48" y="452" width="752" height="96" rx="12" fill="#1B1F26" stroke="#2C3139"/>
+    <text x="76" y="494" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="13" fill="#A5B4FC" letter-spacing="2">视图层</text>
+    <text x="76" y="524" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="19" fill="#F3F4F6">开发版 · 业务横版 · 业务竖版 · 状态图</text>
+  </g>
+  <g>
+    <rect x="48" y="564" width="752" height="96" rx="12" fill="#1B1F26" stroke="#2C3139"/>
+    <text x="76" y="606" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="13" fill="#A5B4FC" letter-spacing="2">数据层</text>
+    <text x="76" y="636" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="19" fill="#F3F4F6">MySQL（引擎与业务表）· Redis</text>
+  </g>
+  <g>
+    <rect x="828" y="116" width="324" height="164" rx="12" fill="#1B1F26" stroke="#2C3139"/>
+    <text x="856" y="152" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="13" fill="#A5B4FC" letter-spacing="2">关键点</text>
+    <text x="856" y="184" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="15" fill="#D1D5DB">流程可视化设计</text>
+    <text x="856" y="210" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="15" fill="#D1D5DB">表单拖拽生成</text>
+    <text x="856" y="236" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="15" fill="#D1D5DB">改流程不发版</text>
+    <text x="856" y="262" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="15" fill="#D1D5DB">22 个办理范例</text>
+  </g>
+  <g>
+    <rect x="828" y="304" width="324" height="152" rx="12" fill="#1B1F26" stroke="#2C3139"/>
+    <text x="856" y="340" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="13" fill="#A5B4FC" letter-spacing="2">中间件与存储</text>
+    <rect x="856" y="360" width="268" height="38" rx="8" fill="#232830"/>
+    <text x="876" y="385" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="15" fill="#E5E7EB">22 个办理功能</text>
+    <rect x="856" y="406" width="268" height="38" rx="8" fill="#232830"/>
+    <text x="876" y="431" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="15" fill="#E5E7EB">3 种流程图模式</text>
+  </g>
+  <text x="48" y="716" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="13" fill="#6B7280">模块名取自仓库 pom.xml 与 README 工程结构，非示意图臆造。</text>
+</svg>

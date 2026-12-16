@@ -1,0 +1,38 @@
+site:
+  name: '心飞短信'
+  site: 'https://itxinfei.github.io/itxinfei-sms'
+  base: '/itxinfei-sms'
+  trailingSlash: false
+
+# Default SEO metadata
+metadata:
+  title:
+    default: '心飞短信 · 短信统一管理平台'
+    template: '%s — 心飞短信'
+  description: '心飞短信：企业级短信统一管理平台，业务方接一次 SDK 或 API，通道配置、模板、发送记录与统计集中管理，通道异常自动切换。'
+  robots:
+    index: true
+    follow: true
+  openGraph:
+    site_name: '心飞短信'
+    images:
+      - url: '~/assets/images/default.png'
+        width: 1200
+        height: 628
+    type: website
+
+i18n:
+  language: zh-CN
+  textDirection: ltr
+
+apps:
+  blog:
+    isEnabled: false
+
+analytics:
+  vendors:
+    googleAnalytics:
+      id: null
+
+ui:
+  theme: 'system'

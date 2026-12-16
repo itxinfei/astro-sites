@@ -1,0 +1,38 @@
+site:
+  name: '心飞保险'
+  site: 'https://itxinfei.github.io/itxinfei-insurance'
+  base: '/itxinfei-insurance'
+  trailingSlash: false
+
+# Default SEO metadata
+metadata:
+  title:
+    default: '心飞保险 · 互联网保险平台'
+    template: '%s — 心飞保险'
+  description: '心飞保险：产品购买、投保、保单管理与在线理赔一条链，风控与定价交给规则引擎，加密、鉴权、消息、支付、字典抽成通用基础服务。'
+  robots:
+    index: true
+    follow: true
+  openGraph:
+    site_name: '心飞保险'
+    images:
+      - url: '~/assets/images/default.png'
+        width: 1200
+        height: 628
+    type: website
+
+i18n:
+  language: zh-CN
+  textDirection: ltr
+
+apps:
+  blog:
+    isEnabled: false
+
+analytics:
+  vendors:
+    googleAnalytics:
+      id: null
+
+ui:
+  theme: 'system'

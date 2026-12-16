@@ -1,0 +1,38 @@
+site:
+  name: '心飞运维'
+  site: 'https://itxinfei.github.io/itxinfei-linux-ops'
+  base: '/itxinfei-linux-ops'
+  trailingSlash: false
+
+# Default SEO metadata
+metadata:
+  title:
+    default: '心飞运维 · Linux 运维资料库'
+    template: '%s — 心飞运维'
+  description: '心飞运维：按初级、中级、高级、专家四阶段整理的 Linux 云计算与运维资料库，五套课程体系分类归档，浅克隆即可只取文档。'
+  robots:
+    index: true
+    follow: true
+  openGraph:
+    site_name: '心飞运维'
+    images:
+      - url: '~/assets/images/default.png'
+        width: 1200
+        height: 628
+    type: website
+
+i18n:
+  language: zh-CN
+  textDirection: ltr
+
+apps:
+  blog:
+    isEnabled: false
+
+analytics:
+  vendors:
+    googleAnalytics:
+      id: null
+
+ui:
+  theme: 'system'

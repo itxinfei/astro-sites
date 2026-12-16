@@ -1,0 +1,150 @@
+# ============================================================
+# 首页内容 —— 骨架固定，只换这里的文案与条目
+# ============================================================
+
+hero:
+  badge: 'SPRING BOOT 4.0.10 · JDK 25 · 六端一体'
+  tagline: ''
+  title: '售货柜运营，六端分工'
+  subtitle: '2.0 把单一后台拆成运营后台、合作商后台、运营 APP、运维 APP、用户小程序与设备端。订单进 Elasticsearch，定时任务交给 XXL-JOB 分片调度，设备通信走 EMQ，对象存储用 MinIO 自建。'
+  image:
+    src: '/smartcabinet-architecture.svg'
+    alt: '心飞货柜架构：六端入口、服务模块、调度与中间件、数据层'
+    width: 1200
+    height: 760
+
+stats:
+  - amount: '6'
+    title: '业务端口'
+  - amount: '3'
+    title: '工程模块'
+  - amount: '4'
+    title: '中间件'
+  - amount: '1'
+    title: '设备监控对接'
+
+sections:
+  - id: position
+    tagline: '定位'
+    title: '设备、点位、订单一条链'
+    subtitle: '设备数与点位规模上去后，单一后台撑不住 —— 这套按使用角色切端，按能力切服务。'
+    columns: 3
+    items:
+      - title: '运营管理后台'
+        description: '平台方使用：设备、点位、商品、策略、工单与订单。'
+        icon: 'tabler:layout-dashboard'
+      - title: '合作商后台'
+        description: '点位主查看自己点位的销售数据与分成。'
+        icon: 'tabler:building-store'
+      - title: '运营 APP'
+        description: '运营人员处理运营工单，如补货、调价。'
+        icon: 'tabler:device-mobile'
+      - title: '运维 APP'
+        description: '运维人员处理设备故障工单。'
+        icon: 'tabler:tool'
+      - title: '用户小程序'
+        description: 'C 端扫码开门、选商品、下单支付。'
+        icon: 'tabler:brand-wechat'
+      - title: '设备端'
+        description: '封装售货机侧逻辑，与平台对接。'
+        icon: 'tabler:cpu'
+
+  - id: features
+    tagline: '业务能力'
+    title: '六块业务怎么落'
+    subtitle: '来自 README 的系统背景说明。'
+    columns: 3
+    items:
+      - title: '设备管理'
+        description: '设备、点位、设备类型与状态维护。'
+        icon: 'tabler:devices'
+      - title: '商品与库存'
+        description: '商品、分类、区域与货道库存。'
+        icon: 'tabler:package'
+      - title: '订单与支付'
+        description: '下单、支付回调、退款与对账。'
+        icon: 'tabler:receipt'
+      - title: '工单体系'
+        description: '运营工单与运维工单分开流转。'
+        icon: 'tabler:clipboard-list'
+      - title: '合作商分成'
+        description: '按点位结算分成，合作商后台可查。'
+        icon: 'tabler:percentage'
+      - title: '策略配置'
+        description: '补货策略、价格策略与合作商策略。'
+        icon: 'tabler:adjustments'
+
+  - id: highlights
+    tagline: '工程实现'
+    title: '四个中间件各解决一个问题'
+    subtitle: 'README 明确写到的选型，不写规划。'
+    columns: 4
+    items:
+      - title: 'XXL-JOB 分片调度'
+        description: '大量售货机定时任务，Spring Task 扛不住，改分布式集群分片。'
+        icon: 'tabler:clock-play'
+      - title: 'Elasticsearch 存订单'
+        description: '订单量大、完成后不再变更，检索走 ES 比 MySQL 快得多。'
+        icon: 'tabler:search'
+      - title: 'EMQ 消息中台'
+        description: '设备通信与微服务通知统一走 MQTT 消息服务。'
+        icon: 'tabler:message-2'
+      - title: 'MinIO 自建存储'
+        description: '图片等对象存储自建，不依赖付费 OSS。'
+        icon: 'tabler:cloud-upload'
+      - title: '设备监控外接'
+        description: '监控部分抽离，用心飞物控对接，货柜侧不重复造。'
+        icon: 'tabler:activity'
+      - title: '统一基线'
+        description: '根 POM 继承 Spring Boot 4.0.10，JDK 25。'
+        icon: 'tabler:versions'
+
+modules:
+  tagline: '工程结构'
+  title: '三个模块'
+  subtitle: 'client 是设备端，service 是平台服务，common 是共享能力。'
+  tree: |
+    itxinfei-smartcabinet
+    ├── itxinfei-cabinet-service   平台服务（六端共用的后端）
+    ├── itxinfei-cabinet-client    设备端逻辑封装
+    └── itxinfei-cabinet-common    公共能力
+  items:
+    - title: 'itxinfei-cabinet-service'
+      desc: '运营后台、合作商后台、两个 APP 与小程序共用这一套服务。'
+    - title: 'itxinfei-cabinet-client'
+      desc: '封装售货机的开门、出货、状态上报逻辑。'
+    - title: 'itxinfei-cabinet-common'
+      desc: '统一返回、异常、常量与工具。'
+  note: '技术栈以 README 与 pom 为准：Spring Boot 4.0.10、JDK 25、XXL-JOB、Elasticsearch、EMQ、MinIO、MySQL、Redis。前端工程在 itxinfei-cabinet-admin-ui 目录内。'
+
+steps:
+  tagline: '运行'
+  title: '三步把平台跑起来'
+  subtitle: '技术栈：JDK 25、Maven 3.9、MySQL 8、Redis、ES、EMQ、MinIO、XXL-JOB。'
+  items:
+    - title: '准备中间件'
+      description: '起 MySQL、Redis、Elasticsearch、EMQ、MinIO 与 XXL-JOB 调度中心。'
+      icon: 'tabler:number-1'
+    - title: '初始化数据'
+      description: '导入设备、点位、商品、字典与工单类型等基础表。'
+      icon: 'tabler:number-2'
+    - title: '启动服务与前端'
+      description: '启动 service，再进 itxinfei-cabinet-admin-ui 起前端（默认 8081）。'
+      icon: 'tabler:number-3'
+
+faq:
+  tagline: '常见问题'
+  title: '接手前会问的几件事'
+  items:
+    - title: '订单为什么放 ES？'
+      description: '订单写入量大、完成态不再变更，用 ES 承载检索比 MySQL 更合适；状态流转仍在业务库里走。'
+    - title: '演示环境怎么进？'
+      description: '演示站是静态 mock 页，不连真实后端；运营后台与用户端各一个入口，访问码 itxinfei。'
+    - title: '设备监控在哪？'
+      description: '2.0 把设备监控抽离，接心飞物控（itxinfei-iot），货柜侧只做对接。'
+    - title: '前端怎么起？'
+      description: '前端并入本仓 itxinfei-cabinet-admin-ui 目录，需先 cd 进去再 npm 启动，默认端口 8081。'
+
+cta:
+  title: '按角色切端，按能力切服务'
+  subtitle: 'master 为稳定版。加新端先想清楚是哪个角色，加能力看 service 的分包边界。'

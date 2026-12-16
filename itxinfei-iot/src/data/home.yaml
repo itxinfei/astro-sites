@@ -1,0 +1,129 @@
+# ============================================================
+# 首页内容 —— 骨架固定，只换这里的文案与条目
+# ============================================================
+
+hero:
+  badge: 'SPRING BOOT 4.0.10 · JDK 25 · INFLUXDB'
+  tagline: ''
+  title: '只做设备监控，不掺业务'
+  subtitle: '物联网设备监控中台：接收设备报文、按主题与字段解析指标、对比告警级别并通过 Webhook 透传，采集 GPS 定位，提供自定义看板。指标时序数据进 InfluxDB，关系库只存预制基础数据。'
+  image:
+    src: '/iot-architecture.svg'
+    alt: '心飞物控架构：设备报文、解析与告警、InfluxDB 时序存储、看板'
+    width: 1200
+    height: 760
+
+stats:
+  - amount: '2'
+    title: '工程模块'
+  - amount: '4'
+    title: '核心能力'
+  - amount: '2'
+    title: '存储分工'
+  - amount: '1'
+    title: '对外协议'
+
+sections:
+  - id: position
+    tagline: '定位'
+    title: '一个只做监控的中台'
+    subtitle: '很多 IoT 项目把设备监控和业务揉在一起，改业务就得碰采集。这套刻意只做监控层，业务系统用 Webhook 接告警即可。'
+    columns: 4
+    items:
+      - title: '报文采集'
+        description: '接收设备上报消息，按预定义主题与字段过滤条件解析出指标。'
+        icon: 'tabler:download'
+      - title: '告警监控'
+        description: '与告警级别比对，触发时通过 Webhook 推给其他系统。'
+        icon: 'tabler:alert-triangle'
+      - title: 'GPS 定位'
+        description: '采集设备定位信息，提供位置查询能力。'
+        icon: 'tabler:map-pin'
+      - title: '数据看板'
+        description: '自定义可视化看板，指标曲线与告警分布都能看。'
+        icon: 'tabler:layout-dashboard'
+
+  - id: features
+    tagline: '业务能力'
+    title: '四件事，各自负责'
+    subtitle: '来自 README 的核心功能清单。'
+    columns: 4
+    items:
+      - title: '指标解析'
+        description: '主题 + 字段过滤条件确定要收哪些指标，避免全量入库。'
+        icon: 'tabler:filter-code'
+      - title: '级别比对'
+        description: '每类指标配告警级别，超限立刻触发。'
+        icon: 'tabler:stairs-up'
+      - title: 'Webhook 透传'
+        description: '告警推给外部系统，监控中台不承担通知渠道。'
+        icon: 'tabler:webhook'
+      - title: '位置查询'
+        description: '按设备查最近上报的 GPS 坐标。'
+        icon: 'tabler:current-location'
+
+  - id: highlights
+    tagline: '工程实现'
+    title: '两个模块怎么分工'
+    subtitle: 'common 放共享能力，server 是运行主体。'
+    columns: 3
+    items:
+      - title: 'InfluxDB 存时序'
+        description: '指标是高频追加数据，专用时序库比关系库省得多。'
+        icon: 'tabler:database'
+      - title: 'MySQL 存基础'
+        description: '设备、主题、告警级别这些预制数据放关系库。'
+        icon: 'tabler:table'
+      - title: '两步存储'
+        description: '写入路径分开，查询也分开，互不拖累。'
+        icon: 'tabler:arrows-split'
+      - title: '统一基线'
+        description: '根 POM 继承 Spring Boot 4.0.10，JDK 25。'
+        icon: 'tabler:versions'
+
+modules:
+  tagline: '工程结构'
+  title: '两个模块'
+  subtitle: 'common 共享，server 承载采集、告警与看板接口。'
+  tree: |
+    itxinfei-iot
+    ├── itxinfei-iot-common    共享能力与模型
+    └── itxinfei-iot-server    采集、解析、告警、看板
+  items:
+    - title: 'itxinfei-iot-common'
+      desc: '报文模型、主题与字段定义、公共工具。'
+    - title: 'itxinfei-iot-server'
+      desc: '设备接入、指标解析、告警比对、GPS 与看板接口都在这里。'
+  note: '技术栈以根 pom 与 README 为准：Spring Boot 4.0.10、JDK 25、InfluxDB（时序）、MySQL（基础数据）。'
+
+steps:
+  tagline: '运行'
+  title: '三步把监控跑起来'
+  subtitle: '技术栈：JDK 25、Maven 3.9、MySQL 8、InfluxDB。'
+  items:
+    - title: '准备存储'
+      description: '起 MySQL 与 InfluxDB，InfluxDB 建好指标 measurement。'
+      icon: 'tabler:number-1'
+    - title: '初始化基础数据'
+      description: '导入设备、主题、字段与告警级别配置。'
+      icon: 'tabler:number-2'
+    - title: '启动并接入设备'
+      description: '启动 server，按主题协议上报设备报文，看板即可看到曲线。'
+      icon: 'tabler:number-3'
+
+faq:
+  tagline: '常见问题'
+  title: '接手前会问的几件事'
+  items:
+    - title: '为什么分两个库？'
+      description: '指标是高频时序写入，关系库扛不住；基础配置是低频小表，放关系库便于维护。这是 README 里明确的取舍。'
+    - title: '演示环境怎么进？'
+      description: '演示站是静态 mock 页，不连真实后端，访问码 itxinfei。'
+    - title: '告警怎么接到我的系统？'
+      description: '配置 Webhook 地址即可，监控中台只负责判断与推送，不负责通知渠道。'
+    - title: '没有设备怎么测？'
+      description: '按 README 的主题与字段协议自己发报文，解析逻辑与真实设备一致。'
+
+cta:
+  title: '监控归监控，业务归业务'
+  subtitle: 'master 为稳定版。接新设备类型先加主题与字段配置，再调告警级别。'

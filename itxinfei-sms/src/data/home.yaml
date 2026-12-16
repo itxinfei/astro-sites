@@ -1,0 +1,141 @@
+# ============================================================
+# 首页内容 —— 骨架固定，只换这里的文案与条目
+# ============================================================
+
+hero:
+  badge: 'SPRING BOOT 4.0.10 · JDK 25 · 6 模块'
+  tagline: ''
+  title: '短信接一次，通道统一管'
+  subtitle: '企业级短信统一管理平台：多个业务方接一次 SDK，通道配置、模板、发送记录与统计集中在一处。通道异常自动切换，发送数据统一统计分析。'
+  image:
+    src: '/sms-architecture.svg'
+    alt: '心飞短信架构：业务方接入、SDK 与 API、服务端、通道路由、数据层'
+    width: 1200
+    height: 760
+
+stats:
+  - amount: '6'
+    title: '工程模块'
+  - amount: '3'
+    title: '核心能力'
+  - amount: '2'
+    title: '接入方式'
+  - amount: '1'
+    title: '统一通道池'
+
+sections:
+  - id: position
+    tagline: '定位'
+    title: '短信这件事，只做一次'
+    subtitle: '多个服务各自接短信通道，重复对接、通道挂了不知道、发了多少说不清 —— 这套把三件事收进一个平台。'
+    columns: 3
+    items:
+      - title: '对接简单'
+        description: '业务方接 SDK 或 API 一次，不用自己适配各通道协议。'
+        icon: 'tabler:plug-connected'
+      - title: '通道稳定'
+        description: '多通道路由与自动切换，单个通道异常不影响发送。'
+        icon: 'tabler:route'
+      - title: '统计集中'
+        description: '发送量、成功率、失败原因统一统计，不用各服务拼报表。'
+        icon: 'tabler:chart-bar'
+
+  - id: features
+    tagline: '业务能力'
+    title: '六个模块各管一段'
+    subtitle: '来自 README 与仓库模块清单。'
+    columns: 3
+    items:
+      - title: '短信服务端'
+        description: 'server 是发送入口，接收请求并路由到通道。'
+        icon: 'tabler:server'
+      - title: '管理后台'
+        description: 'manage 管通道、模板、业务方与发送记录。'
+        icon: 'tabler:layout-dashboard'
+      - title: 'SDK'
+        description: 'sdk 模块给业务方直接依赖，省去手写调用。'
+        icon: 'tabler:package'
+      - title: '开放 API'
+        description: 'api 模块定义对外接口契约。'
+        icon: 'tabler:api'
+      - title: '实体层'
+        description: 'entity 放通道、模板、记录等实体。'
+        icon: 'tabler:box'
+      - title: '工具'
+        description: 'tools 放签名、加密等辅助能力。'
+        icon: 'tabler:tool'
+
+  - id: highlights
+    tagline: '工程实现'
+    title: '平台侧的几个决定'
+    subtitle: '对应实际模块与依赖。'
+    columns: 3
+    items:
+      - title: '通道抽象'
+        description: '不同通道实现同一套接口，换通道不改调用方。'
+        icon: 'tabler:arrows-split'
+      - title: '业务方隔离'
+        description: '每个业务方独立配置与限额，互不影响。'
+        icon: 'tabler:users'
+      - title: '模板管理'
+        description: '模板审核状态与变量占位统一管理。'
+        icon: 'tabler:template'
+      - title: '发送留痕'
+        description: '每次发送与回调都落库，出问题可追。'
+        icon: 'tabler:history'
+      - title: '统一基线'
+        description: '根 POM 继承 Spring Boot 4.0.10，JDK 25。'
+        icon: 'tabler:versions'
+
+modules:
+  tagline: '工程结构'
+  title: '六个模块'
+  subtitle: '服务端、后台、SDK、API、实体与工具分开。'
+  tree: |
+    itxinfei-sms
+    ├── itxinfei-sms-server    发送服务端
+    ├── itxinfei-sms-manage    管理后台
+    ├── itxinfei-sms-sdk       业务方 SDK
+    ├── itxinfei-sms-api       对外接口契约
+    ├── itxinfei-sms-entity    实体定义
+    └── itxinfei-sms-tools     签名、加密等工具
+  items:
+    - title: 'itxinfei-sms-server'
+      desc: '接收发送请求，按业务方与通道策略路由。'
+    - title: 'itxinfei-sms-manage'
+      desc: '通道、模板、业务方与记录的管理界面载体。'
+    - title: 'itxinfei-sms-sdk'
+      desc: '业务方依赖这一个包即可发送，不用关心通道协议。'
+  note: '技术栈以根 pom 为准：Spring Boot 4.0.10、JDK 25、Maven 多模块。演示后台账号 admin / 123456。'
+
+steps:
+  tagline: '运行'
+  title: '三步把短信平台跑起来'
+  subtitle: '技术栈：JDK 25、Maven 3.9、MySQL 8、Redis。'
+  items:
+    - title: '准备环境'
+      description: '装 JDK 25 与 Maven，起 MySQL 与 Redis。'
+      icon: 'tabler:number-1'
+    - title: '初始化数据'
+      description: '导入通道、模板与业务方表，配好至少一个真实通道凭据。'
+      icon: 'tabler:number-2'
+    - title: '启动服务'
+      description: '先起 server，再进 manage 后台配通道与模板。'
+      icon: 'tabler:number-3'
+
+faq:
+  tagline: '常见问题'
+  title: '接手前会问的几件事'
+  items:
+    - title: '没有短信通道能跑吗？'
+      description: '服务与后台能启动，发送需要真实通道凭据；仓库不含可用账号，需接自己的短信服务商。'
+    - title: '演示环境怎么进？'
+      description: '演示站是静态 mock 页，不连真实后端；访问码 itxinfei，测试账号 admin / 123456。'
+    - title: '业务方怎么接入？'
+      description: '依赖 sdk 模块，或在后台开通业务方拿 API 凭据，两种方式都在 README 里说明。'
+    - title: '通道故障怎么处理？'
+      description: '平台支持多通道与切换策略，单通道异常时按配置走备用通道，发送记录里能查到走的是哪条。'
+
+cta:
+  title: '短信接一次，剩下交给平台'
+  subtitle: 'master 为稳定版。加通道实现同一套接口，业务方不用改。'

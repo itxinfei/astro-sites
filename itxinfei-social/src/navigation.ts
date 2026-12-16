@@ -44,10 +44,10 @@ export const footerData = {
       ],
     },
     {
-      title: '前端与文档',
+      title: '文档与演示',
       links: [
-        { text: 'jpower-ui（Vue3）', href: 'https://gitee.com/gdzWork/jpower-ui' },
-        { text: '开发手册（看云）', href: 'https://www.kancloud.cn/mr_g/jpower' },
+        { text: '项目说明', href: site.repos.gitee + '#readme' },
+        { text: '在线演示门户', href: getPermalink('/demo/') },
       ],
     },
   ],

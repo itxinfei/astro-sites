@@ -1,0 +1,155 @@
+# ============================================================
+# 首页内容 —— 骨架固定，只换这里的文案与条目
+# ============================================================
+
+hero:
+  badge: 'SPRING CLOUD ALIBABA · JDK 25'
+  tagline: ''
+  title: '课程、讲师、订单与统计'
+  subtitle: 'B2C 在线教育全栈项目，12 个微服务加网关。后台运营用 Vue + Element UI，前台学习端用 Nuxt，视频走阿里云 OSS 与点播，数据变更靠 Canal 订阅 binlog 同步。'
+  image:
+    src: '/edu-course-architecture.svg'
+    alt: '心飞课堂分层架构：后台运营端、前台学习端、微服务、云服务与数据层'
+    width: 1200
+    height: 760
+
+stats:
+  - amount: '12'
+    title: '微服务'
+  - amount: '2'
+    title: '前端端口'
+  - amount: '4'
+    title: '教学域模块'
+  - amount: '3'
+    title: '云服务集成'
+
+sections:
+  - id: position
+    tagline: '定位'
+    title: '把课程从发布送到学员面前'
+    subtitle: '课程发布、点播、讲师中心、订单会员、统计分析与用户中心各自成服务，运营端与学习端各用一套前端。'
+    columns: 4
+    items:
+      - title: '课程中心'
+        description: '后台发布课程与章节，前台展现并播放视频。'
+        icon: 'tabler:book'
+      - title: '讲师中心'
+        description: '讲师资料与课程归属关系独立管理。'
+        icon: 'tabler:user-star'
+      - title: '订单与会员'
+        description: '课程购买走订单服务，会员与用户中心统一身份。'
+        icon: 'tabler:shopping-cart'
+      - title: '统计分析'
+        description: '课程与销售趋势用 ECharts 呈现，数据来自统计服务。'
+        icon: 'tabler:chart-pie'
+
+  - id: features
+    tagline: '业务能力'
+    title: '从发布到学习的四段'
+    subtitle: '来自 README 的教学域四大模块。'
+    columns: 4
+    items:
+      - title: '课程与视频'
+        description: 'edu 服务管课程，vod 服务管上传转码与点播，oss 存素材。'
+        icon: 'tabler:video'
+      - title: '讲师管理'
+        description: '讲师资料与课程关联，后台维护前台展示。'
+        icon: 'tabler:users'
+      - title: '订单与会员'
+        description: '下单、支付回调、会员权益在 order 与 ucenter 里。'
+        icon: 'tabler:receipt'
+      - title: '统计看板'
+        description: 'statistics 按天汇总课程与销售数据。'
+        icon: 'tabler:chart-bar'
+
+  - id: highlights
+    tagline: '工程实现'
+    title: '十二个服务的分工'
+    subtitle: '每个服务一个职责，公共能力沉到 guli-common。'
+    columns: 4
+    items:
+      - title: '网关统一路由'
+        description: 'guli-api-gateway 监听 8222，外部只认一个口。'
+        icon: 'tabler:router'
+      - title: 'Nacos 注册配置'
+        description: 'Spring Cloud Alibaba + Nacos 做注册发现与配置。'
+        icon: 'tabler:cloud-cog'
+      - title: 'Canal 数据同步'
+        description: 'canal-client 订阅 MySQL binlog，课程变更同步到检索侧。'
+        icon: 'tabler:arrows-transfer-down'
+      - title: 'OSS 与 VOD'
+        description: '视频上传、转码、播放都走阿里云托管服务。'
+        icon: 'tabler:cloud-upload'
+      - title: '短信服务'
+        description: 'msm 服务对接短信通道，注册与通知复用。'
+        icon: 'tabler:message'
+      - title: '权限服务'
+        description: 'acl 服务管后台菜单与接口权限。'
+        icon: 'tabler:shield-check'
+      - title: 'POI 批量导入'
+        description: '讲师与课程批量数据用 POI 导入导出。'
+        icon: 'tabler:file-spreadsheet'
+      - title: '前后端分离'
+        description: '管理端 Vue + Element UI，前台 Nuxt，共用后端 API。'
+        icon: 'tabler:devices'
+
+modules:
+  tagline: '工程结构'
+  title: '十二个服务加一个公共模块'
+  subtitle: '教学域四大模块 + 支撑服务，网关在最外层。'
+  tree: |
+    itxinfei-edu-course
+    ├── guli-api-gateway      网关（8222）
+    ├── guli-service-edu      课程
+    ├── guli-service-vod      视频点播
+    ├── guli-service-oss      对象存储
+    ├── guli-service-order    订单
+    ├── guli-service-ucenter  用户中心
+    ├── guli-service-cms      内容管理
+    ├── guli-service-statistics 统计
+    ├── guli-service-msm      短信
+    ├── guli-service-acl      权限
+    ├── guli-canal-client     binlog 同步
+    └── guli-common           公共模块
+  items:
+    - title: 'guli-service-edu'
+      desc: '课程、章节、讲师关联的核心业务。'
+    - title: 'guli-service-vod'
+      desc: '视频上传与点播凭证签发，转码交给阿里云。'
+    - title: 'guli-canal-client'
+      desc: '订阅 binlog，把课程数据变更推到检索侧。'
+    - title: 'guli-common'
+      desc: '统一返回、异常、工具与常量，所有服务共用。'
+  note: '技术栈以 README 与 pom 为准：Spring Boot 4.0.10、JDK 25、Spring Cloud Alibaba、Nacos、MyBatis-Plus 3.5.18.1、MySQL、Redis、阿里云 OSS/VOD、Canal、ECharts、Vue + Element UI、Nuxt。'
+
+steps:
+  tagline: '运行'
+  title: '三步把课堂跑起来'
+  subtitle: '技术栈：JDK 25、Maven 3.9、MySQL 8、Redis、Nacos、Canal。'
+  items:
+    - title: '准备中间件与云账号'
+      description: '起 MySQL、Redis、Nacos；阿里云 OSS 与 VOD 需要自己的 AccessKey。'
+      icon: 'tabler:number-1'
+    - title: '初始化数据库'
+      description: '导入 guli 库脚本，课程、讲师、订单表必建。'
+      icon: 'tabler:number-2'
+    - title: '启动服务'
+      description: '先起网关与 ucenter，再起其余服务；前端分别启动管理端与前台。'
+      icon: 'tabler:number-3'
+
+faq:
+  tagline: '常见问题'
+  title: '接手前会问的几件事'
+  items:
+    - title: '没有阿里云账号能跑吗？'
+      description: '课程、讲师、订单、统计这些不依赖云服务；视频上传与点播需要 OSS/VOD 的 AccessKey，仓库不含可用凭据。'
+    - title: '演示环境怎么进？'
+      description: '演示站是静态 mock 页，不连真实后端，访问码 itxinfei。'
+    - title: 'Canal 解决什么问题？'
+      description: '课程数据在业务库变更后要同步到检索侧做搜索，用 binlog 订阅代替业务代码里手写双写。'
+    - title: '技术栈版本？'
+      description: '根 pom 实测 Spring Boot 4.0.10 + JDK 25 + MyBatis-Plus 3.5.18.1；README 徽章标的是 Java 25 与 Spring Cloud Alibaba。'
+
+cta:
+  title: '发布、点播、统计，各在一处'
+  subtitle: 'master 为稳定版。加课程类型先动 edu 服务，视频链路只在 vod 与 oss。'

@@ -1,0 +1,157 @@
+# ============================================================
+# 首页内容 —— 骨架固定，只换这里的文案与条目
+# ============================================================
+
+hero:
+  badge: 'AI SKILL · 76 模块 · 13 种工具 · 中文'
+  tagline: ''
+  title: '装一次，13 个 AI 工具都能用'
+  subtitle: '产品经理一年里会卡住的地方都在这：接需求、做调研、看竞品、定策略、写文档、对数据、谈增长。给材料它先读再问，产出按六视角评审打分，有一项 0 分直接判不能发。'
+  image:
+    src: '/pm-skill-architecture.svg'
+    alt: '心飞产品助手结构：能力域、模块、评审与产出'
+    width: 1200
+    height: 760
+
+stats:
+  - amount: '76'
+    title: '能力模块'
+  - amount: '13'
+    title: '适配工具'
+  - amount: '6'
+    title: '评审视角'
+  - amount: '7'
+    title: '工作场景'
+
+sections:
+  - id: position
+    tagline: '定位'
+    title: '不是查资料，是给判断'
+    subtitle: '普通 Prompt 库只会罗列模板；这个 skill 先分诊判断你卡在哪，再决定给结论还是给产物。'
+    columns: 4
+    items:
+      - title: '先读再问'
+        description: '手上有材料就直接给，它读完只问没问到的那一两句，不从头盘问。'
+        icon: 'tabler:file-search'
+      - title: '按场景分诊'
+        description: '不知道该用哪个模块就直接说事，它自己判断归哪类。'
+        icon: 'tabler:stethoscope'
+      - title: '产出可评审'
+        description: '六视角评审 + 0-3 分打分，有一项 0 分直接判不能发。'
+        icon: 'tabler:clipboard-check'
+      - title: '跨工具通用'
+        description: '单个 skill 一键装 13 种 AI 工具，不用为每种工具各装一套插件包。'
+        icon: 'tabler:plug-connected'
+
+  - id: features
+    tagline: '工作场景'
+    title: '七类卡点，对应七种打开方式'
+    subtitle: '来自 README 的「从哪开始」对照表。'
+    columns: 3
+    items:
+      - title: '需求体检'
+        description: '老板丢来一句需求，「帮我体检一下，该不该做」——给出判断与理由。'
+        icon: 'tabler:stethoscope'
+      - title: '材料提炼'
+        description: '访谈记录或差评一堆，「抽出机会点，还有我该问没问到的」。'
+        icon: 'tabler:bulb'
+      - title: '竞品拆解'
+        description: '竞品上了新功能，「拆一下，跟不跟给结论」。'
+        icon: 'tabler:binoculars'
+      - title: '文档撰写'
+        description: 'PRD / 路线图 / OKR，「按模板写，写完告诉我够不够发」。'
+        icon: 'tabler:file-text'
+      - title: '方案评审'
+        description: '东西写完了想过一遍，「六个视角评审，只说会出事的地方」。'
+        icon: 'tabler:shield-search'
+      - title: '上线自查'
+        description: '明天上线，「列阻断项和兜底」。'
+        icon: 'tabler:rocket'
+      - title: '数据归因'
+        description: '留存掉了，「按指标树往下查」。'
+        icon: 'tabler:chart-dots'
+      - title: '定价与上市'
+        description: '想涨价、想推上市，「先给判断再给东西」。'
+        icon: 'tabler:tag'
+
+  - id: highlights
+    tagline: '工程实现'
+    title: '一个 skill 的结构'
+    subtitle: '模块、提示词库、工作流与评审标准分开维护。'
+    columns: 4
+    items:
+      - title: '76 个模块'
+        description: '按能力域组织，覆盖产品全周期。'
+        icon: 'tabler:puzzle'
+      - title: '提示词库'
+        description: 'prompt-reference.md 收录可复用的提示词。'
+        icon: 'tabler:message-code'
+      - title: '工作流指南'
+        description: 'workflow-guide.md 说明多步任务怎么串。'
+        icon: 'tabler:route'
+      - title: '评审标准'
+        description: 'score.md 定义六视角与 0-3 分判定。'
+        icon: 'tabler:list-check'
+      - title: '能力清单'
+        description: 'capability.md 是全部模块的总表。'
+        icon: 'tabler:list-details'
+      - title: '工具适配'
+        description: 'tools.md 记录 13 种工具的接入差异。'
+        icon: 'tabler:adjustments'
+
+modules:
+  tagline: '结构'
+  title: '模块与文档怎么组织'
+  subtitle: 'skill 本体加四份关键文档，另有演示页。'
+  tree: |
+    itxinfei-pm-skill
+    ├── SKILL.md               skill 主体（76 模块）
+    ├── docs/capability.md     能力清单
+    ├── docs/prompt-reference.md  提示词库
+    ├── docs/workflow-guide.md 工作流指南
+    ├── docs/score.md          六视角评审与打分
+    ├── docs/tools.md          13 种工具适配说明
+    ├── docs/faq.md            常见问题
+    └── docs/demo/             演示页
+  items:
+    - title: 'SKILL.md'
+      desc: 'skill 的主体定义，76 个模块的触发与执行规则。'
+    - title: 'docs/capability.md'
+      desc: '全部模块的总表，按能力域列清单。'
+    - title: 'docs/score.md'
+      desc: '六视角评审标准与 0-3 分判定规则。'
+    - title: 'docs/demo/'
+      desc: '静态演示页，看模块怎么被问出来、产出长什么样。'
+  note: '本仓不是 Java 工程，是一个 AI Skill；内容以 Markdown 为主，装到支持的 AI 工具里即可使用。'
+
+steps:
+  tagline: '使用'
+  title: '三步装起来'
+  subtitle: '需要一个支持 skill 的 AI 工具。'
+  items:
+    - title: '下载发行版'
+      description: '从 releases 取最新包，或直接克隆仓库。'
+      icon: 'tabler:number-1'
+    - title: '装进工具'
+      description: '按 docs/tools.md 对应你用的工具放到位，安装一次即可。'
+      icon: 'tabler:number-2'
+    - title: '直接说事'
+      description: '不用记模块名，把材料给出来说你要什么，它自己分诊。'
+      icon: 'tabler:number-3'
+
+faq:
+  tagline: '常见问题'
+  title: '接手前会问的几件事'
+  items:
+    - title: '需要 76 个模块全记住吗？'
+      description: '不用。对着 README 的对照表说一句人话即可，模块由 skill 自己匹配。'
+    - title: '演示环境是什么？'
+      description: '静态演示页，用来展示模块触发方式与产出形态，不连后端。'
+    - title: '和普通 Prompt 库的区别？'
+      description: '普通库给模板，这个给判断：先分诊、读材料，产出再按六视角打分，有一项 0 分直接判不能发。'
+    - title: '支持哪些工具？'
+      description: '13 种，具体清单与各自安装差异在 docs/tools.md 里。'
+
+cta:
+  title: '先说事，再谈模块'
+  subtitle: '主分支 master。改能力先看 capability.md，改评审标准先看 score.md。'

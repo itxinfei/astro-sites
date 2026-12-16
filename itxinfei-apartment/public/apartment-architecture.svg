@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" width="1200" height="760" role="img" aria-label="XINFEI APT 分层架构">
+  <rect width="1200" height="760" rx="20" fill="#14161A"/>
+  <g>
+    <text x="48" y="72" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="15" fill="#FB923C" letter-spacing="3">XINFEI APT</text>
+    <text x="163" y="72" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="15" fill="#6B7280">SPRING BOOT 4.0.10 · JDK 25</text>
+    <line x1="48" y1="92" x2="1152" y2="92" stroke="#2A2F38" stroke-width="1"/>
+  </g>
+  <g>
+    <rect x="48" y="116" width="752" height="96" rx="12" fill="#1B1F26" stroke="#2C3139"/>
+    <text x="76" y="158" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="13" fill="#FB923C" letter-spacing="2">接入层</text>
+    <text x="76" y="188" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="19" fill="#F3F4F6">移动端 · 后台管理端</text>
+  </g>
+  <g>
+    <rect x="48" y="228" width="752" height="96" rx="12" fill="#1B1F26" stroke="#2C3139"/>
+    <text x="76" y="270" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="13" fill="#FB923C" letter-spacing="2">应用层</text>
+    <text x="76" y="300" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="19" fill="#F3F4F6">itxinfei-apartment-web　业务与接口</text>
+  </g>
+  <g>
+    <rect x="48" y="340" width="752" height="96" rx="12" fill="#1B1F26" stroke="#2C3139"/>
+    <text x="76" y="382" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="13" fill="#FB923C" letter-spacing="2">支撑层</text>
+    <text x="76" y="412" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="19" fill="#F3F4F6">itxinfei-apartment-model　实体与 DTO</text>
+  </g>
+  <g>
+    <rect x="48" y="452" width="752" height="96" rx="12" fill="#1B1F26" stroke="#2C3139"/>
+    <text x="76" y="494" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="13" fill="#FB923C" letter-spacing="2">公共层</text>
+    <text x="76" y="524" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="19" fill="#F3F4F6">itxinfei-apartment-common　工具与返回结构</text>
+  </g>
+  <g>
+    <rect x="48" y="564" width="752" height="96" rx="12" fill="#1B1F26" stroke="#2C3139"/>
+    <text x="76" y="606" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="13" fill="#FB923C" letter-spacing="2">数据层</text>
+    <text x="76" y="636" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="19" fill="#F3F4F6">MySQL 8　房源 / 租赁 / 用户</text>
+  </g>
+  <g>
+    <rect x="828" y="116" width="324" height="164" rx="12" fill="#1B1F26" stroke="#2C3139"/>
+    <text x="856" y="152" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="13" fill="#FB923C" letter-spacing="2">工程与中间件</text>
+    <text x="856" y="184" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="15" fill="#D1D5DB">Maven 多模块</text>
+    <text x="856" y="210" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="15" fill="#D1D5DB">MyBatis-Plus 3.5.18.1</text>
+    <text x="856" y="236" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="15" fill="#D1D5DB">MySQL 8</text>
+    <text x="856" y="262" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="15" fill="#D1D5DB">接口与库表文档随仓</text>
+  </g>
+  <g>
+    <rect x="828" y="304" width="324" height="152" rx="12" fill="#1B1F26" stroke="#2C3139"/>
+    <text x="856" y="340" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="13" fill="#FB923C" letter-spacing="2">中间件与存储</text>
+    <rect x="856" y="360" width="268" height="38" rx="8" fill="#232830"/>
+    <text x="876" y="385" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="15" fill="#E5E7EB">前后端分离</text>
+    <rect x="856" y="406" width="268" height="38" rx="8" fill="#232830"/>
+    <text x="876" y="431" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="15" fill="#E5E7EB">3 个顶层模块</text>
+  </g>
+  <text x="48" y="716" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="13" fill="#6B7280">模块名取自仓库 pom.xml 与 README 工程结构，非示意图臆造。</text>
+</svg>

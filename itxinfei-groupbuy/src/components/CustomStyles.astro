@@ -1,0 +1,49 @@
+---
+// 品牌色取自 docs/image/logo.png 实测的金色 #EFB74C。
+// 浅色模式主色压深到 #8A5E0B：白字对比度 5.7:1，满足正文 4.5:1。
+// 金色只在暗色模式和图标/强调处出现。
+// 字体改用系统中文栈，不再依赖远程字体下载。
+---
+
+<style is:inline>
+  :root {
+    --aw-font-sans: "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+    --aw-font-serif: "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+    --aw-font-heading: "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+
+    --aw-color-primary: rgb(138 94 11);
+    --aw-color-secondary: rgb(110 74 8);
+    --aw-color-accent: rgb(138 94 11);
+
+    --aw-color-text-heading: rgb(0 0 0);
+    --aw-color-text-default: rgb(16 16 16);
+    --aw-color-text-muted: rgb(16 16 16 / 66%);
+    --aw-color-bg-page: rgb(255 255 255);
+
+    --aw-color-bg-page-dark: rgb(8 9 10);
+
+    ::selection {
+      background-color: rgb(239 183 76 / 40%);
+    }
+  }
+
+  .dark {
+    --aw-font-sans: "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+    --aw-font-serif: "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+    --aw-font-heading: "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+
+    --aw-color-primary: rgb(239 183 76);
+    --aw-color-secondary: rgb(221 166 58);
+    --aw-color-accent: rgb(239 183 76);
+
+    --aw-color-text-heading: rgb(247, 248, 248);
+    --aw-color-text-default: rgb(229 236 246);
+    --aw-color-text-muted: rgb(229 236 246 / 66%);
+    --aw-color-bg-page: rgb(8 9 10);
+
+    ::selection {
+      background-color: rgb(239 183 76 / 35%);
+      color: snow;
+    }
+  }
+</style>

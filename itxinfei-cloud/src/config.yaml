@@ -1,5 +1,5 @@
 site:
-  name: Itxinfei
+  name: 心飞云
   site: 'https://itxinfei-cloud.pages.dev/itxinfei-cloud'
   base: '/itxinfei-cloud'
   trailingSlash: true
@@ -7,14 +7,14 @@ site:
 # Default SEO metadata
 metadata:
   title:
-    default: Itxinfei，微服务快速开发平台
-    template: '%s — Itxinfei'
-  description: 'Itxinfei：基于 Spring Cloud 2025.1.5 + Spring Boot 4.0.10 的微服务快速开发平台，权限、代码生成与多租户开箱即用。'
+    default: 心飞云，微服务快速开发平台
+    template: '%s — 心飞云'
+  description: '心飞云：基于 Spring Cloud 2025.1.5 + Spring Boot 4.0.10 的微服务快速开发平台，权限、代码生成与多租户开箱即用。'
   robots:
     index: true
     follow: true
   openGraph:
-    site_name: Itxinfei
+    site_name: 心飞云
     images:
       - url: '~/assets/images/itxinfei-cloud-og.jpg'
         width: 1200

@@ -1,0 +1,38 @@
+site:
+  name: '心飞公寓'
+  site: 'https://itxinfei.github.io/itxinfei-apartment'
+  base: '/itxinfei-apartment'
+  trailingSlash: false
+
+# Default SEO metadata
+metadata:
+  title:
+    default: '心飞公寓 · 公寓租赁平台'
+    template: '%s — 心飞公寓'
+  description: '心飞公寓：移动端把找房、看房预约、租约管理收进一条链路，后台管房源、租赁与用户，前后端分离。'
+  robots:
+    index: true
+    follow: true
+  openGraph:
+    site_name: '心飞公寓'
+    images:
+      - url: '~/assets/images/default.png'
+        width: 1200
+        height: 628
+    type: website
+
+i18n:
+  language: zh-CN
+  textDirection: ltr
+
+apps:
+  blog:
+    isEnabled: false
+
+analytics:
+  vendors:
+    googleAnalytics:
+      id: null
+
+ui:
+  theme: 'system'

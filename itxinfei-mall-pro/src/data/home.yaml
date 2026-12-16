@@ -1,0 +1,176 @@
+# ============================================================
+# 首页内容 —— 骨架固定，只换这里的文案与条目
+# ============================================================
+
+hero:
+  badge: 'SPRING BOOT 4.0.10 · JDK 25 · 23 模块'
+  tagline: ''
+  title: '从商品上架到订单结算'
+  subtitle: '面向中小企业的电商平台：商品、订单、支付、用户、库存、优惠券全流程微服务化。网关统一入口、Redis 缓存、消息队列异步、分布式事务保障，模块可按业务裁剪。'
+  image:
+    src: '/mall-pro-architecture.svg'
+    alt: '心飞商城分层架构：接入层、网关、业务服务、搜索与缓存、数据层'
+    width: 1200
+    height: 760
+
+stats:
+  - amount: '23'
+    title: '工程模块'
+  - amount: '8'
+    title: '交易链路服务'
+  - amount: '3'
+    title: '后台与工具'
+  - amount: '3'
+    title: '性能手段'
+
+sections:
+  - id: position
+    tagline: '定位'
+    title: '电商全链路，按域拆服务'
+    subtitle: '商品、订单、支付、会员、库存、优惠券各自是服务，搜索与索引独立，后台管理单独一套。'
+    columns: 4
+    items:
+      - title: '商品与库存'
+        description: 'product 管商品，ware/wms 管仓储，pms 管商品属性。'
+        icon: 'tabler:box'
+      - title: '交易'
+        description: 'cart 管购物车，order 管订单，pay 管支付，oms 管订单履约。'
+        icon: 'tabler:shopping-cart'
+      - title: '会员与营销'
+        description: 'member 管会员，coupon 管优惠券，ums 管用户权限。'
+        icon: 'tabler:gift'
+      - title: '搜索与索引'
+        description: 'search 承载检索，index 管索引构建与同步。'
+        icon: 'tabler:search'
+
+  - id: features
+    tagline: '业务能力'
+    title: '八个交易链路服务'
+    subtitle: '来自 README 与仓库模块清单。'
+    columns: 4
+    items:
+      - title: '商品管理'
+        description: '上架、下架、属性与规格维护。'
+        icon: 'tabler:package'
+      - title: '购物车'
+        description: '加购、改数量、合并登录前购物车。'
+        icon: 'tabler:shopping-cart-plus'
+      - title: '订单'
+        description: '下单、拆单、状态机与履约进度。'
+        icon: 'tabler:receipt-2'
+      - title: '支付'
+        description: '支付渠道对接与回调处理。'
+        icon: 'tabler:credit-card'
+      - title: '库存'
+        description: '下单预占、支付扣减、取消释放。'
+        icon: 'tabler:building-warehouse'
+      - title: '优惠券'
+        description: '发放、领取、核销与过期处理。'
+        icon: 'tabler:ticket'
+      - title: '会员'
+        description: '会员等级、积分与成长值。'
+        icon: 'tabler:user-star'
+      - title: '后台管理'
+        description: 'admin 是运营管理入口，generator 生成 CRUD。'
+        icon: 'tabler:layout-dashboard'
+
+  - id: highlights
+    tagline: '工程实现'
+    title: '撑住流量的几个手段'
+    subtitle: 'README 明确写到的选型，不写没落地的。'
+    columns: 4
+    items:
+      - title: '网关统一入口'
+        description: 'gateway 承载路由、限流与鉴权。'
+        icon: 'tabler:router'
+      - title: '统一认证'
+        description: 'auth 服务签发令牌，各服务校验。'
+        icon: 'tabler:shield-lock'
+      - title: 'Redis 缓存'
+        description: '商品与热点数据缓存，降低库压力。'
+        icon: 'tabler:bolt'
+      - title: '消息队列异步'
+        description: '下单、扣库存、发券等走异步链路。'
+        icon: 'tabler:message-2'
+      - title: '分布式事务'
+        description: '跨服务写操作保障一致性。'
+        icon: 'tabler:arrows-exchange'
+      - title: '检索独立'
+        description: 'search 承载商品检索，index 管索引同步。'
+        icon: 'tabler:search'
+      - title: '短信'
+        description: 'sms 统一短信通道，注册与通知复用。'
+        icon: 'tabler:message'
+      - title: '三方对接'
+        description: 'third-party 收敛外部服务调用。'
+        icon: 'tabler:plug-connected'
+
+modules:
+  tagline: '工程结构'
+  title: '二十三个模块'
+  subtitle: '交易链路、支撑能力、后台与工具各归各的。'
+  tree: |
+    itxinfei-mall-pro
+    ├── itxinfei-mall-pro-gateway     网关
+    ├── itxinfei-mall-pro-auth        认证
+    ├── itxinfei-mall-pro-product     商品
+    ├── itxinfei-mall-pro-item        商品条目（SKU）
+    ├── itxinfei-mall-pro-pms         商品属性
+    ├── itxinfei-mall-pro-cart        购物车
+    ├── itxinfei-mall-pro-order       订单
+    ├── itxinfei-mall-pro-pay         支付
+    ├── itxinfei-mall-pro-oms         订单履约
+    ├── itxinfei-mall-pro-ware        仓储
+    ├── itxinfei-mall-pro-wms         仓库作业
+    ├── itxinfei-mall-pro-member      会员
+    ├── itxinfei-mall-pro-coupon      优惠券
+    ├── itxinfei-mall-pro-ums         用户权限
+    ├── itxinfei-mall-pro-search      检索
+    ├── itxinfei-mall-pro-index       索引
+    ├── itxinfei-mall-pro-sms         短信
+    ├── itxinfei-mall-pro-third-party 三方对接
+    ├── itxinfei-mall-pro-admin       后台管理
+    ├── itxinfei-mall-pro-core        核心公共
+    ├── itxinfei-mall-pro-common      公共能力
+    ├── itxinfei-mall-pro-generator   代码生成
+    └── renren-fast / renren-generator 原脚手架残留
+  items:
+    - title: '交易链路'
+      desc: 'cart → order → pay → oms，库存与优惠券在链路上参与扣减。'
+    - title: '商品侧'
+      desc: 'product / item / pms / ware / wms，从商品到库存一层层落。'
+    - title: '支撑与后台'
+      desc: 'auth / ums / sms / third-party / admin / generator 各管一段。'
+  note: '技术栈以根 pom 与 README 为准：Spring Boot 4.0.10、JDK 25、Redis、消息队列、分布式事务。renren-fast / renren-generator 是原脚手架模块，未参与主链路。'
+
+steps:
+  tagline: '运行'
+  title: '三步把商城跑起来'
+  subtitle: '技术栈：JDK 25、Maven 3.9、MySQL 8、Redis、Nacos、消息队列。'
+  items:
+    - title: '准备中间件'
+      description: '起 MySQL、Redis、Nacos 与消息队列，索引可后置。'
+      icon: 'tabler:number-1'
+    - title: '初始化数据库'
+      description: '按服务导入各自的库表脚本，商品、订单、库存必建。'
+      icon: 'tabler:number-2'
+    - title: '启动服务'
+      description: '先起 gateway 与 auth，再按交易链路顺序起业务服务。'
+      icon: 'tabler:number-3'
+
+faq:
+  tagline: '常见问题'
+  title: '接手前会问的几件事'
+  items:
+    - title: '模块这么多，能只跑一部分吗？'
+      description: '可以按业务裁剪：只做商品浏览与下单，至少要 gateway / auth / product / cart / order，支付与库存可按需接。'
+    - title: '演示环境怎么进？'
+      description: '演示站是静态 mock 页，不连真实后端，访问码 itxinfei。'
+    - title: 'renren-fast 是什么？'
+      description: '原脚手架的模块，提供基础后台与生成器；主链路不依赖它，可保留也可剥离。'
+    - title: '支付能直接接吗？'
+      description: 'pay 模块有支付渠道对接位，需要自己的商户号与密钥；仓库不含可用凭据。'
+
+cta:
+  title: '按域拆开，按需裁剪'
+  subtitle: 'master 为稳定版。加营销玩法先看 coupon 与 order 的衔接点，库存扣减务必跟着订单状态走。'

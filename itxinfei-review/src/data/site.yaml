@@ -1,0 +1,57 @@
+brand:
+  name: '心飞点评'
+  full: '商户点评与探店'
+  glyph: 'REV'
+  accentLight: '190 18 60'
+  accentDark: '253 164 175'
+
+repos:
+  gitee: 'https://gitee.com/itxinfei/itxinfei-review'
+  github: 'https://github.com/itxinfei/itxinfei-review'
+  upstream: ''
+  upstreamName: ''
+
+demos:
+  subtitle: '两个平台同一套构建产物；演示站先登录，访问码 itxinfei。'
+  platforms:
+    - name: 'Cloudflare Pages'
+      short: 'Cloudflare'
+      base: 'https://itxinfei-review.pages.dev'
+      note: '国内访问稳定，演示请优先点这里'
+      icon: 'tabler:cloud'
+      recommended: true
+    - name: 'GitHub Pages'
+      short: 'GitHub'
+      base: 'https://itxinfei.github.io/itxinfei-review'
+      note: '国内网络常打不开，作为海外备用入口'
+      icon: 'tabler:brand-github'
+  ends:
+    - name: '运营后台'
+      page: '平台侧'
+      desc: '商户审核、探店内容、榜单与运营位。'
+      path: '/demo/admin/'
+      note: '演示数据由前端 mock 应答，不连真实后端；访问码 itxinfei。'
+      cta: '打开'
+    - name: '探店小程序'
+      page: '用户侧'
+      desc: '附近好店、评价、收藏与下单，手机尺寸下演示。'
+      path: '/demo/app/'
+      note: '演示数据由前端 mock 应答，不连真实后端；访问码 itxinfei。'
+      cta: '打开'
+    - name: '商户后台'
+      page: '商户侧'
+      desc: '到店量、评价回复、好评率与客流。'
+      path: '/demo/merchant/'
+      note: '演示数据由前端 mock 应答，不连真实后端；访问码 itxinfei。'
+      cta: '打开'
+
+contact:
+  author: '心飞为你飞・itxinfei'
+  email: 'itxinfei@gmail.com'
+  qq: '747011882'
+  qqGroup: '661543188'
+  note: '来信请说明来意 —— 项目问题、使用反馈或合作。'
+
+footerNote:
+  - text: '商户点评与探店 · 心飞系列'
+    href: '/'

@@ -1,0 +1,38 @@
+site:
+  name: '心飞货柜'
+  site: 'https://itxinfei.github.io/itxinfei-smartcabinet'
+  base: '/itxinfei-smartcabinet'
+  trailingSlash: false
+
+# Default SEO metadata
+metadata:
+  title:
+    default: '心飞货柜 · 智能售货柜平台'
+    template: '%s — 心飞货柜'
+  description: '心飞货柜：智能售货柜运营平台，六大端分工，XXL-JOB 分片调度，订单进 Elasticsearch，EMQ 统一设备通信，MinIO 自建对象存储。'
+  robots:
+    index: true
+    follow: true
+  openGraph:
+    site_name: '心飞货柜'
+    images:
+      - url: '~/assets/images/default.png'
+        width: 1200
+        height: 628
+    type: website
+
+i18n:
+  language: zh-CN
+  textDirection: ltr
+
+apps:
+  blog:
+    isEnabled: false
+
+analytics:
+  vendors:
+    googleAnalytics:
+      id: null
+
+ui:
+  theme: 'system'
