@@ -9,7 +9,7 @@ metadata:
   title:
     default: '心飞养车 · 汽车后市场 O2O'
     template: '%s — 心飞养车'
-  description: '心飞养车：门店、接车、维修工单、配件、订单、评价与运营拆成 10 个可独立部署的服务，公共能力抽成 5 个共享模块。'
+  description: '心飞养车：门店、接车、维修工单、配件、订单、评价与运营拆成 9 个可启动微服务，另有 1 个 API 契约聚合，公共能力抽成 5 个共享模块。'
   robots:
     index: true
     follow: true
