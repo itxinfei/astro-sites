@@ -99,19 +99,19 @@ modules:
   subtitle: 'service 里按业务域再分包，model 与 client 独立。'
   tree: |
     itxinfei-groupbuy
-    ├── ssyx-service-gateway   网关
-    ├── ssyx-service           业务服务（按域分包）
-    ├── ssyx-service-client    服务间调用定义
-    ├── ssyx-model             实体与 DTO
-    └── ssyx-common            公共能力
+    ├── itxinfei-groupbuy-service-gateway   网关
+    ├── itxinfei-groupbuy-service           业务服务（按域分包）
+    ├── itxinfei-groupbuy-service-client    服务间调用定义
+    ├── itxinfei-groupbuy-model             实体与 DTO
+    └── itxinfei-groupbuy-common            公共能力
   items:
-    - title: 'ssyx-service'
+    - title: 'itxinfei-groupbuy-service'
       desc: '平台、团长、会员三侧业务的落脚点，内部按域分包。'
-    - title: 'ssyx-service-client'
+    - title: 'itxinfei-groupbuy-service-client'
       desc: 'Feign 接口定义，供各服务跨域调用。'
-    - title: 'ssyx-model'
+    - title: 'itxinfei-groupbuy-model'
       desc: '实体与传输对象，服务间共用。'
-    - title: 'ssyx-common'
+    - title: 'itxinfei-groupbuy-common'
       desc: '统一返回、异常、常量与工具。'
   note: '技术栈以根 pom 与 README 为准：Spring Boot 4.0.10、JDK 25、Spring Cloud、Nacos、Gateway、OpenFeign、MyBatis-Plus 3.5.18.1、Redisson、RabbitMQ、ElasticSearch、Knife4j。'
 
