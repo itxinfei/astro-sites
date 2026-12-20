@@ -18,11 +18,10 @@ const cfSpa = cfWebAnalytics?.spa ?? true;
 {cfGhToken && (
   <script
     is:inline
-    type="module"
     data-cf-gh-token={cfGhToken}
     data-cf-spa={cfSpa ? 'true' : 'false'}
     data-cf-gh-host="itxinfei.github.io"
-    set:html={`(function(){try{var h=location.hostname;var t=document.currentScript;if(h===(t&&t.dataset.cfGhHost||'itxinfei.github.io')){var tok=t.dataset.cfGhToken;var spa=t.dataset.cfSpa!=='false';var s=document.createElement('script');s.src='https://static.cloudflareinsights.com/beacon.min.js';s.type='module';s.setAttribute('data-cf-beacon',JSON.stringify({token:tok,spa:spa}));document.head.appendChild(s);}}catch(e){}})();`}
+    set:html={`(function(){try{var tag=document.querySelector('script[data-cf-gh-token]');if(!tag)return;if(location.hostname!==(tag.getAttribute('data-cf-gh-host')||'itxinfei.github.io'))return;var tok=tag.getAttribute('data-cf-gh-token');var spa=tag.getAttribute('data-cf-spa')!=='false';var s=document.createElement('script');s.src='https://static.cloudflareinsights.com/beacon.min.js';s.type='module';s.setAttribute('data-cf-beacon',JSON.stringify({token:tok,spa:spa}));document.head.appendChild(s);}catch(e){}})();`}
   />
 )}
 
