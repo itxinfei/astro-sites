@@ -1,6 +1,6 @@
 site:
   name: 心飞即时通讯
-  site: 'https://itxinfei-im.pages.dev/itxinfei-im'
+  site: 'https://itxinfei-im.pages.dev'
   base: '/itxinfei-im'
   trailingSlash: true
 
@@ -32,6 +32,10 @@ analytics:
   vendors:
     googleAnalytics:
       id: null
+
+    cloudflareWebAnalytics:
+      token: '39f8105fcc2443768939d458eb88b95a'
+      spa: true
 
 ui:
   theme: 'light'

@@ -33,6 +33,9 @@ analytics:
   vendors:
     googleAnalytics:
       id: null
+    # Cloudflare Web Analytics 手动 beacon；token 留空时不注入脚本。
+    cloudflareWebAnalytics:
+      token: null
 
 ui:
   theme: 'system'

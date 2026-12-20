@@ -1,6 +1,6 @@
 site:
   name: 心飞交友
-  site: 'https://itxinfei-social.pages.dev/itxinfei-social'
+  site: 'https://itxinfei-social.pages.dev'
   base: '/itxinfei-social'
   trailingSlash: true
 
@@ -32,6 +32,10 @@ analytics:
   vendors:
     googleAnalytics:
       id: null
+
+    cloudflareWebAnalytics:
+      token: '39f8105fcc2443768939d458eb88b95a'
+      spa: true
 
 ui:
   theme: 'light'

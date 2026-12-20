@@ -1,6 +1,6 @@
 site:
   name: 心飞云
-  site: 'https://itxinfei-cloud.pages.dev/itxinfei-cloud'
+  site: 'https://itxinfei-cloud.pages.dev'
   base: '/itxinfei-cloud'
   trailingSlash: true
 
@@ -33,6 +33,10 @@ analytics:
   vendors:
     googleAnalytics:
       id: null
+
+    cloudflareWebAnalytics:
+      token: '39f8105fcc2443768939d458eb88b95a'
+      spa: true
 
 ui:
   # 官网提供亮色与暗色两套主题：默认亮色，右上角可切换并记住选择

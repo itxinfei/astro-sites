@@ -35,6 +35,11 @@ analytics:
   vendors:
     googleAnalytics:
       id: null
+    # Cloudflare Web Analytics 手动 beacon（仅 itxinfei.github.io 域运行时加载）。
+    # itxinfei.github.io 为未走 CF 代理的 GitHub Pages，使用统一 RUM 站点 token（覆盖 36 仓子路径）。
+    # *.pages.dev 域由 Cloudflare Pages 边缘自动注入（项目 build_config.web_analytics_*），不在此重复。
+    cloudflareWebAnalytics:
+      token: '39f8105fcc2443768939d458eb88b95a'
 
 ui:
   # 官网提供亮色与暗色两套主题：默认亮色，右上角可切换并记住选择

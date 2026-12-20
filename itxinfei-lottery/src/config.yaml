@@ -33,5 +33,9 @@ analytics:
     googleAnalytics:
       id: null
 
+    cloudflareWebAnalytics:
+      token: '39f8105fcc2443768939d458eb88b95a'
+      spa: true
+
 ui:
   theme: 'light'

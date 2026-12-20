@@ -4,9 +4,27 @@ import { ANALYTICS } from 'astrowind:config';
 const id = ANALYTICS?.vendors?.googleAnalytics?.id ? String(ANALYTICS.vendors.googleAnalytics.id) : '';
 const partytown = !!ANALYTICS?.vendors?.googleAnalytics?.partytown;
 const scriptType = partytown ? 'text/partytown' : undefined;
+const cfWebAnalytics = ANALYTICS?.vendors?.cloudflareWebAnalytics;
+// GitHub Pages（itxinfei.github.io，未走 Cloudflare 代理）使用手动 beacon；
+// token 由 config.yaml 的 analytics.vendors.cloudflareWebAnalytics.token 注入。
+// *.pages.dev 域由 Cloudflare Pages 边缘自动注入 beacon（项目 build_config.web_analytics_*），
+// 此处不再重复加载，避免同一页面双份上报。
+const cfGhToken = cfWebAnalytics?.token ? String(cfWebAnalytics.token) : '';
+const cfSpa = cfWebAnalytics?.spa ?? true;
 ---
 
 {id && <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${id}`} type={scriptType} />}
+
+{cfGhToken && (
+  <script
+    is:inline
+    type="module"
+    data-cf-gh-token={cfGhToken}
+    data-cf-spa={cfSpa ? 'true' : 'false'}
+    data-cf-gh-host="itxinfei.github.io"
+    set:html={`(function(){try{var h=location.hostname;var t=document.currentScript;if(h===(t&&t.dataset.cfGhHost||'itxinfei.github.io')){var tok=t.dataset.cfGhToken;var spa=t.dataset.cfSpa!=='false';var s=document.createElement('script');s.src='https://static.cloudflareinsights.com/beacon.min.js';s.type='module';s.setAttribute('data-cf-beacon',JSON.stringify({token:tok,spa:spa}));document.head.appendChild(s);}}catch(e){}})();`}
+  />
+)}
 
 <script is:inline id="ga-init" data-id={id} type={id ? scriptType : undefined}>
   if (document.getElementById('ga-init').dataset.id) {

@@ -1,6 +1,6 @@
 site:
   name: 心飞仓储
-  site: 'https://itxinfei-wms.pages.dev/itxinfei-wms'
+  site: 'https://itxinfei-wms.pages.dev'
   base: '/itxinfei-wms'
   trailingSlash: true
 
@@ -33,6 +33,10 @@ analytics:
   vendors:
     googleAnalytics:
       id: null
+
+    cloudflareWebAnalytics:
+      token: '39f8105fcc2443768939d458eb88b95a'
+      spa: true
 
 ui:
   # 官网提供亮色与暗色两套主题：默认亮色，右上角可切换并记住选择

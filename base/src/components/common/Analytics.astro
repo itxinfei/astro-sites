@@ -4,9 +4,23 @@ import { ANALYTICS } from 'astrowind:config';
 const id = ANALYTICS?.vendors?.googleAnalytics?.id ? String(ANALYTICS.vendors.googleAnalytics.id) : '';
 const partytown = !!ANALYTICS?.vendors?.googleAnalytics?.partytown;
 const scriptType = partytown ? 'text/partytown' : undefined;
+const cfWebAnalytics = ANALYTICS?.vendors?.cloudflareWebAnalytics;
+const cfToken = cfWebAnalytics?.token ? String(cfWebAnalytics.token) : '';
+const cfBeacon = cfToken
+  ? JSON.stringify({ token: cfToken, spa: cfWebAnalytics.spa ?? true })
+  : '';
 ---
 
 {id && <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${id}`} type={scriptType} />}
+
+{cfToken && (
+  <script
+    is:inline
+    type="module"
+    src="https://static.cloudflareinsights.com/beacon.min.js"
+    data-cf-beacon={cfBeacon}
+  />
+)}
 
 <script is:inline id="ga-init" data-id={id} type={id ? scriptType : undefined}>
   if (document.getElementById('ga-init').dataset.id) {
