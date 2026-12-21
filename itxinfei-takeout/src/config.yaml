@@ -9,7 +9,7 @@ metadata:
   title:
     default: 心飞外卖 · XINFEI TAKEOUT，餐饮全栈管理系统
     template: '%s — 心飞外卖'
-  description: '心飞外卖 Xinfei Takeout：堂食、外卖、进销存、配送、会员营销与多渠道支付一套系统；管理后台、用户点餐 H5、骑手配送 H5 共用一个 Jar，41 个业务模块、136 张表、1160 个自动化测试。'
+  description: '心飞外卖 Xinfei Takeout：堂食、外卖、进销存、配送、会员营销与多渠道支付一套系统；管理后台、用户点餐 H5、骑手配送 H5 共用一个 Jar，41 个业务模块、124 张表、1160 个自动化测试。'
   robots:
     index: true
     follow: true

@@ -12,7 +12,7 @@ brand:
   accentDark: '255 122 144'
 
 repos:
-  gitee: 'https://gitee.com/itxinfei/logistics'
+  gitee: 'https://gitee.com/itxinfei/itxinfei-logistics'
   github: 'https://github.com/itxinfei/itxinfei-logistics'
 
 license: 'AGPL-3.0'

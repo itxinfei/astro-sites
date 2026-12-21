@@ -1,6 +1,6 @@
 site:
   name: '心飞智投'
-  site: 'https://itxinfei.github.io/itxinfei-stock'
+  site: 'https://itxinfei-stock.pages.dev'
   base: '/itxinfei-stock'
   trailingSlash: false
 

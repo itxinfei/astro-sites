@@ -1,6 +1,6 @@
 site:
   name: '心飞物控'
-  site: 'https://itxinfei.github.io/itxinfei-iot'
+  site: 'https://itxinfei-iot.pages.dev'
   base: '/itxinfei-iot'
   trailingSlash: false
 

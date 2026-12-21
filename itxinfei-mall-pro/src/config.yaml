@@ -1,6 +1,6 @@
 site:
   name: '心飞商城'
-  site: 'https://itxinfei.github.io/itxinfei-mall-pro'
+  site: 'https://itxinfei-mall-pro.pages.dev'
   base: '/itxinfei-mall-pro'
   trailingSlash: false
 

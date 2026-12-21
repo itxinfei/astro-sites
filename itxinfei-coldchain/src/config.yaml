@@ -1,6 +1,6 @@
 site:
   name: '心飞冷链'
-  site: 'https://itxinfei.github.io/itxinfei-coldchain'
+  site: 'https://itxinfei-coldchain.pages.dev'
   base: '/itxinfei-coldchain'
   trailingSlash: false
 

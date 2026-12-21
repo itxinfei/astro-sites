@@ -1,6 +1,6 @@
 site:
   name: '心飞产品助手'
-  site: 'https://itxinfei.github.io/itxinfei-pm-skill'
+  site: 'https://itxinfei-pm-skill.pages.dev'
   base: '/itxinfei-pm-skill'
   trailingSlash: false
 

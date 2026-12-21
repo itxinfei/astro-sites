@@ -1,6 +1,6 @@
 site:
   name: '心飞公寓'
-  site: 'https://itxinfei.github.io/itxinfei-apartment'
+  site: 'https://itxinfei-apartment.pages.dev'
   base: '/itxinfei-apartment'
   trailingSlash: false
 

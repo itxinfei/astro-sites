@@ -1,6 +1,6 @@
 # 首页内容 —— 心飞交友 itxinfei-social
 hero:
-  badge: '13 个前端入口 · IM 自托管'
+  badge: '2 个前端 · IM 自托管'
   tagline: ''
   title: '匹配、圈子、短视频、IM，一套代码自己托管'
   subtitle: '婚恋社交全套：手机号注册与实名、资料与标签、条件筛选加向量召回、私聊与群聊、圈子动态、短视频、直播连麦、会员与支付。消息与音视频跑在自己的中间件上，多端共用一套账号。'
@@ -11,8 +11,8 @@ hero:
     height: 1152
 
 stats:
-  - amount: '13'
-    title: '个前端入口'
+  - amount: '2'
+    title: '个前端工程'
   - amount: 'IM'
     title: '消息自托管'
   - amount: '2'

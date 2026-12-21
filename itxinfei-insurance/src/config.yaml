@@ -1,6 +1,6 @@
 site:
   name: '心飞保险'
-  site: 'https://itxinfei.github.io/itxinfei-insurance'
+  site: 'https://itxinfei-insurance.pages.dev'
   base: '/itxinfei-insurance'
   trailingSlash: false
 

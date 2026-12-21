@@ -1,6 +1,6 @@
 site:
   name: '心飞课堂'
-  site: 'https://itxinfei.github.io/itxinfei-edu-course'
+  site: 'https://itxinfei-edu-course.pages.dev'
   base: '/itxinfei-edu-course'
   trailingSlash: false
 

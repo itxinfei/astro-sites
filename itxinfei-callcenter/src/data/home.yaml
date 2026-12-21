@@ -1,6 +1,6 @@
 # 首页内容 —— 心飞呼叫 itxinfei-callcenter
 hero:
-  badge: '17 个模块 · 110 条路由 · 21 项租户断言'
+  badge: '11 个模块 · 26 项租户断言 · Asterisk 22'
   tagline: ''
   title: 'Asterisk 22 内核的 AI 呼叫中心'
   subtitle: '呼入从外线进来到坐席接起，呼出从名单到坐席跟进；两条链共用一台 Asterisk、同一套队列、录音与话单。AI 与人工坐席共用一条通话链，不填大模型 Key 也能起，AI 会降级成规则应答。'
@@ -13,11 +13,9 @@ hero:
 stats:
   - amount: '22'
     title: 'LTS Asterisk'
-  - amount: '17'
+  - amount: '11'
     title: '个 Maven 模块'
-  - amount: '110'
-    title: '条接口路由'
-  - amount: '21'
+  - amount: '26'
     title: '项多租户断言'
 
 sections:
@@ -62,7 +60,7 @@ sections:
         description: 'PJSIP 负责信令与媒体，呼叫转移、保持、三方都走标准通道；CDR 由 AMI 事件汇聚。'
         icon: 'tabler:phone'
       - title: '物理资源级多租户'
-        description: '每个租户一套独立 Asterisk 实例与端口段，不是一个字段隔数据；21 项断言逐条校验越权路径。'
+        description: '每个租户一套独立 Asterisk 实例与端口段，不是一个字段隔数据；26 项断言逐条校验越权路径。'
         icon: 'tabler:building-community'
       - title: '20ms 帧级实时语音'
         description: 'AudioSocket 双向流按 20ms 一帧推给 AI，识别结果按帧序号回填，打断与静音以帧为单位。'
@@ -105,7 +103,7 @@ sections:
 modules:
   tagline: '工程结构'
   title: '呼叫、坐席、租户分模块拆开'
-  subtitle: '17 个 Maven 模块，呼入呼出、坐席与租户接口都在 110 条路由里。'
+  subtitle: '11 个 Maven 模块，呼入呼出、坐席与租户接口按域拆分。'
   tree: |
     XINFEI CALL
     ├─ itxinfei-callcenter-gateway          统一网关：鉴权与路由
@@ -129,7 +127,7 @@ modules:
     - title: 'itxinfei-callcenter-ops'
       desc: '队列与技能组、IVR 编排、排班与状态监控、录音回放与质检。'
     - title: 'itxinfei-callcenter-gateway / auth'
-      desc: '统一鉴权与路由，110 条路由按呼入呼出、坐席与租户分域。'
+      desc: '统一鉴权与路由，接口按呼入呼出、坐席与租户分域。'
     - title: '前端'
       desc: '管理端 Vue 3；坐席用浏览器 WebRTC，软电话页在 demo/admin/softphone.html。'
   note: '不填大模型 Key 也能起；MicroSIP 这类标准 SIP 客户端可直接接。'
@@ -184,7 +182,7 @@ faq:
     - title: '坐席要装软电话吗？'
       description: '不用。坐席用浏览器 WebRTC 直接通话；想用桌面话机也行，填标准 SIP 账号即可，切设备不影响队列与话单。'
     - title: '多租户是怎么隔离的？'
-      description: '每个租户一套独立 Asterisk 实例与端口段，不是靠一个字段隔数据；21 项断言逐条跑越权路径。'
+      description: '每个租户一套独立 Asterisk 实例与端口段，不是靠一个字段隔数据；26 项断言逐条跑越权路径。'
     - title: '能扛多少并发？'
       description: '容量按 20ms 帧与 CPU 核数估算，仓库给了单机实测口径与压测方法；README 如实标注已测与未测。'
     - title: '录音和话单怎么对上？'

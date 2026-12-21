@@ -11,6 +11,11 @@ export const headerData = {
     { text: '在线演示', href: getPermalink('/#demo') },
     { text: '快速开始', href: getPermalink('/#run') },
     { text: '常见问题', href: getPermalink('/#faq') },
+    {
+      text: '开发文档',
+      href: 'https://itxinfei.github.io/itxinfei-logistics/guide/',
+      target: '_blank',
+    },
   ],
   actions: [
     {
@@ -30,6 +35,7 @@ export const headerData = {
   ],
   // 移动端顶栏常驻两个仓库图标，桌面端由 actions 承担
   mobileLinks: [
+    { text: '开发文档', href: 'https://itxinfei.github.io/itxinfei-logistics/guide/', target: '_blank' },
     { text: 'GitHub 仓库', href: site.repos.github, icon: 'tabler:brand-github' },
     { text: 'Gitee 仓库', href: site.repos.gitee, icon: 'tabler:brand-git' },
   ],
@@ -56,6 +62,11 @@ export const footerData = {
     {
       title: '文档',
       links: [
+        {
+          text: '开发文档站',
+          href: 'https://itxinfei.github.io/itxinfei-logistics/guide/',
+          target: '_blank',
+        },
         { text: 'README', href: `${site.repos.gitee}/blob/master/README.md` },
         { text: '界面截图 docs/images', href: `${site.repos.gitee}/tree/master/docs/images` },
         { text: '品牌资产 docs/brand', href: `${site.repos.gitee}/tree/master/docs/brand` },

@@ -1,6 +1,6 @@
 site:
   name: '心飞团购'
-  site: 'https://itxinfei.github.io/itxinfei-groupbuy'
+  site: 'https://itxinfei-groupbuy.pages.dev'
   base: '/itxinfei-groupbuy'
   trailingSlash: false
 

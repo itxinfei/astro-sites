@@ -1,6 +1,6 @@
 site:
   name: '心飞养车'
-  site: 'https://itxinfei.github.io/itxinfei-carkeeper'
+  site: 'https://itxinfei-carkeeper.pages.dev'
   base: '/itxinfei-carkeeper'
   trailingSlash: false
 

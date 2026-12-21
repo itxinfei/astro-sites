@@ -1,6 +1,6 @@
 site:
   name: '心飞约车'
-  site: 'https://itxinfei.github.io/itxinfei-taxi'
+  site: 'https://itxinfei-taxi.pages.dev'
   base: '/itxinfei-taxi'
   trailingSlash: false
 

@@ -1,6 +1,6 @@
 site:
   name: 心飞聚付
-  site: 'https://itxinfei.github.io/itxinfei-pay'
+  site: 'https://itxinfei-pay.pages.dev'
   base: '/itxinfei-pay'
   trailingSlash: false
 

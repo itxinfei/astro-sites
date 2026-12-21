@@ -4,7 +4,7 @@
 # ============================================================
 
 hero:
-  badge: '41 个模块 · 136 张表 · 1160 个 @Test'
+  badge: '41 个模块 · 124 张表 · 1160 个 @Test'
   tagline: ''
   title: '餐饮全栈，一套系统管三端'
   subtitle: '堂食、外卖、进销存、配送、会员营销与多渠道支付跑在同一套后端；管理后台、用户点餐 H5、骑手配送 H5 打成一个 Jar 部署，改完刷新就生效。'
@@ -17,7 +17,7 @@ hero:
 stats:
   - amount: '41'
     title: '个业务模块'
-  - amount: '136'
+  - amount: '124'
     title: '张数据表'
   - amount: '1160'
     title: '个自动化测试'
@@ -128,7 +128,7 @@ modules:
     - title: 'resources/backend|front|rider'
       desc: '三端前端静态资源，Spring Boot 直接伺服；改完刷新即生效。'
     - title: 'db/migration/'
-      desc: 'Flyway V1 全量表结构、V2 最小可登录数据，增量到 V17；全库 136 张表。'
+      desc: 'Flyway V1 全量表结构、V2 最小可登录数据，增量到 V17；主库 124 张表。'
     - title: 'miniapp/apps/'
       desc: '顾客、骑手、门店三个小程序工程，可构建 H5 产物做演示。'
     - title: 'tests/'
@@ -201,5 +201,5 @@ faq:
 # 末屏 CTA
 cta:
   title: '从扫码点餐到日结对账'
-  subtitle: '三个端、41 个模块、136 张表都能在演示里点开；一个 Jar 部署，改完刷新就生效。'
+  subtitle: '三个端、41 个模块、124 张表都能在演示里点开；一个 Jar 部署，改完刷新就生效。'
 

@@ -1,6 +1,6 @@
 site:
   name: '心飞短信'
-  site: 'https://itxinfei.github.io/itxinfei-sms'
+  site: 'https://itxinfei-sms.pages.dev'
   base: '/itxinfei-sms'
   trailingSlash: false
 

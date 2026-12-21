@@ -1,6 +1,6 @@
 site:
   name: '心飞流程'
-  site: 'https://itxinfei.github.io/itxinfei-workflow'
+  site: 'https://itxinfei-workflow.pages.dev'
   base: '/itxinfei-workflow'
   trailingSlash: false
 

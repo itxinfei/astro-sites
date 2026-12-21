@@ -3,10 +3,10 @@
 # ============================================================
 
 hero:
-  badge: 'ACTIVITI 7 · LOWCODE · JDK 25'
+  badge: 'ACTIVITI 8.8.2 · LOWCODE · JDK 25'
   tagline: ''
   title: '流程画出来，不发版就能改'
-  subtitle: 'Activiti7 流程引擎 + 低代码表单设计的流程中心：流程图设计、表单设计、审批办理与流程状态图。内置 22 个办理功能范例，可作为 OA 与审批系统的底座。'
+  subtitle: 'Activiti 8.8.2 流程引擎 + 低代码表单设计的流程中心：流程图设计、表单设计、审批办理与流程状态图。内置 22 个办理功能范例，可作为 OA 与审批系统的底座。'
   image:
     src: '/workflow-architecture.svg'
     alt: '心飞流程架构：流程设计与表单设计、流程引擎、办理功能、数据层'
@@ -74,7 +74,7 @@ sections:
     subtitle: '对应仓库实际实现。'
     columns: 3
     items:
-      - title: 'Activiti7'
+      - title: 'Activiti 8.8.2'
         description: '流程定义、实例与任务由引擎管理，业务只写办理逻辑。'
         icon: 'tabler:engine'
       - title: '低代码表单'
@@ -93,8 +93,8 @@ modules:
   subtitle: '后端在 hiss-center，前端工程随仓提供。'
   tree: |
     itxinfei-workflow
-    ├── hiss-center            流程中心后端（Activiti7 + 低代码）
-    │   ├── 流程定义与实例     Activiti7 引擎
+    ├── hiss-center            流程中心后端（Activiti 8.8.2 + 低代码）
+    │   ├── 流程定义与实例     Activiti 8.8.2 引擎
     │   ├── 表单设计           低代码表单
     │   └── 办理功能           22 个范例
     └── 前端工程               流程图 / 表单设计器与办理界面
@@ -105,7 +105,7 @@ modules:
       desc: '待办、已办、加签、抄送、驳回、撤回等，每个都有对照实现。'
     - title: '前端设计器'
       desc: '流程与表单的可视化设计界面。'
-  note: '技术栈以 README 与 pom 为准：Activiti7 流程引擎、低代码表单、Spring Boot 4.0.10、JDK 25。官网原地址写的是 localhost:8081，实际部署请按自己环境改。'
+  note: '技术栈以 README 与 pom 为准：Activiti 8.8.2 流程引擎、低代码表单、Spring Boot 4.0.10、JDK 25。官网原地址写的是 localhost:8081，实际部署请按自己环境改。'
 
 steps:
   tagline: '运行'

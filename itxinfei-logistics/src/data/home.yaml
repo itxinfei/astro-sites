@@ -17,9 +17,9 @@ hero:
 stats:
   - amount: '15'
     title: '个微服务'
-  - amount: '139'
+  - amount: '167'
     title: '个管理端页面'
-  - amount: '71'
+  - amount: '115'
     title: '张数据表'
   - amount: '4'
     title: '个业务端'
@@ -106,7 +106,7 @@ sections:
 modules:
   tagline: '工程结构'
   title: '15 个微服务，四端前端'
-  subtitle: 'Maven 多模块；itxinfei-logistics-monolith 只做装配，业务模块原样复用。'
+  subtitle: 'Maven 多模块微服务；单体装配仓 itxinfei-logistics-monolith 已于 2026-12-16 迁出独立维护，本仓不含其代码。'
   tree: |
     XINFEI TMS
     ├─ itxinfei-logistics-gateway       统一网关：鉴权、Same-Token、路由
@@ -193,7 +193,7 @@ faq:
     - title: '演示账号是什么？'
       description: '四个端统一 <code>admin</code> / <code>123456</code>；后台与移动端都有验证码，照图输入即可。演示数据由前端 mock 应答，不连真实后端。'
     - title: '单体版和微服务版是两套代码吗？'
-      description: '不是。业务代码只在微服务模块里写一遍，<code>itxinfei-logistics-monolith</code> 只做装配：内嵌网关复刻路由，Feign 回环指向本进程，Controller / Service / Mapper 全部复用。'
+      description: '不是。业务代码只在微服务模块里写一遍；单体装配仓 <code>itxinfei-logistics-monolith</code> 已于 2026-12-16 迁出独立成仓，只做装配：内嵌网关复刻路由，Feign 回环指向本进程，Controller / Service / Mapper 全部复用。'
     - title: '单体版需要 Nacos 吗？'
       description: '不需要。单体版用 SimpleDiscoveryClient 把约 49 个 Feign 客户端指向本进程，只需要 MySQL 和 Redis；Nacos 是微服务版才用。'
     - title: '哪些功能还没做完？'
@@ -201,7 +201,7 @@ faq:
     - title: '授权怎么算？'
       description: '默认 AGPL-3.0，可免费用、改、分发；对外提供服务须公开修改后的源码。闭源商用需商业许可，条款见仓库 <code>LICENSE-COMMERCIAL.md</code>。'
     - title: '数据表和页面数怎么来的？'
-      description: '<code>src/views/**/*.vue</code> 实测 139 个管理端页面，运行库 <code>xinfei_tms</code> 实测 71 张表（2026-10 / 2026-11-30 口径）。'
+      description: '<code>src/views/**/*.vue</code> 实测 167 个管理端页面（2026-12-21），运行库 <code>xinfei_tms</code> 实测 115 张表（2026-12-20）。'
 
 # 末屏 CTA
 cta:

@@ -1,6 +1,6 @@
 site:
   name: '心飞货柜'
-  site: 'https://itxinfei.github.io/itxinfei-smartcabinet'
+  site: 'https://itxinfei-smartcabinet.pages.dev'
   base: '/itxinfei-smartcabinet'
   trailingSlash: false
 

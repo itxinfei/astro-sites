@@ -1,6 +1,6 @@
 site:
   name: '心飞客管'
-  site: 'https://itxinfei.github.io/itxinfei-crm'
+  site: 'https://itxinfei-crm.pages.dev'
   base: '/itxinfei-crm'
   trailingSlash: false
 

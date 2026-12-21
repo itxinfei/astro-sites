@@ -1,6 +1,6 @@
 site:
   name: '心飞充值'
-  site: 'https://itxinfei.github.io/itxinfei-recharge'
+  site: 'https://itxinfei-recharge.pages.dev'
   base: '/itxinfei-recharge'
   trailingSlash: false
 

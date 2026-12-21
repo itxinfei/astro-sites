@@ -1,6 +1,6 @@
 site:
   name: '心飞点评'
-  site: 'https://itxinfei.github.io/itxinfei-review'
+  site: 'https://itxinfei-review.pages.dev'
   base: '/itxinfei-review'
   trailingSlash: false
 
