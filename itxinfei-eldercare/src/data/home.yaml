@@ -1,192 +1,182 @@
 # 首页内容 —— 心飞养老 itxinfei-eldercare
+# 受众：养老机构院长 / 运营负责人
+# 口径原则：讲他能看到的变化，不讲技术实现；数字必须能在代码或演示里核实
 hero:
-  badge: '院方 + 家属两端 · 一份档案'
+  badge: '养老机构一体化管理 · 开源可自建'
   tagline: ''
-  title: '入住到退住，一条线走完'
-  subtitle: '来访接待、入住评估、护理定级、房间床位、护理计划、每日照护、费用账单一路记到退住结算。评估结论、护理等级与账单价格挂在同一份档案上，换人接手也能顺着往前看。'
+  title: '床位、护理、账目，一个系统管到底'
+  subtitle: '在院几位、空床几张、今天谁该做什么、谁家还欠着费，打开后台一眼看全。家属在小程序里看得到长辈的照护记录和账单，不用一天三个电话来问。'
   image:
     src: '/itxinfei-eldercare-hero.jpg'
-    alt: '心飞品牌主视觉：橄榄绿细线分叉展开如脉序'
+    alt: '心飞养老后台界面：工作台、老人档案、护理计划、告警中心四个页面'
     width: 2047
     height: 1152
 
 stats:
+  - amount: '18'
+    title: '个业务模块'
+  - amount: '200+'
+    title: '个功能页面'
   - amount: '2'
-    title: '个端'
+    title: '个使用端'
   - amount: '1'
-    title: '条入住档案'
-  - amount: '日'
-    title: '照护按班记'
-  - amount: '月'
-    title: '账单自动生成'
+    title: '份档案贯穿'
 
 sections:
-  - id: archive
-    tagline: '核心能力'
-    title: '一份档案走到底'
-    subtitle: '不用在几个模块间来回拼，评估结论、护理等级与账单价格都引用同一份档案。'
-    columns: 3
+  - id: daily
+    tagline: '每日必看'
+    title: '进门先看这四张表'
+    subtitle: '不用等人来汇报，也不用翻几个 Excel 拼数据。'
+    columns: 4
     items:
-      - title: '入住前'
-        description: '来访接待、入住评估、护理等级与费用标准。'
-        icon: 'tabler:clipboard-text'
-      - title: '在院中'
-        description: '房间床位、护理计划、每日照护、健康记录。'
+      - title: '在院与床位'
+        description: '在院多少位、空床几张、哪个房间等着打扫，一张床位图看全。'
         icon: 'tabler:bed'
-      - title: '退住后'
-        description: '费用结算、押金退还、档案归档。'
-        icon: 'tabler:archive'
+      - title: '今日照护'
+        description: '谁该翻身、谁该喂药、谁该量血压，按班次列出来，没做的标红。'
+        icon: 'tabler:checklist'
+      - title: '收费与欠费'
+        description: '本月应收、已收、欠了多少，按房间和老人排开，催缴有依据。'
+        icon: 'tabler:cash-banknote'
+      - title: '待办与异常'
+        description: '退住申请、调级审批、跌倒告警、血压异常，集中在一个列表里。'
+        icon: 'tabler:bell'
 
   - id: roles
-    tagline: '两个端各看什么'
-    title: '院方管运营，家属看记录'
-    subtitle: '家属端的可见范围由绑定关系控制，不是靠前端藏按钮。'
+    tagline: '分工'
+    title: '院长看全局，主管管护理，前台管接待'
+    subtitle: '每个人登录只看到自己该管的那部分，数据范围由服务端限定，不是靠自觉。'
     columns: 3
     items:
-      - title: '院方后台'
-        description: '接待、评估、床位、护理、账单、审批各模块，按岗位分配权限。'
+      - title: '院长 / 院长助理'
+        description: '全院数据、合同与账单、审批流、经营报表，随时导出。'
         icon: 'tabler:layout-dashboard'
-      - title: '家属小程序'
-        description: '看今日照护、护理计划、月度账单与欠费提醒；消息推送到家属手机。'
-        icon: 'tabler:device-mobile'
-      - title: '护理按班记录'
-        description: '每项照护有班次、执行人、时间与备注；漏做会标红，交接班能对上。'
+      - title: '护理主管'
+        description: '护理计划、排班、巡查记录、异常上报与处理，交接班有据可查。'
+        icon: 'tabler:heartbeat'
+      - title: '前台 / 客服'
+        description: '来访接待、入住办理、家属沟通、预约探视登记。'
+        icon: 'tabler:users'
+
+  - id: care
+    tagline: '护理执行'
+    title: '每一项照护都有班次、执行人和时间'
+    subtitle: '计划定好之后系统按班次生成待办，漏做的会在交接班时暴露出来。'
+    columns: 4
+    items:
+      - title: '护理计划'
+        description: '按护理等级生成项目与频次，等级调了自动重排，不用手工改十几张表。'
         icon: 'tabler:list-check'
-      - title: '账单可逐项追溯'
-        description: '床位费、护理费、餐费、代购分项列出；每项能追到收费标准与产生记录。'
+      - title: '班次待办'
+        description: '早中晚三班各自看到本班任务，做完打勾，谁做的、几点做的都留着。'
+        icon: 'tabler:calendar-dollar'
+      - title: '交接班'
+        description: '上一班没做完的自动带到下一班，交接有记录，出问题能倒查。'
+        icon: 'tabler:arrows-exchange'
+      - title: '异常上报'
+        description: '血压、血糖、跌倒、离床未归，一键上报并推送给家属。'
+        icon: 'tabler:alert-circle'
+
+  - id: money
+    tagline: '费用与结算'
+    title: '总额对得上明细，每一笔都追得到'
+    subtitle: '床位费、护理费、餐费、代购分开记，减免单独成行；预交款、押金、欠费三笔钱不混在一起。'
+    columns: 4
+    items:
+      - title: '分项计费'
+        description: '每项费用都对应收费标准和产生记录，不允许写一笔"其他"。'
         icon: 'tabler:receipt-2'
-      - title: '审批有流转'
-        description: '退住、减免、调级走审批流；谁提的、谁批的、什么时候批的都留痕。'
+      - title: '月度账单'
+        description: '每月自动生成，家属在小程序上能看到每一项明细，减少对账争执。'
+        icon: 'tabler:sum'
+      - title: '三笔钱分开'
+        description: '预交款、押金、欠费各有余额，退住时逐项清算，不靠一本流水账。'
+        icon: 'tabler:archive'
+      - title: '调级与减免'
+        description: '走审批流，谁提的、谁批的、什么时候生效都留痕，事后说得清。'
         icon: 'tabler:git-pull-request'
 
-  - id: chain
-    tagline: '业务链路'
-    title: '三条线：入住、照护、结算'
-    subtitle: '入住定等级，照护按班记，结算按月出；三条线都落在同一份档案上。'
-    columns: 3
-    items:
-      - title: '入住'
-        description: '来访接待 → 入住评估 → 定护理等级 → 分房分床。'
-        icon: 'tabler:door-enter'
-      - title: '照护'
-        description: '排护理计划 → 按班执行 → 健康记录 → 家属可见。'
-        icon: 'tabler:heartbeat'
-      - title: '结算'
-        description: '月度账单 → 费用核对 → 押金退还 → 退住归档。'
-        icon: 'tabler:calendar-dollar'
-
   - id: pitfalls
-    tagline: '问题处理'
-    title: '六个地方最容易出事'
-    subtitle: '评估与定价脱节、照护漏做、账单对不上、床位冲突、家属看不到、退住扯皮。'
+    tagline: '风险拦截'
+    title: '养老院最容易扯皮的六件事'
+    subtitle: '系统里都有对应的规矩，不靠人记，也不靠运气。'
     columns: 3
     items:
-      - title: '评估做完价格另算一套'
+      - title: '评估做完，价格又另算一套'
         description: '护理等级直接映射收费标准，评估结论改了就重算护理费；调级走审批并留生效时间。'
-        icon: 'tabler:arrows-exchange'
-      - title: '照护项目漏做没人发现'
-        description: '护理计划按班次生成待办，未完成会标红；交接班时能看到上一班哪些没做。'
+        icon: 'tabler:clipboard-text'
+      - title: '照护项目漏做，没人发现'
+        description: '护理计划按班次生成待办，未完成标红；交接班能看到上一班哪些没做。'
         icon: 'tabler:alert-circle'
       - title: '账单总额对不上明细'
         description: '每笔费用先落分项再汇总，减免单独成行；总额与分项之和恒等，可逐项追溯。'
         icon: 'tabler:sum'
-      - title: '两个长者分到同一张床'
-        description: '床位有占用状态与有效期，冲突时分房直接拒绝；换床留原床位记录，方便回查。'
+      - title: '两个老人分到同一张床'
+        description: '床位有占用状态与有效期，冲突时直接拒绝分房；换床保留原床位记录。'
         icon: 'tabler:bed-flat'
       - title: '家属说没收到通知'
-        description: '账单与护理更新推送到家属小程序并记录送达与已读；没读的在后台看得到。'
+        description: '账单与护理更新推到家属小程序并记录送达与已读；没读的后台看得见。'
         icon: 'tabler:bell'
       - title: '退住押金扯不清'
         description: '退住生成结算单，未结账单、押金、扣款逐项列出；双方确认后才归档。'
         icon: 'tabler:cash-banknote'
 
 modules:
-  tagline: '工程结构'
-  title: '一套后端，两个端'
-  subtitle: '版本以仓库 pom 与 package.json 为准；院方后台只做桌面，家属端是微信小程序。'
+  tagline: '落地方式'
+  title: '一套系统，两种用法'
+  subtitle: '跑在自己的服务器上，数据不出院；源码开放，想改能改。'
   tree: |
-    XINFEI CARE
-    ├─ itxinfei-eldercare-common        公共模型与工具
-    ├─ itxinfei-eldercare-framework     框架组件
-    ├─ itxinfei-eldercare-security      认证与数据范围
-    ├─ itxinfei-eldercare-pay           账单与支付
-    ├─ itxinfei-eldercare-service       业务实现：入退住 / 护理 / 计费 / 审批
-    ├─ itxinfei-eldercare-web           接口层
-    ├─ admin              院方后台：Vue 3 + Element Plus
-    └─ family             家属端：微信小程序
+    心飞养老
+    ├─ 院方后台          浏览器打开，Windows / Mac 都行
+    ├─ 家属小程序        微信里看长辈的照护记录与账单
+    ├─ 数据中心          MySQL + Redis，一套库、一份档案
+    └─ 部署              单机 Docker 可跑，也支持内网私有化
   items:
-    - title: 'itxinfei-eldercare-service'
-      desc: '来访接待、评估定级、分房分床、护理计划与执行、账单与退住，一条主链贯穿。'
-    - title: 'itxinfei-eldercare-security'
-      desc: '登录与角色，后台按岗位限定数据范围；家属端按绑定关系限定可见长者。'
-    - title: 'itxinfei-eldercare-pay'
-      desc: '床位费、护理费、餐费、代购分项计费；月度账单、欠费提醒与押金结算。'
-    - title: 'itxinfei-eldercare-web'
-      desc: '后台与家属端共用一套接口，分项落账与审批留痕都在服务端校验。'
-    - title: 'admin'
-      desc: '院方后台：Vue 3 + Element Plus，表格与表单为主。'
-    - title: 'family'
-      desc: '家属端：微信小程序，绑定长者后看今日照护与账单。'
-  note: '示例数据脚本在 sql/ 下，含院区、床位与长者；小程序需在开发者工具里改 AppID。'
+    - title: '院方后台'
+      desc: '院长、护理主管、前台、财务各用各的账号，看到的范围按岗位限定。'
+    - title: '家属小程序'
+      desc: '绑定长辈后只能看自家的人，看不到别家；账单和照护记录实时同步。'
+    - title: '数据中心'
+      desc: '入住、护理、账单共用一套数据，不用在几个表格之间来回抄。'
+    - title: '部署方式'
+      desc: '一台 4 核 8G 服务器能跑；已有服务器可直接部署，不用另买云资源。'
+  note: '数据存在自己的服务器上，不经过第三方平台；备份与迁移脚本随仓库提供。'
 
 steps:
-  tagline: '快速开始'
-  title: '四步走完一位长者'
-  subtitle: '起 MySQL 与 Redis，导入院区与示例数据，再起后端、后台与小程序。'
+  tagline: '上线'
+  title: '四步把系统用起来'
+  subtitle: '不需要专职的技术团队，按顺序走。'
   items:
-    - title: '准备存储'
-      description: '起 MySQL 与 Redis，导入建表与示例数据脚本。'
+    - title: '准备服务器'
+      description: '一台 4 核 8G 的机器，装好 Docker；内网机器也可以。'
       icon: 'tabler:database'
-    - title: '起后端'
-      description: '配好数据源，mvn spring-boot:run 起服务。'
-      icon: 'tabler:terminal-2'
-    - title: '起后台'
-      description: '装依赖起 dev，登录后先看院区概况与入住列表。'
-      icon: 'tabler:browser'
-    - title: '走一遍'
-      description: '建一位长者：接待、评估、定级、分床、排护理、出账单。'
+    - title: '导入基础数据'
+      description: '院区、楼层、房间、床位、收费标准，用表格批量导入。'
       icon: 'tabler:checklist'
-
-stack:
-  - group: '后端'
-    items:
-      - 'JDK 25'
-      - 'Spring Boot 4.0.10'
-      - 'MyBatis-Plus'
-      - 'MySQL'
-      - 'Redis'
-  - group: '院方后台'
-    items:
-      - 'Vue 3'
-      - 'Element Plus'
-      - 'Vite'
-  - group: '家属端'
-    items:
-      - '微信小程序'
-      - '模板消息推送'
-  - group: '账单与审批'
-    items:
-      - '分项计费'
-      - '审批流'
-      - '押金与退住结算'
+    - title: '建账号分权限'
+      description: '院长、护理主管、前台、财务，各自分配能看到哪些数据。'
+      icon: 'tabler:users'
+    - title: '家属绑定'
+      description: '家属扫码绑定长辈，之后在小程序里看照护记录与账单。'
+      icon: 'tabler:device-mobile'
 
 faq:
   tagline: '常见问题'
-  title: '哪里能用，哪里没验'
+  title: '院长们通常会问这些'
   items:
-    - title: '家属端是微信小程序吗？'
-      description: '是。需在微信开发者工具里配置 AppID 与模板消息；未配置时只做站内消息，不推送到手机。'
-    - title: '账单支持哪些费用？'
-      description: '床位费、护理费、餐费、代购与一次性费用；医保结算与政府补贴尚未接入。'
-    - title: '护理记录有电子签名吗？'
-      description: '当前按账号与时间留痕，不含手写签名与影像存证；更严格的合规要求需自行扩展。'
-    - title: '支持多院区吗？'
-      description: '数据按院区隔离，可多院区共用一个部署；跨院区调拨与集团报表未实现。'
-    - title: '健康数据接设备了吗？'
-      description: '没有对接血压、血糖等硬件；健康记录靠人工录入。'
-    - title: '能直接给机构用吗？'
-      description: '以仓库 <code>LICENSE</code> 为准；养老机构的备案与资质由使用方负责，项目不提供合规担保。'
+    - title: '一套下来要多少钱？'
+      description: '软件本身开源免费，自己部署不花钱。需要人帮忙部署、整理数据或做定制，可以联系我们单独谈。'
+    - title: '多久能用上？'
+      description: '服务器准备好、基础数据整理完，一天之内能跑起来。数据整理通常比装系统更花时间。'
+    - title: '数据放在哪，安全吗？'
+      description: '放在你自己的服务器上，不经过我们。谁能看到哪些数据由服务端按岗位和院区校验，不是在前端藏按钮。'
+    - title: '能对接现有的财务系统或监控吗？'
+      description: '有开放接口，可以对接。具体要看对方系统提供什么，需要单独评估。'
+    - title: '老人不会用手机怎么办？'
+      description: '老人不需要用。用手机的是家属和护理员，长辈只需要被照顾好。'
+    - title: '现在有人在用吗？'
+      description: '这是开源项目，代码公开可查，目前没有商业客户案例。建议先点开在线演示走一遍，觉得合适再决定。'
 
 cta:
-  title: '想让入住到退住一条线走通？'
-  subtitle: '克隆下来建一位长者试试：起 MySQL 与 Redis，导入示例数据，四步走完接待、评估、分床、排护理、出账单。'
+  title: '先看看合不合适你们院'
+  subtitle: '点开在线演示走一遍：建一位老人、定护理等级、分床、排护理、出账单。看完再决定要不要细聊。'

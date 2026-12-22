@@ -7,11 +7,11 @@ const repo = site.repos.gitee;
 
 export const headerData = {
   links: [
-    { text: '定位', href: getPermalink('/#position') },
-    { text: '业务功能', href: getPermalink('/#features') },
-    { text: '平台亮点', href: getPermalink('/#highlights') },
-    { text: '工程结构', href: getPermalink('/#modules') },
-    { text: '运行', href: getPermalink('/#run') },
+    { text: '每日必看', href: getPermalink('/#daily') },
+    { text: '分工', href: getPermalink('/#roles') },
+    { text: '护理', href: getPermalink('/#care') },
+    { text: '账目', href: getPermalink('/#money') },
+    { text: '上线', href: getPermalink('/#run') },
   ],
   actions: [
     { text: 'Gitee', href: repo, target: '_blank', icon: 'tabler:brand-git' },
@@ -29,10 +29,10 @@ export const footerData = {
     {
       title: '页面',
       links: [
-        { text: '定位与蓝图', href: getPermalink('/#position') },
-        { text: '业务功能', href: getPermalink('/#features') },
-        { text: '平台亮点', href: getPermalink('/#highlights') },
-        { text: '工程结构', href: getPermalink('/#modules') },
+        { text: '每日必看', href: getPermalink('/#daily') },
+        { text: '角色分工', href: getPermalink('/#roles') },
+        { text: '护理执行', href: getPermalink('/#care') },
+        { text: '费用账目', href: getPermalink('/#money') },
       ],
     },
     {

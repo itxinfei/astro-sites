@@ -13,6 +13,7 @@ import FAQs from '~/components/widgets/FAQs.astro';
 import CallToAction from '~/components/widgets/CallToAction.astro';
 
 import { load } from 'js-yaml';
+import { METADATA } from 'astrowind:config';
 import siteRaw from '~/data/site.yaml?raw';
 import homeRaw from '~/data/home.yaml?raw';
 
@@ -21,9 +22,10 @@ const home: any = load(homeRaw);
 
 const BASE = import.meta.env.BASE_URL.replace(/\/+$/, '');
 
+// title 只放业务名，品牌后缀由 config.yaml 的 template「%s — 心飞养老」拼，避免品牌名重复两遍
 const metadata = {
-  title: `${site.brand.name} · ${site.brand.full}`,
-  description: `${site.brand.name}：${home.hero.subtitle}`,
+  title: `${site.brand.full}`,
+  description: METADATA?.description ?? `${site.brand.name}：${home.hero.subtitle}`,
   openGraph: { type: 'website' },
 };
 
@@ -87,7 +89,7 @@ image={heroImage}
     title={home.steps.title}
     subtitle={home.steps.subtitle}
     items={home.steps.items}
-    callToAction={{ text: '查看配置目录', href: site.repos.gitee, target: '_blank' }}
+    callToAction={{ text: '看仓库部署说明', href: site.repos.gitee, target: '_blank' }}
   />
 
   <FAQs id="faq" tagline={home.faq.tagline} title={home.faq.title} items={home.faq.items} schema />

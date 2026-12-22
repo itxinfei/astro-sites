@@ -3,8 +3,9 @@ brand:
   name: 心飞养老
   full: 养老院管理系统
   glyph: CARE
-  # 品牌棕 #8A6A4F，浅色模式白字达标
+  # 品牌暖木棕 #7A583E（rgb 122 88 62），白字对比度 6.4:1
   accentLight: '122 88 62'
+  # 暗色模式浅一档 #C0A184
   accentDark: '192 161 132'
 
 repos:
@@ -14,7 +15,7 @@ repos:
 license: 'AGPL-3.0'
 
 demos:
-  subtitle: '两个平台各部署 3 个页面，内容一致；机构、家属、护理员三端都能直接进，账号 admin、密码 123456（后台已预填）。'
+  subtitle: '两个平台各部署 2 个页面，内容一致；院方后台和家属端都能直接打开看。'
   platforms:
     - name: 'Cloudflare Pages'
       short: 'Cloudflare'
@@ -29,23 +30,18 @@ demos:
       icon: 'tabler:brand-github'
   ends:
     - name: '院方后台'
-      page: 'Vue 3 + Element Plus'
-      desc: '在院人数、床位占用、今日待办、欠费汇总四张卡；入住列表、护理计划、账单与审批待办都能点开。'
+      page: '院长、护理主管、前台都在这里'
+      desc: '在院人数、床位占用、今日待办、欠费汇总四张卡；入住档案、护理计划、账单与审批待办都能点开。'
       path: '/demo/admin/'
-      note: '登录页已预填 admin / 123456。'
+      note: '通过访问码后直接进入，无需注册。'
       cta: '进后台'
     - name: '家属端'
-      page: '微信小程序'
-      desc: '今日照护、血压血糖、护理计划、月度账单与视频探视；绑定长者后只看自家长辈。'
+      page: '微信小程序形态'
+      desc: '今日照护、健康数据、护理计划、月度账单与预约探视；绑定长辈后只看自家长辈。'
       path: '/demo/family/'
       note: '按手机宽度渲染。'
       cta: '进家属端'
-    - name: '照护端'
-      page: '微信小程序'
-      desc: '班次、待办、巡查打卡与用药双人核对；异常指标一键上报医生。'
-      path: '/demo/staff/'
-      note: '护理员视角，只看本班负责的老人。'
-      cta: '进照护端'
+
 contact:
   author: 'Itxinfei（心飞系列）'
   email: 'itxinfei@gmail.com'
