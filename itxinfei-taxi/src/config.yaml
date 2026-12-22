@@ -9,7 +9,7 @@ metadata:
   title:
     default: '心飞约车 · 网约车平台'
     template: '%s — 心飞约车'
-  description: '心飞约车：网约车微服务工程，乘客端、司机端、听单与订单、派单、计价、支付、钱包、地图各为独立服务，Eureka / Config / Zuul / Hystrix / Zipkin 齐备。'
+  description: '心飞约车：网约车微服务工程，乘客端、司机端、听单与订单、派单、计价、支付、钱包、地图各为独立服务，Nacos 注册配置 / Spring Cloud Gateway / OpenFeign + LoadBalancer / Resilience4j 熔断 / Spring Boot Admin 监控齐备。'
   robots:
     index: true
     follow: true
