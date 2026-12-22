@@ -1,6 +1,6 @@
 site:
   name: 心飞权限
-  site: 'https://itxinfei-auth.pages.dev/itxinfei-auth'
+  site: 'https://itxinfei-auth.pages.dev'
   base: '/itxinfei-auth'
   trailingSlash: true
 

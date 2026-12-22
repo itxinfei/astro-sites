@@ -1,6 +1,6 @@
 site:
   name: 心飞呼叫
-  site: 'https://itxinfei-callcenter.pages.dev/itxinfei-callcenter'
+  site: 'https://itxinfei-callcenter.pages.dev'
   base: '/itxinfei-callcenter'
   trailingSlash: true
 

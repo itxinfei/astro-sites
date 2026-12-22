@@ -1,6 +1,6 @@
 site:
   name: 心飞物流
-  site: 'https://itxinfei-logistics.pages.dev/itxinfei-logistics'
+  site: 'https://itxinfei-logistics.pages.dev'
   # GitHub Pages 项目站路径强制等于仓库名 /itxinfei-logistics/；Astro base 必须是部署子路径绝对前缀（实测不支持文档相对 ./，会被规范化成根绝对 /./）。
   # CF 镜像保留 /itxinfei-logistics/ 内部前缀（见 PUBLISHING.md §1.1）。
   base: '/itxinfei-logistics/'
