@@ -14,7 +14,7 @@ hero:
     height: 760
 
 stats:
-  - amount: '11'
+  - amount: '10'
     title: '工程模块'
   - amount: '6'
     title: '业务环节'
@@ -81,7 +81,7 @@ sections:
         description: 'framework 沉淀 Web、安全、异常等横切能力。'
         icon: 'tabler:layers-intersect'
       - title: '代码生成器'
-        description: 'generator 按库表生成 CRUD，新增业务模块起步快。'
+        description: 'generator 模块按库表生成 CRUD，新增业务模块起步快（当前未纳入主构建，按需启用）。'
         icon: 'tabler:code'
       - title: 'MyBatis 审查'
         description: 'mybatis-review 模块做 SQL 审查与拦截。'
@@ -95,7 +95,7 @@ sections:
 
 modules:
   tagline: '工程结构'
-  title: '十一个模块'
+  title: '十个模块'
   subtitle: 'admin 是应用壳，business 是核心业务，其余按能力分工。'
   tree: |
     itxinfei-crm
@@ -107,7 +107,6 @@ modules:
     ├── itxinfei-crm-task          任务与提醒
     ├── itxinfei-crm-system        系统与权限
     ├── itxinfei-crm-framework     框架层（安全、Web、异常）
-    ├── itxinfei-crm-generator     代码生成
     ├── itxinfei-crm-mybatis-review  SQL 审查
     └── itxinfei-crm-common        公共能力
   items:

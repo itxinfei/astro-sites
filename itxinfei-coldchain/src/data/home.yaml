@@ -14,7 +14,7 @@ hero:
     height: 760
 
 stats:
-  - amount: '10'
+  - amount: '9'
     title: '工程模块'
   - amount: '4'
     title: '自动化能力'
@@ -64,7 +64,7 @@ sections:
 
   - id: highlights
     tagline: '工程实现'
-    title: '十个模块各自的位置'
+    title: '九个模块各自的位置'
     subtitle: '采集、处理、服务、治理分开，任一层出问题不拖垮整体。'
     columns: 4
     items:
@@ -77,8 +77,8 @@ sections:
       - title: '网关统一入口'
         description: 'gateway 承载后台与内部接口的路由鉴权。'
         icon: 'tabler:router'
-      - title: 'Eureka 注册发现'
-        description: 'eureka 模块做服务注册与发现，服务间按名调用。'
+      - title: 'Nacos 注册配置'
+        description: 'admin / gateway / druid / jobs 等服务走 Nacos 注册与配置下发。'
         icon: 'tabler:cloud-cog'
       - title: 'Druid 连接池'
         description: 'druid 模块统一数据源与连接池配置。'
@@ -95,7 +95,7 @@ sections:
 
 modules:
   tagline: '工程结构'
-  title: '从设备到界面的十层'
+  title: '从设备到界面的九层'
   subtitle: '采集、计算、服务、治理四段，各段职责清楚。'
   tree: |
     itxinfei-coldchain
@@ -104,7 +104,6 @@ modules:
     ├── itxinfei-coldchain-jobs      定时任务
     ├── itxinfei-coldchain-admin     后台管理应用
     ├── itxinfei-coldchain-gateway   网关
-    ├── itxinfei-coldchain-eureka    服务注册
     ├── itxinfei-coldchain-user      用户与权限
     ├── itxinfei-coldchain-druid     数据源与连接池
     ├── itxinfei-coldchain-monitor   服务监控
@@ -118,7 +117,7 @@ modules:
       desc: '周期性汇总与巡检任务，产出报表数据。'
     - title: 'itxinfei-coldchain-admin'
       desc: '后台界面载体，设备、指标、规则、用户都从这里管。'
-  note: '技术栈以根 pom 为准：Spring Boot 4.0.10、Spring Cloud 2025.1.5、JDK 25、Netty、Flink、Eureka、Druid。'
+  note: '技术栈以根 pom 为准：Spring Boot 4.0.10、Spring Cloud 2025.1.5 + SCA 2025.1.0.0（Nacos 注册配置）、JDK 25、Netty、Flink、Druid。'
 
 steps:
   tagline: '运行'
@@ -132,7 +131,7 @@ steps:
       description: '导入设备、指标、预警规则与用户表。'
       icon: 'tabler:number-2'
     - title: '启动链路'
-      description: '先起 eureka 与 gateway，再起 netty 采集与 admin，Flink 作业单独提交。'
+      description: '先起 Nacos 与 gateway，再起 netty 采集与 admin，Flink 作业单独提交。'
       icon: 'tabler:number-3'
 
 faq:

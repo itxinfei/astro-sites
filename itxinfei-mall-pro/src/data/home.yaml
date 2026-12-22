@@ -3,7 +3,7 @@
 # ============================================================
 
 hero:
-  badge: 'SPRING BOOT 4.0.10 · JDK 25 · 23 模块'
+  badge: 'SPRING BOOT 4.0.10 · JDK 25 · 21 模块'
   tagline: ''
   title: '从商品上架到订单结算'
   subtitle: '面向中小企业的电商平台：商品、订单、支付、用户、库存、优惠券全流程微服务化。网关统一入口、Redis 缓存、消息队列异步、分布式事务保障，模块可按业务裁剪。'
@@ -14,7 +14,7 @@ hero:
     height: 760
 
 stats:
-  - amount: '23'
+  - amount: '21'
     title: '工程模块'
   - amount: '8'
     title: '交易链路服务'
@@ -107,7 +107,7 @@ sections:
 
 modules:
   tagline: '工程结构'
-  title: '二十三个模块'
+  title: '二十一个模块'
   subtitle: '交易链路、支撑能力、后台与工具各归各的。'
   tree: |
     itxinfei-mall-pro
@@ -132,7 +132,6 @@ modules:
     ├── itxinfei-mall-pro-admin       后台管理
     ├── itxinfei-mall-pro-core        核心公共
     ├── itxinfei-mall-pro-common      公共能力
-    ├── itxinfei-mall-pro-generator   代码生成
     └── renren-fast / renren-generator 原脚手架残留
   items:
     - title: '交易链路'

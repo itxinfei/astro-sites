@@ -3,10 +3,10 @@
 # ============================================================
 
 hero:
-  badge: 'SPRING CLOUD · EUREKA · JDK 25 · 20 模块'
+  badge: 'SPRING CLOUD · NACOS · JDK 25 · 21 模块'
   tagline: ''
   title: '乘客、司机、订单，各自成服务'
-  subtitle: '网约车平台微服务工程：乘客端、司机端、听单与订单、派单、计价、支付、钱包、地图各为独立服务。Eureka 注册、Config 配置、Zuul 网关、Hystrix 熔断、Zipkin 链路追踪。'
+  subtitle: '网约车平台微服务工程：乘客端、司机端、听单与订单、派单、计价、支付、钱包、地图各为独立服务。Nacos 注册配置、OpenFeign + LoadBalancer 互调、Spring Cloud Gateway 网关、Resilience4j 熔断、Spring Boot Admin 监控。'
   image:
     src: '/taxi-architecture.svg'
     alt: '心飞约车架构：乘客端 / 司机端 / 听单、网关、业务层与能力层服务、治理组件'
@@ -14,11 +14,11 @@ hero:
     height: 760
 
 stats:
-  - amount: '20'
+  - amount: '21'
     title: '工程模块'
   - amount: '3'
     title: '端侧入口'
-  - amount: '12'
+  - amount: '11'
     title: '能力层服务'
   - amount: '5'
     title: '治理组件'
@@ -86,20 +86,20 @@ sections:
     subtitle: 'README 明确写到的选型，不写规划。'
     columns: 4
     items:
-      - title: 'Eureka 注册'
-        description: '服务注册与发现，按名调用。'
+      - title: 'Nacos 注册配置'
+        description: '服务注册与配置中心，config-client 两种接入方式都给了。'
         icon: 'tabler:cloud-cog'
-      - title: 'Config 配置'
-        description: '配置集中管理，config-client 两种接入方式都给了。'
+      - title: 'OpenFeign 调用'
+        description: '声明式互调 + LoadBalancer 负载均衡，服务间按名调用。'
         icon: 'tabler:settings'
-      - title: 'Zuul 网关'
-        description: 'itxinfei-taxi-gateway 统一入口与路由。'
+      - title: 'Gateway 网关'
+        description: 'itxinfei-taxi-gateway 统一入口与路由（Spring Cloud Gateway）。'
         icon: 'tabler:router'
-      - title: 'Hystrix 熔断'
+      - title: 'Resilience4j 熔断'
         description: '下游异常时快速失败，不拖垮调用链。'
         icon: 'tabler:shield-bolt'
-      - title: 'Zipkin 链路'
-        description: '跨服务调用耗时可视化，定位慢环节。'
+      - title: 'Boot Admin 监控'
+        description: '服务运行指标与健康状态可视化，定位慢环节。'
         icon: 'tabler:activity'
       - title: '二方库 common'
         description: 'internal-common 统一放通用、工具、异常与校验。'
@@ -113,7 +113,7 @@ sections:
 
 modules:
   tagline: '工程结构'
-  title: '二十个模块'
+  title: '二十一个模块'
   subtitle: '入口层、能力层、治理组件与共享库分开。'
   tree: |
     itxinfei-taxi
@@ -136,6 +136,7 @@ modules:
     ├── service-jms-produce      消息生产
     ├── service-jms-consumer     消息消费
     ├── config-client            配置客户端
+    ├── config-client-diy        自研配置客户端
     └── cloud-admin              管理端
   items:
     - title: 'service-order / -dispatch'
@@ -146,15 +147,15 @@ modules:
       desc: '车牌识别模块，含 OpenCV 模型文件，运行时工作目录需为其根目录。'
     - title: 'itxinfei-taxi-common'
       desc: '二方库，统一通用工具、异常与校验。'
-  note: '技术栈以 README 与 pom 为准：Spring Boot 4.0.10、JDK 25、Spring Cloud（Eureka / Config / Zuul / Hystrix / Zipkin）、OpenFeign、MyBatis。'
+  note: '技术栈以 README 与 pom 为准：Spring Boot 4.0.10、JDK 25、Spring Cloud 2025.1.5 + SCA 2025.1.0.0（Nacos 注册配置 / Spring Cloud Gateway / OpenFeign + LoadBalancer / Resilience4j / Spring Boot Admin）、MyBatis。'
 
 steps:
   tagline: '运行'
   title: '三步把约车跑起来'
-  subtitle: '技术栈：JDK 25、Maven 3.9、MySQL 8、Redis、Eureka、Config。'
+  subtitle: '技术栈：JDK 25、Maven 3.9、MySQL 8、Redis、Nacos。'
   items:
     - title: '准备治理组件'
-      description: '先起 Eureka 与 Config，服务要靠它们注册与取配置。'
+      description: '先起 Nacos，服务要靠它注册与取配置。'
       icon: 'tabler:number-1'
     - title: '初始化数据库'
       description: '导入订单、乘客、司机、钱包、计价规则等库表。'
@@ -173,8 +174,8 @@ faq:
       description: '演示站是静态 mock 页，不连真实后端；运营后台与乘客端各一个入口，访问码 itxinfei。'
     - title: '地图与支付能直接用吗？'
       description: '地图与支付需要各自的第三方账号与密钥，仓库不含可用凭据。'
-    - title: '这套为什么还在用 Zuul 与 Eureka？'
-      description: '是早期 Spring Cloud 体系的完整样例，便于对照学习；新项目建议换 Gateway 与 Nacos，本仓按冻结基线维持 Boot 4.0.10 + JDK 25。'
+    - title: '这套的治理栈是什么？'
+      description: 'Nacos 注册配置、Spring Cloud Gateway、OpenFeign + LoadBalancer、Resilience4j 熔断、Spring Boot Admin 监控，按冻结基线维持 Boot 4.0.10 + JDK 25。'
 
 cta:
   title: '入口轻，能力稳'

@@ -1,6 +1,6 @@
 # 首页内容 —— 心飞头条 itxinfei-news
 hero:
-  badge: '10 个微服务 · Kafka 流水线 · ES + ClickHouse'
+  badge: '15 个微服务 · Kafka 流水线 · ES + ClickHouse'
   tagline: ''
   title: '微服务 + 大数据的资讯平台，三端一体'
   subtitle: '自媒体端写稿、管理后台审稿与运营、移动端读稿。同一份内容从采写到分发，走一条 Kafka 流水线；检索与推荐靠 Elasticsearch，阅读明细归档 ClickHouse，主库只承担写入与事务查询。'
@@ -11,7 +11,7 @@ hero:
     height: 1152
 
 stats:
-  - amount: '10'
+  - amount: '15'
     title: '个微服务'
   - amount: '3'
     title: '端共一份数据'

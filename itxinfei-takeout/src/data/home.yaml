@@ -118,7 +118,7 @@ modules:
     │  ├─ backend/       管理后台（69 页，免构建）
     │  ├─ front/         用户点餐 H5（26 页）
     │  ├─ rider/         骑手配送 H5（8 页）
-    │  └─ db/migration/  Flyway V1–V17
+    │  └─ db/migration/  Flyway V1–V17（缺 V11）
     ├─ miniapp/apps/     小程序：customer / rider / staff
     ├─ db/               全量演示库脚本（未随仓库发布）
     └─ docs/             迁移、设计与部署说明
@@ -128,7 +128,7 @@ modules:
     - title: 'resources/backend|front|rider'
       desc: '三端前端静态资源，Spring Boot 直接伺服；改完刷新即生效。'
     - title: 'db/migration/'
-      desc: 'Flyway V1 全量表结构、V2 最小可登录数据，增量到 V17；主库 124 张表。'
+      desc: 'Flyway V1 全量表结构、V2 最小可登录数据，增量到 V17；主库 124 张表。实际 16 个脚本，缺 V11（Flyway 允许跳号）。'
     - title: 'miniapp/apps/'
       desc: '顾客、骑手、门店三个小程序工程，可构建 H5 产物做演示。'
     - title: 'tests/'
@@ -147,7 +147,7 @@ steps:
       description: 'JDK 25（JAVA_HOME 必须指向 25）、MySQL 8、Redis 8.10.3、Maven 3.9+；三端前端不需要 Node。'
       icon: 'tabler:settings'
     - title: '建库'
-      description: 'CREATE DATABASE xinfei CHARACTER SET utf8mb4；Flyway 启动时自动执行 V1–V17。'
+      description: 'CREATE DATABASE xinfei CHARACTER SET utf8mb4；Flyway 启动时自动执行全部 16 个迁移脚本（V1–V17，缺 V11）。'
       icon: 'tabler:database'
     - title: '启动'
       description: 'mvn spring-boot:run；后台 /backend/index.html，点餐 /front/index.html，骑手 /rider/login.html。'

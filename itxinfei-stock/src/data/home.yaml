@@ -14,7 +14,7 @@ hero:
     height: 760
 
 stats:
-  - amount: '16'
+  - amount: '23'
     title: '工程模块'
   - amount: '4'
     title: '交易品种'
@@ -113,7 +113,7 @@ sections:
 
 modules:
   tagline: '工程结构'
-  title: '十六个模块'
+  title: '二十三个模块'
   subtitle: '接入、交易、行情、持仓、财务、支撑各自分开。'
   tree: |
     itxinfei-stock
@@ -132,7 +132,8 @@ modules:
     ├── itxinfei-stock-common       公共能力
     ├── itxinfei-stock-entity       实体
     ├── itxinfei-stock-struct-proto Protobuf 结构
-    └── mybatis-generator           代码生成
+    ├── mybatis-generator         代码生成
+    └── cat/hateoas/grpc/seata/nacos/ceph/netty-demo   教学示例（7 个）
   items:
     - title: 'itxinfei-stock-quote'
       desc: '行情接入与 K 线存储，Sharding-JDBC 按表分片。'
