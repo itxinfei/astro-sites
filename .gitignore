@@ -22,3 +22,6 @@ itxinfei-wms/docs/
 
 # 编辑器备份
 *.bak-*
+
+# eldercare 改版临时备份（不入库，文件保留在本地磁盘）
+itxinfei-eldercare/_bak-20261222/
