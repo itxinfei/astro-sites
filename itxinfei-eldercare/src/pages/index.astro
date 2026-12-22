@@ -51,7 +51,10 @@ const ctaActions = [
 ];
 
 // 没有配图的项目（home.yaml 里不写 hero.image）不传 image，Hero 整段图片区不渲染
-const heroImage = home.hero.image ? { ...home.hero.image, src: `${BASE}${home.hero.image.src}`, aspect: 'auto' } : undefined;
+// src 为 `~/assets/images/...` 时交给 Image.astro 走 astro:assets 优化（真 srcset），不能再拼 BASE
+const heroRawSrc = home.hero.image?.src ?? '';
+const heroSrc = heroRawSrc.startsWith('~/') ? heroRawSrc : `${BASE}${heroRawSrc}`;
+const heroImage = home.hero.image ? { ...home.hero.image, src: heroSrc } : undefined;
 ---
 
 <PageLayout metadata={metadata}>

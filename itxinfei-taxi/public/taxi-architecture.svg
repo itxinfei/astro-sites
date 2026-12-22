@@ -2,7 +2,7 @@
   <rect width="1200" height="760" rx="20" fill="#14161A"/>
   <g>
     <text x="48" y="72" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="15" fill="#FDE047" letter-spacing="3">XINFEI TAXI</text>
-    <text x="174" y="72" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="15" fill="#6B7280">SPRING CLOUD · EUREKA · JDK 25</text>
+    <text x="174" y="72" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="15" fill="#6B7280">SPRING CLOUD · NACOS · JDK 25</text>
     <line x1="48" y1="92" x2="1152" y2="92" stroke="#2A2F38" stroke-width="1"/>
   </g>
   <g>
@@ -13,7 +13,7 @@
   <g>
     <rect x="48" y="228" width="752" height="96" rx="12" fill="#1B1F26" stroke="#2C3139"/>
     <text x="76" y="270" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="13" fill="#FDE047" letter-spacing="2">网关层</text>
-    <text x="76" y="300" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="19" fill="#F3F4F6">itxinfei-taxi-gateway（Zuul）</text>
+    <text x="76" y="300" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="19" fill="#F3F4F6">itxinfei-taxi-gateway（Spring Cloud Gateway）</text>
   </g>
   <g>
     <rect x="48" y="340" width="752" height="96" rx="12" fill="#1B1F26" stroke="#2C3139"/>
@@ -23,7 +23,7 @@
   <g>
     <rect x="48" y="452" width="752" height="96" rx="12" fill="#1B1F26" stroke="#2C3139"/>
     <text x="76" y="494" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="13" fill="#FDE047" letter-spacing="2">治理层</text>
-    <text x="76" y="524" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="19" fill="#F3F4F6">Eureka · Config · Hystrix · Zipkin</text>
+    <text x="76" y="524" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="19" fill="#F3F4F6">Nacos · OpenFeign · Resilience4j · Boot Admin</text>
   </g>
   <g>
     <rect x="48" y="564" width="752" height="96" rx="12" fill="#1B1F26" stroke="#2C3139"/>
@@ -33,16 +33,16 @@
   <g>
     <rect x="828" y="116" width="324" height="164" rx="12" fill="#1B1F26" stroke="#2C3139"/>
     <text x="856" y="152" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="13" fill="#FDE047" letter-spacing="2">治理组件</text>
-    <text x="856" y="184" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="15" fill="#D1D5DB">Eureka 服务注册</text>
-    <text x="856" y="210" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="15" fill="#D1D5DB">Config 配置中心</text>
-    <text x="856" y="236" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="15" fill="#D1D5DB">Hystrix 熔断</text>
-    <text x="856" y="262" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="15" fill="#D1D5DB">Zipkin 链路追踪</text>
+    <text x="856" y="184" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="15" fill="#D1D5DB">Nacos 注册配置</text>
+    <text x="856" y="210" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="15" fill="#D1D5DB">OpenFeign + LoadBalancer</text>
+    <text x="856" y="236" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="15" fill="#D1D5DB">Resilience4j 熔断</text>
+    <text x="856" y="262" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="15" fill="#D1D5DB">Spring Boot Admin 监控</text>
   </g>
   <g>
     <rect x="828" y="304" width="324" height="152" rx="12" fill="#1B1F26" stroke="#2C3139"/>
     <text x="856" y="340" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="13" fill="#FDE047" letter-spacing="2">中间件与存储</text>
     <rect x="856" y="360" width="268" height="38" rx="8" fill="#232830"/>
-    <text x="876" y="385" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="15" fill="#E5E7EB">20 个工程模块</text>
+    <text x="876" y="385" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="15" fill="#E5E7EB">21 个工程模块</text>
     <rect x="856" y="406" width="268" height="38" rx="8" fill="#232830"/>
     <text x="876" y="431" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="15" fill="#E5E7EB">3 个端侧入口</text>
   </g>

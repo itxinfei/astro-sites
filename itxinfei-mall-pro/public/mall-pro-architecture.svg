@@ -42,7 +42,7 @@
     <rect x="828" y="304" width="324" height="152" rx="12" fill="#1B1F26" stroke="#2C3139"/>
     <text x="856" y="340" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="13" fill="#F0ABFC" letter-spacing="2">中间件与存储</text>
     <rect x="856" y="360" width="268" height="38" rx="8" fill="#232830"/>
-    <text x="876" y="385" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="15" fill="#E5E7EB">23 个工程模块</text>
+    <text x="876" y="385" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="15" fill="#E5E7EB">21 个工程模块</text>
     <rect x="856" y="406" width="268" height="38" rx="8" fill="#232830"/>
     <text x="876" y="431" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="15" fill="#E5E7EB">8 个交易链路服务</text>
   </g>
