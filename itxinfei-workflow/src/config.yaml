@@ -7,9 +7,9 @@ site:
 # Default SEO metadata
 metadata:
   title:
-    default: '心飞流程 · Activiti7 流程中心'
+    default: '心飞流程 · Activiti 8.8.2 流程中心'
     template: '%s — 心飞流程'
-  description: '心飞流程：基于 Activiti7 流程引擎加低代码表单的流程中心，覆盖流程与表单设计、审批办理与状态图，内置 22 个办理功能范例。'
+  description: '心飞流程：基于 Activiti 8.8.2 流程引擎加低代码表单的流程中心，覆盖流程与表单设计、审批办理与状态图，内置 22 个办理功能范例。'
   robots:
     index: true
     follow: true

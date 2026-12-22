@@ -2,7 +2,7 @@
   <rect width="1200" height="760" rx="20" fill="#14161A"/>
   <g>
     <text x="48" y="72" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="15" fill="#A5B4FC" letter-spacing="3">XINFEI WORKFLOW</text>
-    <text x="220" y="72" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="15" fill="#6B7280">ACTIVITI 7 · LOWCODE · JDK 25</text>
+    <text x="220" y="72" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="15" fill="#6B7280">ACTIVITI 8.8.2 · LOWCODE · JDK 25</text>
     <line x1="48" y1="92" x2="1152" y2="92" stroke="#2A2F38" stroke-width="1"/>
   </g>
   <g>
@@ -13,7 +13,7 @@
   <g>
     <rect x="48" y="228" width="752" height="96" rx="12" fill="#1B1F26" stroke="#2C3139"/>
     <text x="76" y="270" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="13" fill="#A5B4FC" letter-spacing="2">引擎层</text>
-    <text x="76" y="300" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="19" fill="#F3F4F6">Activiti7　流程定义 / 实例 / 任务</text>
+    <text x="76" y="300" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="19" fill="#F3F4F6">Activiti 8.8.2　流程定义 / 实例 / 任务</text>
   </g>
   <g>
     <rect x="48" y="340" width="752" height="96" rx="12" fill="#1B1F26" stroke="#2C3139"/>

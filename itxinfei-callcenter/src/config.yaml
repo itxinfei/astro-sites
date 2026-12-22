@@ -8,7 +8,7 @@ metadata:
   title:
     default: 心飞呼叫 · Asterisk 22 内核的 AI 呼叫中心
     template: '%s — 心飞呼叫'
-  description: '心飞呼叫 itxinfei-callcenter：开源 AI 呼叫中心。Asterisk 22 LTS 内核，AI 与人工坐席共用一条通话链，多租户按物理资源隔离；17 个 Maven 模块、110 条接口路由、21 项多租户断言。'
+  description: '心飞呼叫 itxinfei-callcenter：开源 AI 呼叫中心。Asterisk 22 LTS 内核，AI 与人工坐席共用一条通话链，多租户按物理资源隔离；11 个 Maven 模块、26 项多租户断言。'
   robots:
     index: true
     follow: true

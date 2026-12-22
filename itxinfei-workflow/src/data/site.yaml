@@ -1,6 +1,6 @@
 brand:
   name: '心飞流程'
-  full: 'Activiti7 流程中心'
+  full: 'Activiti 8.8.2 流程中心'
   glyph: 'WF'
   accentLight: '79 70 229'
   accentDark: '165 180 252'
@@ -53,5 +53,5 @@ contact:
   note: '来信请说明来意 —— 项目问题、使用反馈或合作。'
 
 footerNote:
-  - text: 'Activiti7 流程中心 · 心飞系列'
+  - text: 'Activiti 8.8.2 流程中心 · 心飞系列'
     href: '/'
