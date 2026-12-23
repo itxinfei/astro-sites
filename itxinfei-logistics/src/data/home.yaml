@@ -197,7 +197,7 @@ faq:
     - title: '单体版需要 Nacos 吗？'
       description: '不需要。单体版用 SimpleDiscoveryClient 把约 49 个 Feign 客户端指向本进程，只需要 MySQL 和 Redis；Nacos 是微服务版才用。'
     - title: '哪些功能还没做完？'
-      description: '财务结算、OR-Tools 排线、回单 OCR、动态 ETA、AI 客服、ES 检索、对象存储、Kafka 管线仍是骨架或规划，不能当已可用；生产也未做第三方压测。'
+      description: '财务结算、OR-Tools 排线、回单 OCR、动态 ETA、AI 客服、ES 检索、对象存储仍是骨架或规划，不能当已可用；Kafka 已按 BA-09 定案废弃，消息总线统一 RabbitMQ；生产也未做第三方压测。'
     - title: '授权怎么算？'
       description: '默认 AGPL-3.0，可免费用、改、分发；对外提供服务须公开修改后的源码。闭源商用需商业许可，条款见仓库 <code>LICENSE-COMMERCIAL.md</code>。'
     - title: '数据表和页面数怎么来的？'
